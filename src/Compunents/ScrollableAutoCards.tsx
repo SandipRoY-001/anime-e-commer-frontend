@@ -2,12 +2,14 @@ import React from "react";
 import { Link } from "react-router";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
-import type { IProduct } from "../pages/Home";
 
-const ScrollableAutoCards: React.FC<{ items: IProduct[]; speed?: number }> = ({
-  items,
-  speed,
-}) => {
+const ScrollableAutoCards: React.FC<{
+  items: Iproduct[];
+  speed?: number;
+}> = ({ items, speed }) => {
+  const stock = items.map(
+    (obj) => obj.sellers.find((e) => e.stock > 0) || obj.sellers[0]
+  );
   return (
     <Swiper
       className="h-[25rem] w-full my-4"
@@ -36,22 +38,24 @@ const ScrollableAutoCards: React.FC<{ items: IProduct[]; speed?: number }> = ({
             virtualIndex={i}
             className="h-full text-sm text-center font-semibold dark:font-light truncate p-2"
           >
-            <Link className="h-full" key={i} to={`/products/${e.titel}`}>
+            <Link className="h-full" key={i} to={`/products/${e.title}`}>
               <img className="mx-auto h-[70%]" src={e.image} alt="productImg" />
-              <p>{e.name}</p>
-              <p>{e.titel}</p>
+              <p>{e.seriesName}</p>
+              <p>{e.title}</p>
               <p>
                 <span className="text-violet-800 dark:text-violet-400">
-                  vol:{e.volume}
+                  vol:{e.vol}
                 </span>
                 {"  "}
                 <span className="text-violet-800 dark:text-violet-400">
                   MRP: &#8377;{" "}
-                  {Math.floor(e.price - (e.price * e.discount) / 100)}
+                  {Math.floor(
+                    stock[i].price - (stock[i].price * stock[i].discount) / 100
+                  )}
                 </span>
               </p>
               <p className="text-violet-800 dark:text-violet-400">
-                reviews: {e.reviews}
+                reviews: {e.review.length}
               </p>
             </Link>
           </SwiperSlide>

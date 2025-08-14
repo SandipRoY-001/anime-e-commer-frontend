@@ -36,6 +36,7 @@ const ClerkSignUp = () => {
             try {
               if (buttonStatus) return;
               setButtonStatus(true);
+              // to create user in clerk
               await signUp.create({
                 emailAddress: values.email,
                 username: values.userName.replace(/\s+/g, ""),
@@ -44,7 +45,7 @@ const ClerkSignUp = () => {
                   role: "user",
                 },
               });
-
+              // email verification after user created if the user bypass the verifiction we have
               await signUp.prepareEmailAddressVerification({
                 strategy: "email_code",
               });
@@ -199,7 +200,7 @@ const ClerkSignUp = () => {
             }
           }}
         >
-          {({ isSubmitting }) => (
+          {() => (
             <section className="bg-black/70 rounded-lg h-full w-full flex items-center justify-center">
               <div className=" w-[40dvw] p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl">
                 <h1 className="my-2 text-center font-medium text-3xl text-violet-600">

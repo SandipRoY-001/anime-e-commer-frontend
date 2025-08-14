@@ -153,8 +153,6 @@ const UserHeader = () => {
       document.body.style.overflowY === "hidden" ? "" : "hidden";
   };
 
-  console.log("im howuser state", showProfile);
-
   return (
     <header className="h-[4rem] w-full flex items-center justify-evenly px-4 shadow-md sticky top-0 z-50 bg-white dark:bg-[#1b1b1b]">
       {/* burger menu */}
