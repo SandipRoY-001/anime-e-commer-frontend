@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useSignIn, useUser } from "@clerk/clerk-react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { Link, useNavigate } from "react-router";
-import TranspAuthBtn from "../Compunents/TranspAuthBtn";
+import TranspAuthBtn from "../Compunents/TransAuthBtn";
 import { Toaster, toast } from "react-hot-toast";
 
 const ClerkLogin = () => {

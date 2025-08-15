@@ -5,6 +5,8 @@ import ClerkLogin from "./pages/ClerkLogin";
 import ClerkSignUp from "./pages/ClerkSignUp";
 import Products from "./pages/ProductsPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
+import WishlistPage from "./pages/WishlistPage";
+import BagPage from "./pages/BagPage";
 
 const MyRoutes = () => {
   return (
@@ -16,8 +18,8 @@ const MyRoutes = () => {
           <Route index element={<Home />} />
           <Route path="/products/:category" element={<Products />} />
           <Route path="/products/:category/:geners" element={<Products />} />
-          <Route path="/products/wishlist" element />
-          <Route path="/products/bag" element />
+          <Route path="/products/wishlist" element={<WishlistPage />} />
+          <Route path="/products/bag" element={<BagPage />} />
 
           <Route path="/product/:id" element={<ProductDetailsPage />} />
           <Route />

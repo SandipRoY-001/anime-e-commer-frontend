@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { useLocation, useParams } from "react-router";
 import { ChevronRight, CalendarSync, ChevronDown } from "lucide-react";
 import ScrollableAutoCards from "../Compunents/ScrollableAutoCards";
 
 const ProductDetailsPage = () => {
-  const [product, setProduct] = useState<Iproduct>({
+  const [product] = useState<Iproduct>({
     id: "1",
     seriesName: "Naruto",
     title: "The Worst Client.",
@@ -21,7 +20,7 @@ const ProductDetailsPage = () => {
       { sellerId: "s2", stock: 0, price: 470, discount: 5 },
     ],
   });
-  const [similerProducts, setSimilerProducts] = useState<Iproduct[]>([
+  const [similerProducts] = useState<Iproduct[]>([
     {
       id: "1",
       seriesName: "Naruto",
@@ -192,8 +191,6 @@ const ProductDetailsPage = () => {
       ],
     },
   ]);
-  const location = useLocation();
-  console.log("im prames", location);
   return (
     <main>
       {/* product details */}

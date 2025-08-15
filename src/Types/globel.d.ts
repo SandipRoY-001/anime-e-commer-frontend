@@ -17,3 +17,9 @@ interface Iproduct {
   review: string;
   sellers: IproductMore[];
 }
+interface IpriceDetails {
+  totalMrp: number;
+  discountMrp: number;
+  Fee: number;
+  FinalAmount: number;
+}
