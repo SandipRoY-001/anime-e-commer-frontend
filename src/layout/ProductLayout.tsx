@@ -3,6 +3,7 @@ import { Outlet, Link } from "react-router";
 import { Search } from "lucide-react";
 import UserHeader from "../Compunents/headers/UserHeader";
 import Footer from "../Compunents/footers/Footer";
+import SearchBar from "../Compunents/SearchBar";
 
 const ProductLayout = () => {
   // const linkCommenStyle = ""
@@ -10,19 +11,7 @@ const ProductLayout = () => {
     <>
       <UserHeader />
       <section className="lg:hidden flex flex-col h-max w-full p-2 justify-center bg-white  dark:bg-[#1b1b1b]">
-        <div className=" md:hidden mb-2 h-[2rem] w-full flex rounded-full border border-gray-300 dark:border-none">
-          <input
-            className="h-full w-[80%] px-4 outline-none border-none rounded-l-full text-gray-700"
-            type="text"
-            placeholder="Search..."
-          />
-          <button className="w-[20%] border-none outline-none" type="button">
-            <Search
-              className="h-full w-full p-1 text-center bg-purple-800 outline-none border-none rounded-r-full"
-              color="white"
-            />
-          </button>
-        </div>
+        <SearchBar className="md:hidden my-2 h-[2rem] px-4" />
 
         <nav className="lg:hidden flex h-[2.5rem] text-nowrap w-full max-md:justify-center items-center gap-2 px-4">
           <Link

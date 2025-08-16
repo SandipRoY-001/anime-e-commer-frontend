@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import NavHiddenMenu from "./NavHiddenMenu";
 import {
   Menu,
-  Search,
   Heart,
   Handbag,
   Sun,
@@ -15,6 +14,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { SignedIn, SignedOut, useClerk } from "@clerk/clerk-react";
+import SearchBar from "../SearchBar";
 
 export interface Imenu {
   catagory: string[];
@@ -154,9 +154,9 @@ const UserHeader = () => {
   };
 
   return (
-    <header className="h-[4rem] w-full flex items-center justify-evenly px-4 shadow-md sticky top-0 z-50 bg-white dark:bg-[#1b1b1b]">
+    <header className="h-[4rem] w-full flex items-center justify-between xl:justify-evenly px-4 shadow-md sticky top-0 z-40 bg-white dark:bg-[#1b1b1b]">
       {/* burger menu */}
-      <section className="flex-shrink-0 lg:hidden">
+      <section className="flex-shrink-0 xl:hidden">
         <Menu
           className="cursor-pointer"
           strokeWidth={1.5}
@@ -170,14 +170,23 @@ const UserHeader = () => {
           <section className="h-full w-[60%] rounded-r-xl bg-[#f3f3f3] dark:bg-[#1b1b1b]">
             {/* header */}
             <div className="h-[10%] w-full flex justify-between px-4 items-center bg-violet-800 ">
-              <button
-                className="m-2 p-2  font-semibold text-white text-base border-2 border-white outline-none"
-                type="button"
-              >
-                Login / SignUp
-              </button>
+              <SignedOut>
+                {" "}
+                <button
+                  className="m-2 p-1.5 font-semibold text-white text-sm border-2 border-white outline-none"
+                  type="button"
+                >
+                  Login / SignUp
+                </button>
+              </SignedOut>
+              <SignedIn>
+                <p className="text-white text-xl font-semibold whitespace-nowrap overflow-hidden text-ellipsis">
+                  {" "}
+                  Welcome {user?.username}
+                </p>
+              </SignedIn>
               <CircleX
-                className="cursor-pointer"
+                className="cursor-pointer text-white"
                 onClick={handleBurgerMenu}
                 size={28}
               />
@@ -199,7 +208,7 @@ const UserHeader = () => {
               </div>
 
               {showBgrSubMenu === "light Novals" && (
-                <ul className="text-sm my-2">
+                <ul className="text-sm my-2 px-2 space-y-1.5">
                   <li className="font-semibold text-violet-800  dark:text-violet-600">
                     Genres
                   </li>
@@ -233,7 +242,7 @@ const UserHeader = () => {
               </div>
 
               {showBgrSubMenu === "Manga" && (
-                <ul className="text-sm my-2">
+                <ul className="text-sm my-2 px-2 space-y-1.5">
                   <li className="font-semibold text-violet-800  dark:text-violet-600">
                     Genres
                   </li>
@@ -267,7 +276,7 @@ const UserHeader = () => {
               </div>
 
               {showBgrSubMenu === "Comics" && (
-                <ul className="text-sm my-2">
+                <ul className="text-sm my-2 px-2 space-y-1.5">
                   <li className="font-semibold text-violet-800  dark:text-violet-600">
                     Genres
                   </li>
@@ -285,16 +294,40 @@ const UserHeader = () => {
                 </ul>
               )}
             </div>
+            <SignedIn>
+              <div className="m-4 space-y-2">
+                <div className="w-full flex items-center justify-between hover:font-medium  hover:text-violet-600 cursor-pointer">
+                  <p className="text-sm font-semibold">My Orders</p>
+                  <ArrowUpDown className="" size={16} />
+                </div>
+
+                <div className="w-full flex items-center justify-between hover:font-medium  hover:text-violet-600 cursor-pointer">
+                  <p className="text-sm font-semibold">My Profile</p>
+                  <UserPen size={16} />
+                </div>
+
+                <div
+                  className="w-full  flex items-center justify-between font-medium text-violet-600 cursor-pointer"
+                  onClick={() => signOut()}
+                >
+                  <p className="font-semibold">longout</p>
+                  <LogOut size={16} />
+                </div>
+              </div>
+            </SignedIn>
           </section>
         </div>
       </section>
-
-      <Link to={"/"}>
-        <span className="mx-2 font-bold text-3xl text-nowrap">Story Pixel</span>
+      {/* logo */}
+      <Link
+        to={"/"}
+        className="mx-6 font-extrabold text-3xl text-transparent bg-clip-text whitespace-nowrap bg-gradient-to-r from-violet-600 to-indigo-600"
+      >
+        Story Pixel
       </Link>
 
       {/* Navbar */}
-      <nav className="relative mx-4 px-2 h-full w-max hidden lg:flex items-center justify-evenly text-nowrap space-x-8 text-sm font-semibold">
+      <nav className="relative hidden xl:flex items-center justify-evenly h-full w-max text-nowrap space-x-8 text-sm font-semibold">
         {/* light Novel */}
         <div
           className="h-full flex flex-col justify-center cursor-pointer"
@@ -331,7 +364,7 @@ const UserHeader = () => {
           onMouseLeave={() => setTimeout(() => SetShowMenu(""), 300)}
         >
           <Link
-            className={`relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:bg-purple-800
+            className={`relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:bg-violet-800
              after:scale-x-0 after:origin-center after:transition-transform after:duration-300 ${
                showMenu === "manga"
                  ? "text-violet-800 dark:text-violet-600 after:bg-violet-800 dark:after:bg-violet-600 after:scale-x-100"
@@ -360,7 +393,7 @@ const UserHeader = () => {
           onMouseLeave={() => setTimeout(() => SetShowMenu(""), 300)}
         >
           <Link
-            className={`relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:bg-purple-800
+            className={`relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:bg-violet-800
              after:scale-x-0 hover:after:scale-x-100 after:origin-center after:transition-transform after:duration-300
               ${
                 showMenu === "comics"
@@ -386,48 +419,43 @@ const UserHeader = () => {
       </nav>
 
       {/* searchbar */}
-      <div className=" max-md:hidden ml-auto h-3/5 w-full min-w-52 max-w-[380px] flex rounded-full border border-gray-300 dark:border-none">
-        <input
-          className="h-full w-[80%] px-4 outline-none border-none rounded-l-full text-gray-700"
-          type="text"
-          placeholder="Search..."
-        />
-        <button className="w-[20%] border-none outline-none" type="button">
-          <Search
-            className="h-full w-full p-2 text-center bg-purple-800 outline-none border-none rounded-r-full"
-            color="white"
-          />
-        </button>
-      </div>
+      <SearchBar className="max-md:hidden ml-auto h-3/5 w-full min-w-52 max-w-[380px] flex rounded-full border border-gray-300 dark:border-none" />
 
       {/* Actionbar */}
-      <div className="relative h-full w-max ml-[2%] mr-5 flex items-center gap-6 shrink-0">
-        <button className="relative h-full">
-          <span className="absolute top-[14px] right-[-8px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-purple-800">
+      <div className="h-full w-max ml-[2%] mr-5 flex items-center gap-6 shrink-0">
+        <Link
+          to={"/products/wishlist"}
+          className="relative h-full flex items-center"
+        >
+          <span className="absolute top-[14px] right-[-9px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-800">
             2
           </span>
-          <Heart className="text-gray-600 dark:text-gray-300" />
-        </button>
-        <button className="relative h-full">
-          <span className="absolute top-[14px] right-[-8px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-purple-800">
-            2
+          <Heart className="text-gray-600 block dark:text-gray-300" />
+        </Link>
+        <Link
+          to={"/products/bag"}
+          className="relative h-full flex items-center"
+        >
+          <span className="absolute top-[14px] right-[-8px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-800">
+            3
           </span>
           <Handbag className="text-gray-600 dark:text-gray-300" />
-        </button>
+        </Link>
+
         <hr className="rotate-180 border border-gray-300 h-[60%]" />
 
         <SignedOut>
           <Link
             to={"/Login"}
-            className=" p-2 text-xs font-medium outline-none border-2 border-violet-900 dark:border-violet-500  text-violet-800 dark:text-violet-500"
+            className="hidden xl:block px-1 py-2 text-xs font-semibold outline-none border-2 border-violet-800 dark:border-violet-500  text-violet-800 dark:text-violet-500"
           >
             logIn / SignUp
           </Link>
         </SignedOut>
         <SignedIn>
-          <div className="relative h-max">
+          <div className="hidden xl:block relative h-max">
             <button
-              className="h-[40px] w-[40px] rounded-full bg-purple-800 text-white text-center"
+              className="h-[40px] w-[40px] rounded-full bg-violet-800 text-white text-center"
               type="button"
               onClick={() => setShowProfile((prev) => !prev)}
             >

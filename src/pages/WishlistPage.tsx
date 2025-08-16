@@ -146,10 +146,10 @@ const WishlistPage = () => {
         );
   }, [filterBtnValue]);
   return (
-    <main className="min-h-[100dvh] py-6 px-10 space-y-4">
-      <h1 className="text-xl text-violet-700 font-bold">YOUR WISHLIST</h1>
+    <main className="py-6 px-10 space-y-4">
+      <h1 className="text-xl text-violet-600 font-bold">YOUR WISHLIST</h1>
       {/* filter Con */}
-      <section className="space-x-4 font-semibold text-gray-500 flex items-center">
+      <section className="space-x-4 font-semibold text-gray-500 dark:text-white flex items-center">
         filter :-
         <button
           className={`ml-2 text-sm font-normal p-2 rounded-full ${
@@ -197,7 +197,7 @@ const WishlistPage = () => {
         </button>
       </section>
       {/* display product cards */}
-      <section className="py-4 grid grid-cols-4 space-y-2 space-x-2">
+      <section className="py-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 space-y-2 space-x-2">
         {filteredProducts.length > 0 &&
           filteredProducts.map((obj, i) => (
             <WishListCards key={i} product={obj} />

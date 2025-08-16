@@ -8,14 +8,14 @@ const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
         alt="productImg"
       />
       <div className="h-[40%] my-2 space-x-2">
-        <span className="block font-semibold text-violet-700">
+        <span className="block font-semibold text-violet-600 whitespace-nowrap overflow-hidden text-ellipsis">
           {product.seriesName}
         </span>
         <span className="block text-gray-500 whitespace-nowrap overflow-hidden text-ellipsis">
           {product.title}
         </span>
         <div className="flex items-center justify-center gap-1 ">
-          <span className="font-semibold text-violet-700">
+          <span className="font-semibold text-violet-600">
             Rs.{" "}
             {Math.floor(stock?.price - (stock?.price * stock?.discount) / 100)}
           </span>{" "}
@@ -24,7 +24,7 @@ const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
             {product.sellers.find((e) => e.stock > 0)?.price ??
               product.sellers[0].price}
           </span>
-          <span className="text-xs text-violet-700">
+          <span className="text-xs text-violet-600">
             ({" "}
             {product.sellers.find((e) => e.stock > 0)?.discount ??
               product.sellers[0].discount}
@@ -35,7 +35,7 @@ const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
           Add to bag
         </button>
         {stock.stock <= 5 && (
-          <span className="block px-9 text-start font-semibold text-violet-700">
+          <span className="block px-9 text-start font-semibold text-violet-600">
             Few left: {product.sellers.find((e) => e.stock > 0)?.stock ?? 0}
           </span>
         )}

@@ -1039,36 +1039,32 @@ const Home = () => {
       />
       {/* New Rivied */}
       <section className="my-4">
-        <h2 className="my-4 text-3xl text-center text-violet-800 dark:text-violet-600">
+        <h2 className="my-4 text-3xl text-center text-violet-700">
           New Arrivals
         </h2>
         <GridScrollableCards list={newArrivals} />
       </section>
       {/* Top Light Novels*/}
       <section className="my-7 px-6">
-        <h2 className="my-4  text-violet-800 dark:text-violet-600">
-          Top Light Novels
-        </h2>
+        <h2 className="my-4  text-violet-700">Top Light Novels</h2>
         <ScrollableAutoCards items={topLightNoval} />
       </section>
       {/* Top Mangas */}
       <section className="my-7 px-6">
-        <h2 className="my-4  text-violet-800 dark:text-violet-600">
+        <h2 className="my-4  text-violet-700 dark:text-violet-600">
           Top Mangas
         </h2>
         <ScrollableAutoCards items={TopManga} />
       </section>
       {/* Top Comics */}
       <section className="my-7 px-6">
-        <h2 className="my-4  text-violet-800 dark:text-violet-600">
-          Top Comics
-        </h2>
+        <h2 className="my-4  text-violet-700">Top Comics</h2>
         <ScrollableAutoCards items={topComics} />
       </section>
 
       {/* complete series */}
       <section className="my-4">
-        <h2 className="my-4 text-3xl text-center text-violet-800 dark:text-violet-600">
+        <h2 className="my-4 text-3xl text-center text-violet-700">
           Complete Series
         </h2>
         <GridScrollableCards list={CompleteSeries} />

@@ -55,7 +55,7 @@ const NavHiddenMenu: React.FC<Props> = ({
         </div>
 
         <button
-          className="py-1 px-6 bg-gray-100 border border-gray-400 hover:bg-violet-500 text-violet-800 hover:text-white rounded-full font-semibold"
+          className="py-2 px-6 bg-violet-800 text-white font-semibold hover:bg-violet-700 active:bg-violet-950 rounded-full "
           type="button"
         >
           View All

@@ -16,21 +16,23 @@ const BagCards: React.FC<Iprops> = ({
   const stock = product.sellers.find((e) => e.stock > 0) || product.sellers[0];
 
   return (
-    <div className="w-full m-2 p-3 flex items-center space-x-2 text-sm border border-gray-300 rounded-lg relative bg-white dark:bg-black/20">
+    <div className="w-full m-2 p-3 flex items-center space-x-2 text-sm border border-gray-300 dark:border-gray-500 rounded-lg relative bg-white dark:bg-black/20">
       {/* product img */}
       <img
-        className=" h-[8rem] w-[25%] px-6 object-contain"
+        className=" h-[8rem] px-6 object-contain"
         src={product.image}
         alt="productImg"
       />
       {/* about Product */}
-      <div className="w-[60%] p-2">
-        <h3 className="text-violet-600 font-semibold">{product.seriesName}</h3>
+      <div className="w-[50%] sx:w-[60%] p-2">
+        <h3 className="text-violet-600 font-semibold whitespace-nowrap overflow-hidden text-ellipsis">
+          {product.seriesName}
+        </h3>
         <span className="block text-gray-500 whitespace-nowrap overflow-hidden text-ellipsis">
           {product.title}
         </span>
         {/* product price display con */}
-        <div className="flex items-center justify-start space-x-2 ">
+        <div className="xl:flex items-center justify-start space-x-2 whitespace-nowrap ">
           <span className="font-semibold text-violet-600">
             Rs.{" "}
             {Math.floor(stock?.price - (stock?.price * stock?.discount) / 100)}
@@ -55,9 +57,9 @@ const BagCards: React.FC<Iprops> = ({
       </div>
       {/*  product qty con */}
       <div className="w-[15%]">
-        <span className="font-semibold">Qty:</span>{" "}
+        <span className="font-semibold dark:font-normal">Qty:</span>{" "}
         <select
-          className="outline-none border border-gray-300 rounded-md dark:bg-black/20 text-violet-700 "
+          className="outline-none border border-gray-300 dark:border-gray-500 rounded-md dark:bg-black/20 text-violet-700"
           name=""
           id=""
         >
@@ -67,6 +69,7 @@ const BagCards: React.FC<Iprops> = ({
           <option value="">4</option>
         </select>
       </div>
+      {/* remove buttom */}
       <X
         className="absolute right-4 top-4 bg-gray-300 dark:bg-black/20 backdrop-blur-lg rounded-full p-1"
         size={22}
@@ -77,6 +80,7 @@ const BagCards: React.FC<Iprops> = ({
           setProducts((prev) => prev.filter((obj) => obj.id !== product.id));
         }}
       />
+      {/* checkBox selected item */}
       <input
         className="absolute top-4 left-2 outline-none h-4 w-4 accent-violet-700"
         type="checkbox"

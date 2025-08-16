@@ -22,23 +22,23 @@ const GridScrollableCards: React.FC<{ list: Iproduct[] }> = ({ list }) => {
         <SwiperSlide
           key={i}
           virtualIndex={i}
-          className="h-full text-white text-sm text-center font-semibold dark:font-light truncate p-2"
+          className="h-full text-white text-sm text-center font-normal whitespace-nowrap overflow-hidden text-ellipsis p-2"
         >
           <Link className="h-full" key={i} to={`/products/${e.title}`}>
             <img className="mx-auto h-[70%]" src={e.image} alt="productImg" />
             <p>{e.seriesName}</p>
             <p>{e.title}</p>
             <p>
-              <span className="text-violet-300">vol:{e.vol}</span>
+              <span className="text-xs text-violet-300">vol:{e.vol}</span>
               {"  "}
-              <span className="text-violet-300">
+              <span className="text-xs text-violet-300">
                 MRP: &#8377;{" "}
                 {Math.floor(
                   stock[i].price - (stock[i].price * stock[i].discount) / 100
                 )}
               </span>
             </p>
-            <p className="text-violet-300">reviews: {e.review}</p>
+            <p className="text-xs text-violet-300">reviews: {e.review}</p>
           </Link>
         </SwiperSlide>
       ))}

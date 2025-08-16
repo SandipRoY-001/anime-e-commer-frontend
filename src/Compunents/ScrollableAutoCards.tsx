@@ -36,10 +36,14 @@ const ScrollableAutoCards: React.FC<{
           <SwiperSlide
             key={i}
             virtualIndex={i}
-            className="h-full text-sm text-center font-semibold dark:font-light truncate p-2"
+            className="h-full text-sm text-center font-semibold dark:font-light whitespace-nowrap overflow-hidden text-ellipsis p-2"
           >
             <Link className="h-full" key={i} to={`/products/${e.title}`}>
-              <img className="mx-auto h-[70%]" src={e.image} alt="productImg" />
+              <img
+                className="mx-auto h-[70%] object-cover"
+                src={e.image}
+                alt="productImg"
+              />
               <p>{e.seriesName}</p>
               <p>{e.title}</p>
               <p>

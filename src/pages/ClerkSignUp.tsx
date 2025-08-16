@@ -10,7 +10,7 @@ const ClerkSignUp = () => {
   const { isSignedIn } = useUser();
   const navigate = useNavigate();
 
-  const [steps, setSteps] = useState<"signUp" | "verify">("signUp");
+  const [steps, setSteps] = useState<"signUp" | "verify">("verify");
   const [buttonStatus, setButtonStatus] = useState<boolean>(false);
 
   if (!isLoaded) {
@@ -61,7 +61,7 @@ const ClerkSignUp = () => {
         >
           {() => (
             <section className="bg-black/70 rounded-lg h-full w-full flex items-center justify-center">
-              <div className=" w-[40dvw] py-4 px-14 bg-black/50 backdrop-blur-sm text-white rounded-2xl">
+              <div className="py-4 px-14 bg-black/50 backdrop-blur-sm text-white rounded-2xl">
                 <h1 className="my-2 text-center font-medium text-3xl text-violet-600">
                   Every Hero Has a Beginning!
                 </h1>
@@ -175,7 +175,6 @@ const ClerkSignUp = () => {
             code: "",
           }}
           onSubmit={async (values, { setSubmitting }) => {
-            console.log("im values formik", values);
             if (!isLoaded) return;
             try {
               if (buttonStatus) return;
@@ -202,11 +201,15 @@ const ClerkSignUp = () => {
         >
           {() => (
             <section className="bg-black/70 rounded-lg h-full w-full flex items-center justify-center">
-              <div className=" w-[40dvw] p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl">
-                <h1 className="my-2 text-center font-medium text-3xl text-violet-600">
+              <div className="p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl space-y-2">
+                <h1 className="mx-10 text-center font-medium text-3xl text-violet-600">
                   Verification Code
                 </h1>
-                <p className="my-4 text-center text-gray-400 font-medium">
+                <span className="block text-center text-gray-400 font-medium">
+                  Enter the OTP
+                </span>
+
+                <p className="text-center text-gray-400 font-medium">
                   We sended to your E-mail
                 </p>
                 <Form className="">
