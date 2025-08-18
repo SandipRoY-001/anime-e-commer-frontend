@@ -23,3 +23,17 @@ interface IpriceDetails {
   Fee: number;
   FinalAmount: number;
 }
+
+interface PostOffice {
+  Name: string;
+  District: string;
+  State: string;
+  Block?: string;
+  Taluk?: string;
+}
+
+interface PincodeResponse {
+  Message: string;
+  Status: string;
+  PostOffice: PostOffice[] | null;
+}

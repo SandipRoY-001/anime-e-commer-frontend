@@ -1,7 +1,7 @@
 const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
   const stock = product.sellers.find((e) => e.stock > 0) || product.sellers[0];
   return (
-    <div className="h-[24rem] p-3 text-sm text-center  hover:shadow-lg hover:shadow-gray-400 ">
+    <div className="h-[24rem] p-3 text-sm text-center hover:shadow-lg hover:shadow-gray-400 ">
       <img
         className="mx-auto h-[60%] object-cover"
         src={product.image}

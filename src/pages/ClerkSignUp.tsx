@@ -10,7 +10,7 @@ const ClerkSignUp = () => {
   const { isSignedIn } = useUser();
   const navigate = useNavigate();
 
-  const [steps, setSteps] = useState<"signUp" | "verify">("verify");
+  const [steps, setSteps] = useState<"signUp" | "verify">("signUp");
   const [buttonStatus, setButtonStatus] = useState<boolean>(false);
 
   if (!isLoaded) {

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { SignedIn, SignedOut, useClerk } from "@clerk/clerk-react";
 import SearchBar from "../SearchBar";
+import ThemeButton from "../LightandDarkButton";
 
 export interface Imenu {
   catagory: string[];
@@ -118,34 +119,6 @@ const UserHeader = () => {
     },
   });
   const [showProfile, setShowProfile] = useState<boolean>(false);
-  const [isDark, setIsDark] = useState<boolean>(
-    () => localStorage.getItem("theme") === "dark"
-  );
-
-  // inislise handle dark mode
-  useEffect(() => {
-    const theme = localStorage.getItem("theme");
-
-    if (theme === "dark") {
-      document.body.classList.add("dark");
-      setIsDark(true);
-    } else {
-      document.body.classList.remove("dark");
-      setIsDark(false);
-    }
-  }, []);
-
-  const handleDarkMode = () => {
-    if (isDark) {
-      localStorage.setItem("theme", "light");
-      setIsDark(false);
-      document.body.classList.remove("dark");
-    } else {
-      localStorage.setItem("theme", "dark");
-      setIsDark(true);
-      document.body.classList.add("dark");
-    }
-  };
 
   const handleBurgerMenu = () => {
     setBurgerMenu(!showBurgerMenu);
@@ -477,10 +450,13 @@ const UserHeader = () => {
                     <ArrowUpDown className="" size={16} />
                   </div>
 
-                  <div className="w-full flex items-center justify-between hover:font-medium  hover:text-violet-500 cursor-pointer">
+                  <Link
+                    to={"/user"}
+                    className="w-full flex items-center justify-between hover:font-medium  hover:text-violet-500 cursor-pointer"
+                  >
                     <p>My Profile</p>
                     <UserPen size={16} />
-                  </div>
+                  </Link>
 
                   <div
                     className="w-full  flex items-center justify-between font-medium text-violet-500 cursor-pointer"
@@ -494,22 +470,7 @@ const UserHeader = () => {
             )}
           </div>
         </SignedIn>
-
-        <button
-          className="p-2 bg-gray-300 w-[80px] rounded-full text-violet-800 border-none outline-none"
-          type="button"
-          onClick={handleDarkMode}
-        >
-          {isDark ? (
-            <MoonStar
-              className="bg-white rounded-full p-1 ml-auto duration-300 transition-all"
-              strokeWidth={1.5}
-              size={30}
-            />
-          ) : (
-            <Sun className="bg-white rounded-full p-1 mr-auto" size={30} />
-          )}
-        </button>
+        <ThemeButton />
       </div>
     </header>
   );

@@ -52,7 +52,7 @@ const ClerkLogin = () => {
             }
           }}
         >
-          {({ isSubmitting }) => (
+          {({}) => (
             <section className="bg-black/70 rounded-lg h-full w-full flex items-center justify-center">
               <div className=" w-[40dvw] p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl">
                 <h1 className="my-2 text-center font-medium text-3xl text-violet-600">

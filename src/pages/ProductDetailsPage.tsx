@@ -192,20 +192,20 @@ const ProductDetailsPage = () => {
     },
   ]);
   return (
-    <main>
+    <main className="space-y-6">
       {/* product details */}
-      <section className="flex">
+      <section className="grid xl:grid-cols-2 px-4 max-xl:space-y-3">
         {/* product leftSide Con */}
-        <div className="px-10 w-[50%]">
+        <div className="xl:px-10">
           {/* DISPLAY NAVIGATION */}
-          <h2 className="my-6 text-gray-500">
+          <h2 className="my-6 max-xl:text-center text-gray-500 dark:text-gray-200">
             <span>{product.category}</span>{" "}
             <ChevronRight className="inline-block" />
             <span>{product.genres}</span>
             <ChevronRight className="inline-block" />
             <span>{product.seriesName}</span>
             <ChevronRight className="inline-block" />
-            <span className="text-violet-700 font-bold">{product.title}</span>
+            <span className="text-violet-600 font-bold">{product.title}</span>
           </h2>
           <img
             className="mx-auto px-8 h-[80%] object-cover rounded-lg"
@@ -214,8 +214,8 @@ const ProductDetailsPage = () => {
           />
         </div>
         {/* Product rightSide Con*/}
-        <div className="px-10 w-[50%] space-y-2">
-          <h2 className="mt-6 text-violet-700 font-bold">
+        <div className="xl:px-10 space-y-3">
+          <h2 className="mt-6 text-violet-600 font-bold">
             {product.seriesName}
           </h2>
           <h3 className="text-2xl font-extrabold">{product.title}</h3>
@@ -223,10 +223,10 @@ const ProductDetailsPage = () => {
           <div className="flex justify-between items-center">
             {/* price */}
             <div className="space-x-4">
-              <span className="line-through text-gray-400">
+              <span className="line-through text-gray-400 dark:text-gray-200">
                 {product.sellers[0].price.toFixed(2)}
               </span>
-              <span className="text-violet-700 text-2xl font-bold">
+              <span className="text-violet-600 text-2xl font-bold">
                 Rs.{" "}
                 {(
                   product.sellers[0].price -
@@ -235,7 +235,7 @@ const ProductDetailsPage = () => {
               </span>
             </div>
             {/* review */}
-            <span className="text-gray-500 font-semibold">
+            <span className="text-gray-500 dark:text-gray-200 font-semibold">
               {product.review.length} reviews
             </span>
           </div>
@@ -248,23 +248,23 @@ const ProductDetailsPage = () => {
           </div>
           {/* seasons */}
           <div>
-            <h3 className="font-semibold text-gray-500">
-              Vol: <span className="text-violet-700">{product.vol}</span>
+            <h3 className="font-semibold text-gray-500 dark:text-gray-200">
+              Vol: <span className="text-violet-600">{product.vol}</span>
             </h3>
             <p> list of season </p>
           </div>
           {/* buttons con */}
           <div className="flex items-center justify-evenly font-bold space-x-4">
-            <button className="py-2 w-[50%] text-violet-700 bg-white/35 dark:bg-black/35 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400">
+            <button className="py-2 w-[50%] text-violet-600 bg-white/35 dark:bg-black/35 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400">
               Add to Wishlist
             </button>
-            <button className="py-2 w-[50%] text-violet-700 bg-white/35 dark:bg-black/35 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400">
+            <button className="py-2 w-[50%] text-violet-600 bg-white/35 dark:bg-black/35 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400">
               Add to Bag
             </button>
           </div>
           {/* delivery terms & condition con */}
           <div>
-            <span className="inline-block underline text-xs text-gray-500 font-semibold">
+            <span className="inline-block underline text-xs text-gray-500 dark:text-gray-200 font-semibold">
               Delivery Terms & Condition
             </span>
             <h3 className="text-viaolet-700 font-bold">
@@ -307,8 +307,8 @@ const ProductDetailsPage = () => {
         </div>
       </section>
       {/* display similer Products */}
-      <section className="px-10">
-        <h2 className="text-violet-700 text-2xl font-bold">
+      <section className="px-4 xl:px-10">
+        <h2 className="text-violet-600 text-2xl font-bold">
           Similer Series <ChevronDown className="inline-block" />
         </h2>
         <ScrollableAutoCards items={similerProducts} />

@@ -7,24 +7,40 @@ import Products from "./pages/ProductsPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
 import WishlistPage from "./pages/WishlistPage";
 import BagPage from "./pages/BagPage";
+import CheckoutLayout from "./layout/CheckoutLayout";
+import AddressPage from "./pages/AddressPage";
+import PaymentSuccessPage from "./pages/PaymentSuccessPage";
+import UserDashboardLayout from "./layout/UserDashboardLayout";
+import UserOverviewPage from "./pages/userdashboardPages/UserOverviewPage";
+import UserProfilePage from "./pages/userdashboardPages/UserProfilePage";
 
 const MyRoutes = () => {
   return (
     <>
       <Routes>
-        <Route path="/login" element={<ClerkLogin />} />
-        <Route path="/signup" element={<ClerkSignUp />} />
+        <Route path="login" element={<ClerkLogin />} />
+        <Route path="signup" element={<ClerkSignUp />} />
         <Route path="/" element={<ProductLayout />}>
           <Route index element={<Home />} />
-          <Route path="/products/:category" element={<Products />} />
-          <Route path="/products/:category/:geners" element={<Products />} />
-          <Route path="/products/wishlist" element={<WishlistPage />} />
-          <Route path="/products/bag" element={<BagPage />} />
-
-          <Route path="/product/:id" element={<ProductDetailsPage />} />
+          <Route path="product/:id" element={<ProductDetailsPage />} />
+          <Route path="products">
+            <Route path=":category" element={<Products />} />
+            <Route path="wishlist" element={<WishlistPage />} />
+          </Route>
           <Route />
         </Route>
-        <Route path="/saller" element={<h1>im saller homw page</h1>} />
+        <Route path="checkout" element={<CheckoutLayout />}>
+          <Route path="bag" element={<BagPage />} />
+          <Route path="address" element={<AddressPage />} />
+          <Route path="payment" />
+          <Route path="success" element={<PaymentSuccessPage />} />
+        </Route>
+        <Route path="user" element={<UserDashboardLayout />}>
+          <Route index element={<UserOverviewPage />} />
+          <Route path="profile" element={<UserProfilePage />} />
+          <Route />
+        </Route>
+        <Route path="/saller" element={<h1>im saller page</h1>} />
       </Routes>
     </>
   );
