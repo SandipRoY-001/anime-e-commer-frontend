@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import {
   ListFilterPlus,
@@ -12,10 +12,55 @@ import {
   ArrowDownNarrowWide,
   ArrowUpWideNarrow,
   Check,
+  X,
 } from "lucide-react";
 import ProductCards from "../Compunents/ProductCards";
+import { useGetProductsQuery } from "../services/backendProducts";
+import { motion } from "motion/react";
+
+import { type Variants } from "framer-motion";
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      staggerChildren: 0.1,
+      duration: 0.6,
+      ease: [0.25, 0.1, 0.25, 1], // use cubic-bezier array instead of string
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 15 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.25, 0.1, 0.25, 1], // same here
+    },
+  },
+};
 
 const Products = () => {
+  const params = useParams();
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // fatching data
+  const queryString = `${
+    params.category
+      ? `category=${params.category.toString().toLowerCase()}&`
+      : ""
+  }${searchParams.toString().toLowerCase()}`;
+
+  const { data, isLoading } = useGetProductsQuery(queryString, {
+    refetchOnMountOrArgChange: true,
+  });
+
   const [sortBy, setSortBy] = useState<{
     showMenu: boolean;
     value: "" | "populerSeries" | "lowToHigh" | "highToLow";
@@ -24,453 +69,173 @@ const Products = () => {
     value: "",
   });
 
+  const filterProducts = useMemo(() => {
+    if (!data?.products) return [];
+
+    return data.products.slice().sort((a, b) => {
+      switch (sortBy.value) {
+        case "highToLow": {
+          const aSeller = a.sellers.find((s) => s.stock > 0) || a.sellers[0];
+          const bSeller = b.sellers.find((s) => s.stock > 0) || b.sellers[0];
+          const aPrice = aSeller?.price || 0;
+          const bPrice = bSeller?.price || 0;
+          return bPrice - aPrice;
+        }
+        case "lowToHigh": {
+          const aSeller = a.sellers.find((s) => s.stock > 0) || a.sellers[0];
+          const bSeller = b.sellers.find((s) => s.stock > 0) || b.sellers[0];
+          const aPrice = aSeller?.price || 0;
+          const bPrice = bSeller?.price || 0;
+          return aPrice - bPrice;
+        }
+        default:
+          return 0;
+      }
+    });
+  }, [data?.products, sortBy.value]);
+
   const [filter, setFilter] = useState<{
     showMenu: boolean;
-    value: "category" | "geners" | "price";
+    value: "category" | "genres" | "price";
   }>({
     showMenu: false,
     value: "category",
   });
-  const [products, setProducts] = useState<Iproduct[]>([
-    {
-      id: "1",
-      seriesName: "Attack on Titan",
-      vol: 34,
-      title: "Attack on Titan Complete Box Set",
-      description:
-        "In a world where humanity lives in cities surrounded by enormous walls to protect themselves from giant humanoid Titans, young Eren Yeager joins the military to fight the Titans after his mother is killed and his hometown is destroyed.",
-      category: "Manga",
-      genres: "Dark Fantasy, Action, Post-Apocalyptic",
-      image:
-        "https://m.media-amazon.com/images/M/MV5BZjliODY5MzQtMmViZC00MTZmLWFhMWMtMjMwM2I3OGY1MTRiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-      review: "8900",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 6500,
-          discount: 15,
-        },
-      ],
-    },
-    {
-      id: "2",
-      seriesName: "Death Note",
-      vol: 12,
-      title: "Death Note Black Edition Complete",
-      description:
-        "Light Yagami finds a supernatural notebook that allows him to kill anyone by writing their name while picturing their face. He begins a secret crusade to eliminate criminals, pursued by the mysterious detective L.",
-      category: "Manga",
-      genres: "Psychological Thriller, Supernatural, Crime",
-      image:
-        "https://upload.wikimedia.org/wikipedia/en/thumb/7/72/Death_Note_Characters.jpg/250px-Death_Note_Characters.jpg",
-      review: "7200",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 3200,
-          discount: 10,
-        },
-      ],
-    },
-    {
-      id: "3",
-      seriesName: "Fullmetal Alchemist",
-      vol: 27,
-      title: "Fullmetal Alchemist Complete Box Set",
-      description:
-        "Two brothers search for the Philosopher's Stone after an attempt to revive their deceased mother goes horribly wrong, leaving one with a mechanical body and the other missing limbs.",
-      category: "Manga",
-      genres: "Adventure, Steampunk, Fantasy",
-      image:
-        "https://m.media-amazon.com/images/M/MV5BNDczZWMyMjEtZDI0ZS00YThjLWE2MjEtNTIxNmVmZDhkNDg5XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-      review: "6800",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 5400,
-          discount: 20,
-        },
-      ],
-    },
-    {
-      id: "4",
-      seriesName: "Naruto",
-      vol: 72,
-      title: "Naruto Complete Series",
-      description:
-        "Naruto Uzumaki, a young ninja who seeks recognition from his peers and dreams of becoming the Hokage, the leader of his village. The story follows his growth from a mischievous orphan to a powerful ninja.",
-      category: "Manga",
-      genres: "Adventure, Martial Arts, Fantasy",
-      image:
-        "https://m.media-amazon.com/images/M/MV5BZTNjOWI0ZTAtOGY1OS00ZGU0LWEyOWYtMjhkYjdlYmVjMDk2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-      review: "15300",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 10500,
-          discount: 25,
-        },
-      ],
-    },
-    {
-      id: "5",
-      seriesName: "Demon Slayer",
-      vol: 23,
-      title: "Demon Slayer Complete Set",
-      description:
-        "After his family is slaughtered and his sister turned into a demon, Tanjiro Kamado becomes a demon slayer to find a cure for his sister and avenge his family.",
-      category: "Manga",
-      genres: "Dark Fantasy, Martial Arts, Supernatural",
-      image:
-        "https://m.media-amazon.com/images/M/MV5BMWU1OGEwNmQtNGM3MS00YTYyLThmYmMtN2FjYzQzNzNmNTE0XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg",
-      review: "9700",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 4600,
-          discount: 18,
-        },
-      ],
-    },
-    {
-      id: "6",
-      seriesName: "Tokyo Ghoul",
-      vol: 30,
-      title: "Tokyo Ghoul + Tokyo Ghoul:re Complete",
-      description:
-        "Ken Kaneki, a college student, becomes a half-ghoul after an encounter with one. He must now navigate the dangerous world of ghouls while trying to retain his humanity.",
-      category: "Manga",
-      genres: "Dark Fantasy, Horror, Psychological",
-      image:
-        "https://m.media-amazon.com/images/M/MV5BZWI2NzZhMTItOTM3OS00NjcyLThmN2EtZGZjMjlhYWMwODMzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-      review: "8400",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 5900,
-          discount: 15,
-        },
-      ],
-    },
-    {
-      id: "7",
-      seriesName: "One Piece",
-      vol: 100,
-      title: "One Piece Vol. 1-100 Box Collection",
-      description:
-        "Monkey D. Luffy and his pirate crew explore the Grand Line in search of the world's ultimate treasure, the One Piece, to become the next Pirate King.",
-      category: "Manga",
-      genres: "Adventure, Fantasy, Comedy",
-      image:
-        "https://upload.wikimedia.org/wikipedia/en/9/90/One_Piece%2C_Volume_61_Cover_%28Japanese%29.jpg",
-      review: "22300",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 15000,
-          discount: 10,
-        },
-      ],
-    },
-    {
-      id: "8",
-      seriesName: "Bleach",
-      vol: 74,
-      title: "Bleach Complete Box Set",
-      description:
-        "Ichigo Kurosaki gains the powers of a Soul Reaper and must protect humans from evil spirits and guide departed souls to the afterlife.",
-      category: "Manga",
-      genres: "Supernatural, Action, Adventure",
-      image:
-        "https://upload.wikimedia.org/wikipedia/en/thumb/7/72/Bleachanime.png/250px-Bleachanime.png",
-      review: "10100",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 11000,
-          discount: 22,
-        },
-      ],
-    },
-    {
-      id: "9",
-      seriesName: "Dragon Ball Z",
-      vol: 26,
-      title: "Dragon Ball Z Complete Edition",
-      description:
-        "Goku and his friends defend Earth against extraterrestrial enemies including powerful Saiyans, androids, and magical creatures.",
-      category: "Manga",
-      genres: "Martial Arts, Adventure, Science Fiction",
-      image:
-        "https://m.media-amazon.com/images/M/MV5BN2VlNTdlMzQtYzE5OC00YmYwLTgyZTItYjEzMWY0ZDNjMTJhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-      review: "7600",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 5200,
-          discount: 12,
-        },
-      ],
-    },
-    {
-      id: "10",
-      seriesName: "Spy x Family",
-      vol: 12,
-      title: "Spy x Family Complete Vol. 1–12",
-      description:
-        "A spy forms a fake family to complete a mission, unaware that his 'wife' is an assassin and 'daughter' is a telepath in this action-comedy series.",
-      category: "Manga",
-      genres: "Action, Comedy, Slice of Life",
-      image:
-        "https://m.media-amazon.com/images/I/81eVcxUwfRL._UF1000,1000_QL80_.jpg",
-      review: "4500",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 3000,
-          discount: 8,
-        },
-      ],
-    },
-    {
-      id: "11",
-      seriesName: "No Game No Life",
-      vol: 10,
-      title: "No Game No Life Complete Set",
-      description:
-        "Two genius siblings are transported to a world where all conflicts are resolved through games, and they aim to conquer the sixteen races and challenge the god of this world.",
-      category: "Light Novel",
-      genres: "Fantasy, Adventure, Comedy",
-      image: "https://cdn2.penguin.com.au/covers/original/9781626920798.jpg",
-      review: "3200",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 2600,
-          discount: 10,
-        },
-      ],
-    },
-    {
-      id: "12",
-      seriesName: "That Time I Got Reincarnated as a Slime",
-      vol: 22,
-      title: "Tensei Shitara Slime Datta Ken Complete",
-      description:
-        "A man is killed and reincarnated in a fantasy world as a slime with unique powers, building a nation of monsters and becoming one of the most powerful beings in the world.",
-      category: "Light Novel",
-      genres: "Isekai, Fantasy, Adventure",
-      image:
-        "https://m.media-amazon.com/images/M/MV5BOTczMjM3MDUtYmZjMC00YzZhLWE4ODQtNjg5YWU4NTJjNzY2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-      review: "5600",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 4800,
-          discount: 15,
-        },
-      ],
-    },
-    {
-      id: "13",
-      seriesName: "Konosuba: God's Blessing on This Wonderful World!",
-      vol: 17,
-      title: "Konosuba Complete Collection",
-      description:
-        "After dying a laughable death, Kazuma Sato is sent to a fantasy world where he forms a dysfunctional party with a goddess, a masochistic knight, and an explosion-obsessed mage.",
-      category: "Light Novel",
-      genres: "Fantasy, Comedy, Parody",
-      image:
-        "https://m.media-amazon.com/images/M/MV5BNTQ5NzJjMjgtNDliNC00YTdmLWJiOTQtYWRiMzY4OWU5NGQ3XkEyXkFqcGc@._V1_.jpg",
-      review: "4100",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 3500,
-          discount: 10,
-        },
-      ],
-    },
-    {
-      id: "14",
-      seriesName: "The Rising of the Shield Hero",
-      vol: 22,
-      title: "Shield Hero Complete Series",
-      description:
-        "Summoned to another world as the Shield Hero, Naofumi Iwatani is betrayed and must rise from his outcast status to save the world from waves of catastrophe.",
-      category: "Light Novel",
-      genres: "Isekai, Fantasy, Drama",
-      image:
-        "https://m.media-amazon.com/images/M/MV5BZjc4ZGZkNjMtZTRkYS00Mjk4LTgwMzAtMzg1MWZlZjcxNDRhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-      review: "3700",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 4400,
-          discount: 12,
-        },
-      ],
-    },
-    {
-      id: "15",
-      seriesName: "Re:Zero - Starting Life in Another World",
-      vol: 33,
-      title: "Re:Zero Complete Series",
-      description:
-        "Subaru Natsuki is transported to another world where he gains the ability to return from death, using this power to protect those he cares about.",
-      category: "Light Novel",
-      genres: "Isekai, Psychological, Dark Fantasy",
-      image:
-        "https://m.media-amazon.com/images/S/pv-target-images/a2e155cde2d8de89506c69a4351b93c8522b90acadafaf1406bc46cbc65fbd36.jpg",
-      review: "6900",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 6200,
-          discount: 8,
-        },
-      ],
-    },
-    {
-      id: "16",
-      seriesName: "Overlord",
-      vol: 18,
-      title: "Overlord Complete Collection",
-      description:
-        "A veteran MMORPG player finds himself trapped in the game world as his powerful skeletal avatar, ruling over the NPCs who have gained sentience.",
-      category: "Light Novel",
-      genres: "Dark Fantasy, Isekai, Adventure",
-      image:
-        "https://m.media-amazon.com/images/I/81cI9woulbL._UF1000,1000_QL80_.jpg",
-      review: "5200",
-      sellers: [
-        {
-          sellerId: "seller1",
-          stock: 100,
-          price: 3900,
-          discount: 10,
-        },
-      ],
-    },
-  ]);
 
-  const params = useParams();
-  const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const currentPage = Number(searchParams.get("page") || 1);
-  const urlGenersQuery = useRef<string[] | []>(
-    searchParams.get("geners")?.split(",") || []
-  );
+  const currentPage = data?.nextPage || 1;
+  const [urlGenresQuery, setUrlGenresQuery] = useState<string[]>([]);
+
+  useEffect(() => {
+    const genres = searchParams.get("genres")?.split(",") || [];
+    setUrlGenresQuery(genres);
+  }, [searchParams]);
 
   const handleGenresCheckBox = (e: ChangeEvent<HTMLInputElement>) => {
-    let updateGeners: string[];
     if (e.target.checked) {
-      updateGeners = [...new Set([...urlGenersQuery.current, e.target.value])];
+      setUrlGenresQuery((prev) => {
+        const next = prev.includes(e.target.value)
+          ? prev
+          : [...prev, e.target.value];
+        searchParams.set("genres", next.join(","));
+        searchParams.set("page", "1");
+        setSearchParams(searchParams);
+        return next;
+      });
     } else {
-      updateGeners = urlGenersQuery.current.filter(
-        (string) => string !== e.target.value
-      );
+      setUrlGenresQuery((prev) => {
+        const next = prev.filter((g) => g !== e.target.value);
+        next.length > 0
+          ? searchParams.set("genres", next.join(","))
+          : searchParams.delete("genres");
+        searchParams.set("page", "1");
+        setSearchParams(searchParams);
+        return next;
+      });
     }
-
-    urlGenersQuery.current = updateGeners;
-
-    if (urlGenersQuery.current.length > 0) {
-      searchParams.set("geners", urlGenersQuery.current.join(","));
-    } else {
-      searchParams.delete("geners");
-    }
-    setSearchParams(searchParams);
   };
+
+  if (isLoading) return <p>loading...</p>;
 
   return (
     <main className="h-max">
       {/* display navigation */}
-      <section className="my-4 px-6 text-gray-800">
-        <p className="text-sm dark:text-white">
-          <span>Home /</span>{" "}
-          {params.category ? (
+      <motion.section
+        className="my-4 px-6 text-white"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+      >
+        <p className="text-sm text-violet-800 ">
+          <span className="font-semibold">Home {">"}</span>{" "}
+          {params.category && (
             <span
               className={`${
-                !params.geners ? "font-semibold text-violet-600" : ""
-              }`}
+                urlGenresQuery.length > 0 ? "text-violet-800" : "text-white"
+              } font-semibold`}
             >
-              {params.category} {params.geners && "/"}
-            </span>
-          ) : null}{" "}
-          {params.geners ? (
-            <span className="font-bold  text-violet-600">{params.geners}</span>
-          ) : null}
-        </p>
-      </section>
-      {/* display numbers of products found  */}
-      <section>
-        <p className="my-4 px-6 text-sm text-gray-500 dark:text-white">
-          {params.geners ? (
-            <span className="font-bold text-base text-violet-600">
-              {params.geners}
-            </span>
-          ) : (
-            <span className="font-bold text-base text-violet-600">
-              {params.category}
+              {params.category} {urlGenresQuery.length > 0 && ">"}
             </span>
           )}{" "}
-          - 50 items
+          {urlGenresQuery.length > 0 && (
+            <span className="font-semibold text-white">
+              {urlGenresQuery.join(" > ")}
+            </span>
+          )}
         </p>
-      </section>
-      {/*filter con and products display con */}
+      </motion.section>
+      {/* display numbers of products found  */}
+      {data?.total && (
+        <motion.section
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
+        >
+          <p className="my-4 px-6 text-sm text-white">
+            {params.geners ? (
+              <span className="font-bold text-base text-violet-800">
+                {params.geners}
+              </span>
+            ) : (
+              <span className="font-bold text-base text-violet-800">
+                {params.category} -
+              </span>
+            )}{" "}
+            {data.total} items
+          </p>
+        </motion.section>
+      )}
+
+      {/* splite con */}
       <section className="flex max-xl:flex-col">
         {/* filter Con */}
         <aside className=" w-[20%] hidden xl:block ">
-          <h2 className="font-semibold text-lg text-violet-600 px-6 py-[0.8rem] border-b border-gray-300 dark:border-gray-500">
+          <motion.h2
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="font-semibold text-lg text-violet-800 px-6 py-[0.8rem] border-b border-gray-300 dark:border-gray-500"
+          >
             Filters
-          </h2>
+          </motion.h2>
           {/* genres filter con */}
-          <section className="px-6 pb-2 text-xs font-semibold text-gray-600 dark:text-white border-b border-r border-gray-300 dark:border-gray-500">
-            <h3 className="p-2 text-sm font-semibold text-violet-600">
+          <motion.section
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="px-6 pb-2 text-xs text-white font-semibold border-b border-r border-gray-300 dark:border-gray-500"
+          >
+            <h3 className="p-2 text-sm font-semibold text-violet-800">
               Genres
             </h3>
             <div className="space-y-3">
-              <label className="flex items-center">
-                <input
-                  value={"action"}
-                  checked={urlGenersQuery.current.some(
-                    (value) => value === "action"
-                  )}
-                  className="mr-2 accent-violet-800 w-4 h-4 outline-none"
-                  type="checkbox"
-                  onChange={handleGenresCheckBox}
-                />
-                Action
-              </label>
-              <label className="flex items-center">
-                <input
-                  value={"comedy"}
-                  checked={urlGenersQuery.current.some(
-                    (value) => value === "comedy"
-                  )}
-                  className="mr-2 accent-violet-800 w-4 h-4 outline-none"
-                  type="checkbox"
-                  onChange={handleGenresCheckBox}
-                />
-                Comedy
-              </label>
+              {data?.genres?.length ? (
+                data?.genres?.map((genres, i) => (
+                  <motion.label
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: i * 0.05 }}
+                    key={genres}
+                    className="flex items-center"
+                  >
+                    <input
+                      value={genres}
+                      checked={urlGenresQuery.some(
+                        (str) =>
+                          str.toString().toUpperCase() ===
+                          genres.toString().toUpperCase()
+                      )}
+                      className="mr-2 accent-violet-800 w-4 h-4 outline-none"
+                      type="checkbox"
+                      onChange={handleGenresCheckBox}
+                    />
+                    {genres}
+                  </motion.label>
+                ))
+              ) : (
+                <div className="text-black">no product found</div>
+              )}
             </div>
-          </section>
+          </motion.section>
           {/* price range */}
           <section className="px-6 pb-2 text-sm border-b border-r border-gray-300  dark:border-gray-500">
             <h3 className="p-2 font-semibold text-violet-600">Price Range</h3>
@@ -587,14 +352,14 @@ const Products = () => {
                     </li>
                     <li
                       className={`${
-                        filter.value === "geners"
+                        filter.value === "genres"
                           ? "bg-white dark:bg-[#1b1b1b] text-violet-600 font-semibold "
                           : ""
                       } hover:text-violet-600 hover:font-semibold cursor-pointer flex items-center justify-center gap-2`}
                       onClick={() =>
                         setFilter((prev) => ({
                           ...prev,
-                          value: "geners",
+                          value: "genres",
                         }))
                       }
                     >
@@ -652,16 +417,14 @@ const Products = () => {
                       </p>
                     </div>
                   )}
-                  {filter.value === "geners" && (
+                  {filter.value === "genres" && (
                     <div
                       className="text-sm py-6 px-4 space-y-2"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <label
                         className={`${
-                          urlGenersQuery.current.some(
-                            (value) => value === "action"
-                          )
+                          urlGenresQuery.some((value) => value === "action")
                             ? "text-violet-600 font-semibold"
                             : ""
                         } flex items-center justify-between px-16 cursor-pointer hover:font-semibold`}
@@ -671,7 +434,7 @@ const Products = () => {
                           className="h-4 w-4 accent-violet-800 border-none"
                           type="checkbox"
                           value={"action"}
-                          checked={urlGenersQuery.current.some(
+                          checked={urlGenresQuery.some(
                             (value) => value === "action"
                           )}
                           onChange={handleGenresCheckBox}
@@ -681,9 +444,7 @@ const Products = () => {
 
                       <label
                         className={`${
-                          urlGenersQuery.current.some(
-                            (value) => value === "comedy"
-                          )
+                          urlGenresQuery.some((value) => value === "comedy")
                             ? "text-violet-600 font-semibold"
                             : ""
                         } flex items-center justify-between px-16 cursor-pointer hover:font-semibold`}
@@ -693,7 +454,7 @@ const Products = () => {
                           className="h-4 w-4 accent-violet-800 border-none"
                           type="checkbox"
                           value={"comedy"}
-                          checked={urlGenersQuery.current.some(
+                          checked={urlGenresQuery.some(
                             (value) => value === "comedy"
                           )}
                           onChange={handleGenresCheckBox}
@@ -702,7 +463,7 @@ const Products = () => {
                       </label>
                       <label
                         className={`${
-                          urlGenersQuery.current.some(
+                          urlGenresQuery.some(
                             (value) => value === "sliceoflife"
                           )
                             ? "text-violet-600 font-semibold"
@@ -714,7 +475,7 @@ const Products = () => {
                           className="h-4 w-4 accent-violet-800 border-none"
                           type="checkbox"
                           value={"sliceoflife"}
-                          checked={urlGenersQuery.current.some(
+                          checked={urlGenresQuery.some(
                             (value) => value === "sliceoflife"
                           )}
                           onChange={handleGenresCheckBox}
@@ -749,15 +510,43 @@ const Products = () => {
         {/* products Con */}
         <section className="w-full xl:w-[80%]">
           {/* filter buttons & sortby button con */}
-          <section className="hidden xl:flex items-center justify-between px-8 py-2 border-b border-gray-300 dark:border-gray-500">
-            {/* remove filter con */}
+          <motion.section
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+            className="hidden xl:flex items-center justify-between px-8 py-2 border-b border-gray-300 dark:border-gray-500"
+          >
+            {/* filter con */}
             <div>
-              <span className="font-medium text-sm text-gray-500">
-                Remove Filters :
+              <span className="font-medium text-sm text-violet-800 cursor-default">
+                Remove Filters :{" "}
+                {[...searchParams.keys()].map((key, i) => (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3, delay: i * 0.05 }}
+                    className=" mx-2 py-2 px-3 text-xs font-semibold rounded-full bg-white/20 dark:bg-[#1b1b1b] "
+                    key={i}
+                  >
+                    {key}{" "}
+                    <X
+                      className="inline text-white font-normal cursor-pointer"
+                      size={18}
+                      onClick={() => {
+                        const newParams = new URLSearchParams(searchParams);
+                        newParams.delete(key);
+                        setSearchParams(newParams);
+                      }}
+                    />
+                  </motion.span>
+                ))}
               </span>
             </div>
             {/* custom sort by button, list  */}
-            <div
+            <motion.div
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
               className="relative min-w-[12rem] py-2 px-4 text-sm border border-gray-300 dark:border-violet-800 text-white bg-violet-800 hover:cursor-pointer"
               onClick={() =>
                 setSortBy((prev) => ({ ...prev, showMenu: !prev.showMenu }))
@@ -784,7 +573,7 @@ const Products = () => {
               </button>
               {sortBy.showMenu && (
                 <div
-                  className="w-full flex flex-col absolute top-full right-0 whitespace-nowrap text-gray-900 dark:text-gray-400 bg-white dark:bg-[#1b1b1b] border border-gray-400 dark:border-[#1b1b1b]"
+                  className="w-full flex flex-col absolute top-full z-50 right-0 whitespace-nowrap text-gray-900 dark:text-gray-400 bg-white/60 dark:bg-[#1b1b1b]/60 backdrop-blur-sm border border-gray-400 dark:border-[#1b1b1b]"
                   onMouseLeave={() =>
                     setSortBy((prev) => ({ ...prev, showMenu: !prev.showMenu }))
                   }
@@ -836,24 +625,33 @@ const Products = () => {
                   </span>
                 </div>
               )}
-            </div>
-          </section>
+            </motion.div>
+          </motion.section>
           {/* display Products Cards Con */}
-          <section className="xl:p-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-6">
-            {products.map((e, i) => (
-              <ProductCards key={i} product={e} />
-            ))}
-          </section>
+          <motion.section
+            className="xl:p-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              staggerChildren: 0.1,
+              duration: 0.6,
+              ease: [0.25, 0.1, 0.25, 1],
+            }}
+          >
+            {data?.products &&
+              filterProducts.map((obj, i) => (
+                <ProductCards key={i} product={obj} />
+              ))}
+          </motion.section>
 
           {/* pagination */}
           <section className="hidden xl:flex items-center justify-center py-10 border-t border-gray-300 dark:border-gray-500 gap-8 ">
             <button
-              className="p-2 disabled:text-gray-500 flex items-center"
+              className="p-2 disabled:text-gray-500 disabled:cursor-not-allowed flex items-center"
               disabled={currentPage <= 1}
               onClick={() => {
                 if (currentPage > 1) {
                   const newPramas = searchParams;
-                  console.log(alert(newPramas));
                   newPramas.set("page", String(1));
                   setSearchParams(newPramas);
                 }
@@ -863,7 +661,7 @@ const Products = () => {
               Page 1
             </button>
             <button
-              className="p-2  disabled:text-gray-500 font-semibold  flex items-center border border-gray-300 dark:border-gray-500"
+              className="p-2 disabled:text-gray-500 disabled:cursor-not-allowed font-semibold  flex items-center border border-gray-300 dark:border-gray-500"
               disabled={currentPage <= 1}
               onClick={() => {
                 if (currentPage > 1) {
@@ -877,9 +675,17 @@ const Products = () => {
               Previous
             </button>
             <span className="text-xs font-semibold mx-8">
-              {currentPage} of 1000
+              {currentPage} of {data?.totalPages}
             </span>
-            <button className="p-2 flex items-center border border-gray-300 dark:border-gray-500 font-bold">
+            <button
+              className="p-2 flex items-center border border-gray-300 dark:border-gray-500 font-bold disabled:text-gray-500 disabled:cursor-not-allowed"
+              disabled={data?.nextPage === data?.totalPages}
+              onClick={() => {
+                const newParams = searchParams;
+                newParams.set("page", String(currentPage + 1));
+                setSearchParams(newParams);
+              }}
+            >
               Next <ChevronRight className="inline-block " />
             </button>
           </section>

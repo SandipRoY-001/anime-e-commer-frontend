@@ -1,22 +1,34 @@
-interface IproductMore {
+interface IProductMore {
   sellerId: string;
   stock: number;
   price: number;
   discount: number;
+  salesCount: number;
 }
 
-interface Iproduct {
-  id: string;
+enum ProductCategory {
+  LightNovel = "light-novel",
+  Manga = "manga",
+  Comics = "comics",
+}
+
+interface IProduct {
+  _id: string;
   seriesName: string;
-  vol: number;
   title: string;
   description: string;
-  category: string;
-  genres: string;
+  vol: number;
   image: string;
-  review: string;
-  sellers: IproductMore[];
+  category: ProductCategory;
+  genres: string;
+  reviews: string[];
+  rating: number;
+  ratingCount: number;
+  sellers: IProductMore[];
+  createdAt: Date;
+  updatedAt: Date;
 }
+
 interface IpriceDetails {
   totalMrp: number;
   discountMrp: number;

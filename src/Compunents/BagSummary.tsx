@@ -30,7 +30,7 @@ const BagSummary = () => {
   }, [selectedBagItems.items]);
   return (
     <motion.section
-      className="xl:w-[40%] h-max bg-violet-600 dark:bg-violet-800 text-black rounded-lg p-4 space-y-3"
+      className="xl:w-[40%] h-max bg-violet-600 dark:bg-violet-800 text-white rounded-lg p-4 space-y-3"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
@@ -45,13 +45,13 @@ const BagSummary = () => {
       </motion.h2>
 
       <motion.section
-        className="border border-gray-400 dark:border-violet-900 rounded-md p-2 space-y-2 bg-white/40 dark:bg-black/40 backdrop:blur-md"
+        className=" rounded-md p-2 space-y-2  bg-gradient-to-b from-white/30 to-violet-600 dark:to-violet-800 backdrop:blur-md"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
       >
         <motion.h3
-          className="text-violet-950 dark:text-violet-500 text-sm font-bold"
+          className="text-violet-900 text-sm font-bold"
           initial={{ opacity: 0, x: -15 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3, duration: 0.5, ease: "easeOut" }}
@@ -60,13 +60,13 @@ const BagSummary = () => {
         </motion.h3>
 
         <motion.section
-          className="space-y-2"
+          className="space-y-2 text-violet-200"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.6 }}
         >
           <motion.div
-            className="grid grid-cols-2 text-xs dark:text-white font-semibold space-x-4"
+            className="grid grid-cols-2 text-xs  font-semibold space-x-4"
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5 }}
@@ -78,26 +78,26 @@ const BagSummary = () => {
           </motion.div>
 
           <motion.div
-            className="grid grid-cols-2 text-xs dark:text-white font-semibold space-x-4"
+            className="grid grid-cols-2 text-xs font-semibold space-x-4"
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.55 }}
           >
             <span className="text-start ">Discount on MRP</span>
-            <span className="text-end text-green-700 dark:text-green-500">
+            <span className="text-end text-violet-900 dark:text-violet-950">
               - ₹{selectedBagItems.items.length > 0 && discountMrp}
             </span>
           </motion.div>
 
           <motion.div
-            className="grid grid-cols-2 text-xs dark:text-white font-semibold space-x-4"
+            className="grid grid-cols-2 text-xs font-semibold space-x-4"
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.6 }}
           >
             <span className="text-start ">
               Platform Fee{" "}
-              <button className="outline-none border-none text-sm text-violet-600">
+              <button className="outline-none border-none text-sm text-violet-900">
                 Know More
               </button>
             </span>
@@ -107,7 +107,7 @@ const BagSummary = () => {
           <hr className="border-t border-gray-400" />
 
           <motion.div
-            className="grid grid-cols-2 text-base font-semibold space-x-4 text-violet-900 dark:text-violet-500"
+            className="grid grid-cols-2 text-base font-semibold space-x-4 text-violet-900 dark:text-violet-950"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65 }}
@@ -131,8 +131,11 @@ const BagSummary = () => {
           onClick={() => {
             if (selectedBagItems.items.length <= 0)
               return toast.error("No Items Selected");
-            if (location.pathname === "/checkout/bag")
+            if (location.pathname === "/checkout/bag") {
               navigate("/checkout/address");
+            } else if (location.pathname === "/checkout/address") {
+              navigate("/checkout/payment");
+            }
           }}
         >
           {location.pathname === "/checkout/bag" && "Place Order"}

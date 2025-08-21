@@ -19,7 +19,7 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
 
   return (
     <motion.article
-      className="relative w-full m-2 p-3 flex items-center space-x-2 text-sm border border-gray-300 dark:border-violet-900 rounded-lg bg-white/40 dark:bg-black/40"
+      className="relative w-full m-2 p-3 flex items-center space-x-2 text-sm  rounded-lg bg-gradient-to-b from-white/20 to-violet-600 dark:to-violet-800"
       aria-labelledby={`product-title-${product.id}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -62,7 +62,7 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
       >
         <motion.h3
           id={`product-title-${product.id}`}
-          className="text-violet-700 font-semibold whitespace-nowrap overflow-hidden text-ellipsis"
+          className=" text-white font-semibold whitespace-nowrap overflow-hidden text-ellipsis"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.4 }}
@@ -71,7 +71,7 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
         </motion.h3>
 
         <motion.p
-          className="block text-gray-700 dark:text-gray-300 whitespace-nowrap overflow-hidden text-ellipsis"
+          className="block text-sm font-semibold text-gray-300 whitespace-nowrap overflow-hidden text-ellipsis"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.37, duration: 0.4 }}
@@ -86,16 +86,16 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.4 }}
         >
-          <span className="font-semibold text-violet-700">
+          <span className="font-semibold text-violet-900">
             Rs.{" "}
             {Math.floor(stock?.price - (stock?.price * stock?.discount) / 100)}
           </span>
-          <span className="text-xs text-gray-800 dark:text-gray-300 line-through">
+          <span className="text-xs text-gray-300 line-through">
             Rs.{" "}
             {product.sellers.find((e) => e.stock > 0)?.price ??
               product.sellers[0].price}
           </span>
-          <span className="text-xs text-violet-700">
+          <span className="text-sm text-violet-900">
             (
             {product.sellers.find((e) => e.stock > 0)?.discount ??
               product.sellers[0].discount}
@@ -105,7 +105,7 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
 
         {stock.stock <= 5 && (
           <motion.p
-            className="block text-start font-semibold text-violet-600"
+            className="block text-start font-semibold text-violet-900"
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45, duration: 0.4 }}
@@ -124,13 +124,13 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
       >
         <label
           htmlFor={`qty-${product.id}`}
-          className="font-semibold dark:font-normal"
+          className="font-semibold text-white"
         >
           Qty:
         </label>
         <select
           id={`qty-${product.id}`}
-          className="outline-none border border-gray-300 dark:border-gray-500 rounded-md dark:bg-black/20 text-violet-700"
+          className="outline-none border border-gray-300 rounded-md text-violet-700"
           defaultValue="1"
           aria-label={`Quantity for ${product.seriesName} ${product.title}`}
         >

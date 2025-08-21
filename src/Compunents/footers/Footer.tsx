@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router";
 import {
   Twitter,
@@ -7,35 +6,104 @@ import {
   ShieldCheck,
   RotateCcw,
 } from "lucide-react";
+import { motion } from "motion/react";
 
 const Footer = () => {
   return (
-    <footer className="w-full py-8 px-12 border-t border-gray-300 dark:border-gray-800 flex max-md:flex-col max-md:space-y-4 md:justify-between">
-      <section className="flex max-md:justify-center h-full mx-auto md:ml-0 md:flex-col max-md:space-x-6 md:space-y-3 text-nowrap text-sm font-medium">
-        <Link className="hover:text-violet-800 hover:underline" to={"/"}>
-          About
-        </Link>
-        <Link className="hover:text-violet-800 hover:underline" to={"/"}>
-          Contact
-        </Link>
-        <Link className="hover:text-violet-800 hover:underline" to={"/"}>
-          Support
-        </Link>
-        <Link className="hover:text-violet-800 hover:underline" to={"/"}>
-          Privacy Policy
-        </Link>
-      </section>
+    <motion.footer
+      initial={{ opacity: 0 }}
+      whileInView={{
+        opacity: 1,
+        transition: {
+          duration: 1,
+          ease: "easeOut",
+          staggerChildren: 0.3,
+        },
+      }}
+      viewport={{ once: true, amount: 0.2 }}
+      className="static bottom-0 z-50 w-full py-8 px-12 bg-violet-400 dark:bg-[#1b1b1b] border-t border-gray-300 dark:border-gray-800 flex max-md:flex-col max-md:space-y-4 md:justify-between"
+    >
+      {/* Left Section */}
+      <motion.section
+        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+        whileInView={{
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: { duration: 0.6, ease: "easeOut" },
+        }}
+        viewport={{ once: true }}
+        className="text-violet-800 flex max-md:justify-center h-full mx-auto md:ml-0 md:flex-col max-md:space-x-6 md:space-y-3 text-nowrap text-sm font-bold"
+      >
+        <motion.div
+          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.5 }}
+        >
+          <Link className="hover:text-violet-800 hover:underline" to={"/"}>
+            About
+          </Link>
+        </motion.div>
+        <motion.div
+          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <Link className="hover:text-violet-800 hover:underline" to={"/"}>
+            Contact
+          </Link>
+        </motion.div>
+        <motion.div
+          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+        >
+          <Link className="hover:text-violet-800 hover:underline" to={"/"}>
+            Support
+          </Link>
+        </motion.div>
+        <motion.div
+          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.5, delay: 0.6 }}
+        >
+          <Link className="hover:text-violet-800 hover:underline" to={"/"}>
+            Privacy Policy
+          </Link>
+        </motion.div>
+      </motion.section>
 
-      <section className="h-full mx-auto md:mr-0 flex flex-col space-y-4 text-nowrap">
+      {/* Right Section */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.8, ease: "easeOut", staggerChildren: 0.25 },
+        }}
+        viewport={{ once: true }}
+        className="h-full mx-auto md:mr-0 flex flex-col space-y-4 text-nowrap"
+      >
         {/* social media */}
-        <div className="h-[50%] flex space-x-3 justify-center md:justify-end">
-          <Twitter className="text-violet-800 hover:drop-shadow-[0_0_5px_#5B21B6]" />
-          <Facebook className="text-violet-800 hover:drop-shadow-[0_0_5px_#5B21B6]" />
-          <Instagram className="text-violet-800 hover:drop-shadow-[0_0_5px_#5B21B6]" />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          className="h-[50%] flex space-x-3 justify-center md:justify-end"
+        >
+          <Twitter className="text-violet-800 hover:drop-shadow-[0_0_5px_#5B21B6] hover:scale-110 backdrop-blur-md" />
+          <Facebook className="text-violet-800 hover:drop-shadow-[0_0_5px_#5B21B6] hover:scale-110 backdrop-blur-md" />
+          <Instagram className="text-violet-800 hover:drop-shadow-[0_0_5px_#5B21B6] hover:scale-110 backdrop-blur-md" />
+        </motion.div>
+
         {/* Payment Info */}
-        <div className="h-[50%] flex space-x-4 justify-center md:justify-end ">
-          <div className="flex md:justify-end space-x-2">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="h-[50%] flex space-x-4 justify-center md:justify-end"
+        >
+          <div className="flex md:justify-end space-x-2 text-violet-800">
             <ShieldCheck size={30} />
             <div className="flex flex-col text-sm">
               <span className="font-semibold">Secure</span>
@@ -43,21 +111,26 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="flex md:justify-end space-x-2">
+          <div className="flex md:justify-end space-x-2 text-violet-800">
             <RotateCcw size={26} />
             <div className="flex flex-col text-sm">
               <span className="font-semibold">Easy Returns</span>
               <span>24/7 Support</span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* copyRight */}
-        <span>
+        {/* CopyRight */}
+        <motion.span
+          className="text-violet-800 font-semibold"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
           © {new Date().getFullYear()} www.StoryPixel.com. All rights reserved.
-        </span>
-      </section>
-    </footer>
+        </motion.span>
+      </motion.section>
+    </motion.footer>
   );
 };
 

@@ -1,4 +1,4 @@
-import ThemeButton from "../Compunents/LightandDarkButton";
+import ThemeButton from "../Compunents/ThemeButton";
 import { useUser } from "@clerk/clerk-react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { Toaster } from "react-hot-toast";

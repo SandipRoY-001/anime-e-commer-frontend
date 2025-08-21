@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import WishListCards from "../Compunents/WishListCards";
+import { motion } from "motion/react";
 
 const WishlistPage = () => {
   const [filterBtnValue, setFilterBtnValue] = useState<
@@ -146,64 +147,100 @@ const WishlistPage = () => {
         );
   }, [filterBtnValue]);
   return (
-    <main className="py-6 px-10 space-y-4">
-      <h1 className="text-xl text-violet-600 font-bold">YOUR WISHLIST</h1>
+    <motion.main
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: "easeIn" }}
+      className="py-6 px-10 space-y-4"
+    >
+      <motion.h1
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.7, ease: "easeIn" }}
+        className="text-xl text-violet-800 font-bold"
+      >
+        YOUR WISHLIST
+      </motion.h1>
       {/* filter Con */}
-      <section className="space-x-4 font-semibold text-gray-500 dark:text-white flex items-center">
+      <motion.section
+        initial={{ opacity: 0, x: -30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{
+          duration: 0.7,
+          ease: "easeIn",
+        }}
+        className="space-x-4 font-semibold text-white flex items-center"
+      >
         filter :-
-        <button
-          className={`ml-2 text-sm font-normal p-2 rounded-full ${
+        <motion.button
+          animate={{
+            scale: [1, 1.2, 1],
+          }}
+          transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
+          className={`ml-2 text-sm font-normal p-2 rounded-full  backdrop-blur-sm ${
             filterBtnValue === "Light Novel"
-              ? "bg-violet-700 text-white"
-              : "border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
+              ? "bg-violet-800 text-white"
+              : " bg-white/25 border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
           }`}
           disabled={filterBtnValue === "Light Novel"}
           onClick={() => setFilterBtnValue("Light Novel")}
         >
           Light Novels
-        </button>
-        <button
-          className={`text-sm font-normal p-2 rounded-full ${
+        </motion.button>
+        <motion.button
+          animate={{
+            scale: [1, 1.2, 1],
+          }}
+          transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
+          className={`text-sm font-normal p-2 rounded-full backdrop-blur-sm ${
             filterBtnValue === "Manga"
               ? "bg-violet-700 text-white"
-              : "border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
+              : " bg-white/25 border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
           }`}
           disabled={filterBtnValue === "Manga"}
           onClick={() => setFilterBtnValue("Manga")}
         >
           Manga
-        </button>
-        <button
-          className={`text-sm font-normal p-2 rounded-full ${
+        </motion.button>
+        <motion.button
+          animate={{
+            scale: [1, 1.2, 1],
+          }}
+          transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
+          className={`text-sm font-normal p-2 rounded-full backdrop-blur-sm ${
             filterBtnValue === "Comics"
               ? "bg-violet-700 text-white"
-              : "border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
+              : "bg-white/25 border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
           }`}
           disabled={filterBtnValue === "Comics"}
           onClick={() => setFilterBtnValue("Comics")}
         >
           Comics
-        </button>
-        <button
-          className={`text-sm font-normal p-2 rounded-full ${
+        </motion.button>
+        <motion.button
+          animate={{
+            scale: [1, 1.2, 1],
+          }}
+          transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
+          className={`text-sm font-normal p-2 rounded-full backdrop-blur-sm ${
             filterBtnValue === "All"
               ? "bg-violet-700 text-white"
-              : "border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
+              : "bg-white/25 border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
           }`}
           disabled={filterBtnValue === "All"}
           onClick={() => setFilterBtnValue("All")}
         >
           All
-        </button>
-      </section>
+        </motion.button>
+      </motion.section>
       {/* display product cards */}
-      <section className="py-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 space-y-2 space-x-2">
+      <section className="py-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {filteredProducts.length > 0 &&
           filteredProducts.map((obj, i) => (
             <WishListCards key={i} product={obj} />
           ))}
       </section>
-    </main>
+    </motion.main>
   );
 };
 

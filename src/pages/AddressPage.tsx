@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import AddressForm from "../Compunents/AddressForm";
 import BagSummary from "../Compunents/BagSummary";
 import AddressCard from "../Compunents/addressCard";
+import { Toaster } from "react-hot-toast";
 
 const AddressPage = () => {
   // handle priceDetails
@@ -24,14 +25,27 @@ const AddressPage = () => {
 
   return (
     <main className="py-6 px-4 xl:px-10 space-y-4">
-      <h1 className="hidden md:block text-2xl text-violet-600 font-bold">
+      <Toaster />
+      <motion.h1
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="hidden md:block text-2xl text-violet-800 font-bold"
+      >
         Address
-      </h1>
+      </motion.h1>
       {/* main con */}
-      <section className="xl:flex max-xl:space-y-2 xl:space-x-4">
+      <motion.section
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="xl:flex max-xl:space-y-2 xl:space-x-4"
+      >
         {/* leftSide con */}
         {mockUser ? (
-          <section className="xl:w-[60%] border border-gray-300 dark:border-gray-500 bg-violet-600 dark:bg-violet-800  rounded-lg p-4">
+          <motion.section
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="xl:w-[60%] border border-gray-300 dark:border-gray-500 bg-violet-600 dark:bg-violet-800  rounded-lg p-4"
+          >
             {/* heading */}
             <motion.div
               initial={{ opacity: 0, y: -20 }}
@@ -68,14 +82,14 @@ const AddressPage = () => {
             >
               <AddressCard {...mockAddress} />
             </motion.div>
-          </section>
+          </motion.section>
         ) : (
           <AddressForm />
         )}
 
         {/* rightSide con */}
         <BagSummary />
-      </section>
+      </motion.section>
     </main>
   );
 };

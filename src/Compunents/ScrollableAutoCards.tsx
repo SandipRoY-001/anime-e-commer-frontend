@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 
 const ScrollableAutoCards: React.FC<{
-  items: Iproduct[];
+  items: IProduct[];
   speed?: number;
 }> = ({ items, speed }) => {
   const stock = items.map(
@@ -36,7 +36,7 @@ const ScrollableAutoCards: React.FC<{
           <SwiperSlide
             key={i}
             virtualIndex={i}
-            className="h-full text-sm text-center font-semibold dark:font-light whitespace-nowrap overflow-hidden text-ellipsis p-2"
+            className="h-full bg-gradient-to-b from-white/30 to-[#9974f8] rounded-md text-sm text-center whitespace-nowrap overflow-hidden text-ellipsis p-2"
           >
             <Link className="h-full" key={i} to={`/products/${e.title}`}>
               <img
@@ -44,23 +44,22 @@ const ScrollableAutoCards: React.FC<{
                 src={e.image}
                 alt="productImg"
               />
-              <p>{e.seriesName}</p>
-              <p>{e.title}</p>
-              <p>
-                <span className="text-violet-800 dark:text-violet-400">
-                  vol:{e.vol}
-                </span>
-                {"  "}
-                <span className="text-violet-800 dark:text-violet-400">
-                  MRP: &#8377;{" "}
-                  {Math.floor(
-                    stock[i].price - (stock[i].price * stock[i].discount) / 100
-                  )}
-                </span>
-              </p>
-              <p className="text-violet-800 dark:text-violet-400">
-                reviews: {e.review.length}
-              </p>
+              <div className="text-violet-800 dark:text-violet-400 my-2 space-y-1">
+                <p>{e.seriesName}</p>
+                <p className="text-violet-200 ">{e.title}</p>
+                <p>
+                  <span className="text-violet-300">vol: {e.vol}</span>
+                  {"  "}
+                  <span className="">
+                    MRP: &#8377;{" "}
+                    {Math.floor(
+                      stock[i].price -
+                        (stock[i].price * stock[i].discount) / 100
+                    )}
+                  </span>
+                </p>
+                <p className="text-violet-300">reviews: {e.ratingCount}</p>
+              </div>
             </Link>
           </SwiperSlide>
         ))}

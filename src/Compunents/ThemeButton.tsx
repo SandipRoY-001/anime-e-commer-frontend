@@ -30,11 +30,13 @@ const ThemeButton = () => {
   return (
     <div
       onClick={toggleTheme}
-      className="w-14 h-8 flex items-center rounded-full cursor-pointer px-1 transition-colors duration-300 bg-gray-300"
+      className="w-14 h-8 flex-shrink-0 flex items-center rounded-full cursor-pointer px-1 transition-colors duration-300 bg-gray-300 dark:bg-[#121212]"
     >
       <div
         className={`w-6 h-6 rounded-full shadow-md transform transition-transform duration-300
-          ${isDark ? "translate-x-6 bg-black" : "translate-x-0 bg-violet-600"}`}
+      ${
+        isDark ? "translate-x-6 bg-violet-800 " : "translate-x-0 bg-violet-600"
+      }`}
       />
     </div>
   );

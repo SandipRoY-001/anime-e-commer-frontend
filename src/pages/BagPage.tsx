@@ -8,10 +8,10 @@ import {
 import { useAppDispatch, useAppSelector } from "../App/hooks";
 import BagSummary from "../Compunents/BagSummary";
 import { Toaster } from "react-hot-toast";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const BagPage = () => {
-  const [products, setProducts] = useState<Iproduct[]>([
+  const [products, setProducts] = useState<IProduct[]>([
     {
       id: "1",
       seriesName: "Naruto",
@@ -49,7 +49,7 @@ const BagPage = () => {
   const selectedBagItems = useAppSelector((state) => state.selectedBagItems);
   const dispatch = useAppDispatch();
 
-  const [bestSells] = useState<Iproduct[]>([
+  const [bestSells] = useState<IProduct[]>([
     {
       id: "1",
       seriesName: "Re:Zero - Starting Life in Another World",
@@ -183,13 +183,13 @@ const BagPage = () => {
   return (
     <main className="py-6 px-4 xl:px-10 space-y-4">
       <Toaster />
-      <h1 className="hidden md:block text-2xl text-violet-700 font-bold">
+      <h1 className="hidden md:block text-2xl text-violet-800 font-bold">
         SHOPPING BAG
       </h1>
       {/* main con */}
       <section className="xl:flex max-xl:space-y-2 xl:space-x-4 ">
         {/* leftSide con */}
-        <section className="xl:w-[60%]  bg-violet-600 dark:bg-violet-800  border border-gray-300 dark:border-gray-500 rounded-lg p-4">
+        <section className="xl:w-[60%]  bg-violet-600 dark:bg-violet-800 rounded-lg p-4">
           <motion.h2
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}

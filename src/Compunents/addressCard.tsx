@@ -35,7 +35,7 @@ const AddressCard: React.FC<AddressCardProps> = ({
       exit={{ opacity: 0, y: -20, scale: 0.95 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
       whileHover={{ scale: 1.02, boxShadow: "0px 8px 24px rgba(0,0,0,0.12)" }}
-      className="border border-violet-500 dark:border-none bg-white/40 dark:bg-black/40 dark:backdrop-blur-lg rounded-md shadow-sm p-4 flex flex-col gap-2"
+      className="border border-violet-500 dark:border-none bg-white/40 dark:bg-black/40 backdrop-blur-lg rounded-md shadow-sm p-4 flex flex-col gap-2"
       aria-label={`${name} address card`}
     >
       {/* Radio button for selection */}

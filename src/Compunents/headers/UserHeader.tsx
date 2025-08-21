@@ -1,12 +1,11 @@
-import { useEffect, useState } from "react";
+import { lazy, useState } from "react";
 import { Link } from "react-router";
-import NavHiddenMenu from "./NavHiddenMenu";
+const NavHiddenMenu = lazy(() => import("./NavHiddenMenu"));
+import UserDropdown from "../UserDropdown";
 import {
   Menu,
   Heart,
   Handbag,
-  Sun,
-  MoonStar,
   BookOpenText,
   CircleX,
   ArrowUpDown,
@@ -15,110 +14,21 @@ import {
 } from "lucide-react";
 import { SignedIn, SignedOut, useClerk } from "@clerk/clerk-react";
 import SearchBar from "../SearchBar";
-import ThemeButton from "../LightandDarkButton";
-
-export interface Imenu {
-  catagory: string[];
-  list: string[];
-}
-
-export interface IMenuOptions {
-  manga: Imenu;
-  lightNovals: Imenu;
-  comics: Imenu;
-}
+import ThemeButton from "../ThemeButton";
+import { useGetHomeProductsQuery } from "../../services/backendProducts";
+import { motion } from "motion/react";
 
 type IBurgerSubMenu = "light Novals" | "Manga" | "Comics" | "";
 
+const MotionLink = motion.create(Link);
+
 const UserHeader = () => {
-  const { user, signOut } = useClerk();
   const [showBurgerMenu, setBurgerMenu] = useState<boolean>(false);
   const [showBgrSubMenu, setBgrSubMenu] = useState<IBurgerSubMenu>("");
-  const [showMenu, SetShowMenu] = useState<
-    "manga" | "lightNovals" | "comics" | ""
-  >("");
-  const [category] = useState<IMenuOptions>({
-    manga: {
-      catagory: [
-        "Action",
-        "Romance",
-        "Comedy",
-        "Fantasy",
-        "Slice of Life",
-        "Isekai",
-        "Horror",
-        "Sports",
-      ],
-      list: [
-        "One Piece",
-        "Attack on Titan",
-        "My Hero Academia",
-        "Bleach",
-        "Kaguya-sama",
-        "Fairy Tail",
-        "Black Clover",
-        "Arifureta",
-        "That Time I Got Reincarnated as a Slime",
-        "Uzumaki",
-        "Tokyo Ghoul",
-        "Haikyuu!!",
-      ],
-    },
-    lightNovals: {
-      catagory: [
-        "Action",
-        "Romance",
-        "Comedy",
-        "Fantasy",
-        "Isekai",
-        "Mystery",
-        "Sci-Fi",
-        "Drama",
-      ],
-      list: [
-        "Sword Art Online",
-        "The Devil is a Part-Timer!",
-        "Torture Princess",
-        "How Not to Summon a Demon Lord",
-        "Re:Zero",
-        "No Game No Life",
-        "The Saga of Tanya the Evil",
-        "Hyouka",
-        "Another",
-        "All You Need Is Kill",
-        "Violet Evergarden",
-        "I Want to Eat Your Pancreas",
-      ],
-    },
-    comics: {
-      catagory: [
-        "Superhero",
-        "Sci-Fi",
-        "Fantasy",
-        "Crime",
-        "Horror",
-        "Romance",
-        "Coming of Age",
-        "Adventure",
-      ],
-      list: [
-        "Batman: The Long Halloween",
-        "Watchmen",
-        "Invincible",
-        "Daredevil: Born Again",
-        "Saga",
-        "Paper Girls",
-        "Sandman",
-        "Criminal",
-        "100 Bullets",
-        "Locke & Key",
-        "The Walking Dead",
-        "American Vampire",
-        "Blankets",
-      ],
-    },
-  });
   const [showProfile, setShowProfile] = useState<boolean>(false);
+
+  const { user, signOut } = useClerk();
+  const { data } = useGetHomeProductsQuery();
 
   const handleBurgerMenu = () => {
     setBurgerMenu(!showBurgerMenu);
@@ -127,24 +37,32 @@ const UserHeader = () => {
   };
 
   return (
-    <header className="h-[4rem] w-full flex items-center justify-between xl:justify-evenly px-4 shadow-md sticky top-0 z-40 bg-white dark:bg-[#1b1b1b]">
+    <motion.header
+      initial={{ y: 20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ ease: "easeOut", duration: 0.2 }}
+      className="h-[4.5rem] flex items-center justify-between xl:justify-evenly px-4 shadow-md sticky top-0 z-50 bg-violet-300 dark:bg-[#1b1b1b]"
+    >
       {/* burger menu */}
-      <section className="flex-shrink-0 xl:hidden">
-        <Menu
+      <nav className="flex-shrink-0 xl:hidden" aria-label="Mobile Navigation">
+        <button
           className="cursor-pointer"
-          strokeWidth={1.5}
+          aria-label="Open mobile menu"
           onClick={handleBurgerMenu}
-        />
-        <div
-          className={`[h-100dvh] w-full absolute z-50 top-full ${
-            showBurgerMenu ? "left-0" : "-left-full"
-          } bg-black/50 dark:bg-white/50 h-[100dvh] w-[99dvw] transition-all duration-300`}
         >
-          <section className="h-full w-[60%] rounded-r-xl bg-[#f3f3f3] dark:bg-[#1b1b1b]">
+          <Menu strokeWidth={1.5} />
+        </button>
+
+        <div
+          className={`h-[89dvh] w-full absolute z-50 top-full ${
+            showBurgerMenu ? "left-0" : "-left-full"
+          } bg-black/50 h-[100dvh] w-[99dvw] transition-all duration-300`}
+          aria-hidden={!showBurgerMenu}
+        >
+          <aside className="h-full w-[60%] rounded-r-xl  bg-white/60 dark:bg-black/60 backdrop-blur-md overflow-hidden overflow-y-auto">
             {/* header */}
-            <div className="h-[10%] w-full flex justify-between px-4 items-center bg-violet-800 ">
+            <header className="h-[15%] w-full flex justify-between px-4 items-center bg-violet-600">
               <SignedOut>
-                {" "}
                 <button
                   className="m-2 p-1.5 font-semibold text-white text-sm border-2 border-white outline-none"
                   type="button"
@@ -154,173 +72,233 @@ const UserHeader = () => {
               </SignedOut>
               <SignedIn>
                 <p className="text-white text-xl font-semibold whitespace-nowrap overflow-hidden text-ellipsis">
-                  {" "}
                   Welcome {user?.username}
                 </p>
               </SignedIn>
-              <CircleX
+              <button
                 className="cursor-pointer text-white"
                 onClick={handleBurgerMenu}
-                size={28}
-              />
-            </div>
+                aria-label="Close mobile menu"
+              >
+                <CircleX size={28} />
+              </button>
+            </header>
+
             {/* light novels */}
-            <div className="my-4 p-2 border-b border-gray-400">
+            <section className="my-4 p-2 border-b border-gray-400">
               <div className="space-x-2">
-                <BookOpenText className="inline" size={20} />{" "}
-                <span
+                <BookOpenText className="inline" size={20} />
+                <button
                   className="font-bold text-violet-800 dark:text-violet-600 cursor-pointer"
                   onClick={() =>
                     setBgrSubMenu((prev) =>
                       prev === "light Novals" ? "" : "light Novals"
                     )
                   }
+                  aria-expanded={showBgrSubMenu === "light Novals"}
                 >
                   Light Novels
-                </span>
+                </button>
               </div>
 
               {showBgrSubMenu === "light Novals" && (
-                <ul className="text-sm my-2 px-2 space-y-1.5">
-                  <li className="font-semibold text-violet-800  dark:text-violet-600">
+                <ul
+                  className="text-sm my-2 px-2 space-y-1.5"
+                  aria-label="Light Novels genres"
+                >
+                  <li className="font-semibold text-violet-800 dark:text-violet-600">
                     Genres
                   </li>
-                  {category.lightNovals.catagory.map((e, i) => (
-                    <li className="hover:font-semibold cursor-pointer" key={i}>
-                      <Link to={"/"}>{e}</Link>
-                    </li>
-                  ))}
+                  {data &&
+                    [...new Set(data.topLightNovels.map((e) => e.genres))].map(
+                      (e, i) => (
+                        <li
+                          key={i}
+                          className="hover:font-semibold cursor-pointer"
+                        >
+                          <Link
+                            to={`/products/light-novel?genre=${e}`}
+                            onClick={handleBurgerMenu}
+                          >
+                            {e}
+                          </Link>
+                        </li>
+                      )
+                    )}
                   <button
-                    className="my-2 text-violet-800  dark:text-violet-600 font-semibold underline outline-none"
+                    className="my-2 text-violet-800 dark:text-violet-600 font-semibold underline outline-none"
                     type="button"
                   >
                     View All
                   </button>
                 </ul>
               )}
-            </div>
+            </section>
 
-            {/* manga*/}
-            <div className="my-4 p-2 border-b border-gray-400">
+            {/* manga */}
+            <section className="my-4 p-2 border-b border-gray-400">
               <div className="space-x-2">
-                <BookOpenText className="inline" size={20} />{" "}
-                <span
+                <BookOpenText className="inline" size={20} />
+                <button
                   className="font-bold text-violet-800 dark:text-violet-600 cursor-pointer"
                   onClick={() =>
                     setBgrSubMenu((prev) => (prev === "Manga" ? "" : "Manga"))
                   }
+                  aria-expanded={showBgrSubMenu === "Manga"}
                 >
                   Manga
-                </span>
+                </button>
               </div>
 
               {showBgrSubMenu === "Manga" && (
-                <ul className="text-sm my-2 px-2 space-y-1.5">
-                  <li className="font-semibold text-violet-800  dark:text-violet-600">
+                <ul
+                  className="text-sm my-2 px-2 space-y-1.5"
+                  aria-label="Manga genres"
+                >
+                  <li className="font-semibold text-violet-800 dark:text-violet-600">
                     Genres
                   </li>
-                  {category.manga.catagory.map((e, i) => (
-                    <li className="hover:font-semibold cursor-pointer" key={i}>
-                      <Link to={"/"}>{e}</Link>
-                    </li>
-                  ))}
+                  {data &&
+                    [...new Set(data.topLightNovels.map((e) => e.genres))].map(
+                      (e, i) => (
+                        <li
+                          key={i}
+                          className="hover:font-semibold cursor-pointer"
+                        >
+                          <Link
+                            to={`/products/light-novel?genre=${e}`}
+                            onClick={handleBurgerMenu}
+                          >
+                            {e}
+                          </Link>
+                        </li>
+                      )
+                    )}
                   <button
-                    className="my-2 text-violet-800  dark:text-violet-600 font-semibold underline outline-none"
+                    className="my-2 text-violet-800 dark:text-violet-600 font-semibold underline outline-none"
                     type="button"
                   >
                     View All
                   </button>
                 </ul>
               )}
-            </div>
+            </section>
 
-            {/*comics*/}
-            <div className="my-4 p-2 border-b border-gray-400">
+            {/* comics */}
+            <section className="my-4 p-2 border-b border-gray-400">
               <div className="space-x-2">
-                <BookOpenText className="inline" size={20} />{" "}
-                <span
+                <BookOpenText className="inline" size={20} />
+                <button
                   className="font-bold text-violet-800 dark:text-violet-600 cursor-pointer"
                   onClick={() =>
                     setBgrSubMenu((prev) => (prev === "Comics" ? "" : "Comics"))
                   }
+                  aria-expanded={showBgrSubMenu === "Comics"}
                 >
                   Comics
-                </span>
+                </button>
               </div>
 
               {showBgrSubMenu === "Comics" && (
-                <ul className="text-sm my-2 px-2 space-y-1.5">
-                  <li className="font-semibold text-violet-800  dark:text-violet-600">
+                <ul
+                  className="text-sm my-2 px-2 space-y-1.5"
+                  aria-label="Comics genres"
+                >
+                  <li className="font-semibold text-violet-800 dark:text-violet-600">
                     Genres
                   </li>
-                  {category.comics.catagory.map((e, i) => (
-                    <li className="hover:font-semibold cursor-pointer" key={i}>
-                      <Link to={"/"}>{e}</Link>
-                    </li>
-                  ))}
+                  {data &&
+                    [...new Set(data.topLightNovels.map((e) => e.genres))].map(
+                      (e, i) => (
+                        <li
+                          key={i}
+                          className="hover:font-semibold cursor-pointer"
+                        >
+                          <Link
+                            to={`/products/light-novel?genre=${e}`}
+                            onClick={handleBurgerMenu}
+                          >
+                            {e}
+                          </Link>
+                        </li>
+                      )
+                    )}
                   <button
-                    className="my-2 text-violet-800  dark:text-violet-600 font-semibold underline outline-none"
+                    className="my-2 text-violet-800 dark:text-violet-600 font-semibold underline outline-none"
                     type="button"
                   >
                     View All
                   </button>
                 </ul>
               )}
-            </div>
+            </section>
+
             <SignedIn>
-              <div className="m-4 space-y-2">
-                <div className="w-full flex items-center justify-between hover:font-medium  hover:text-violet-600 cursor-pointer">
-                  <p className="text-sm font-semibold">My Orders</p>
-                  <ArrowUpDown className="" size={16} />
-                </div>
+              <nav className="m-4 space-y-2" aria-label="User menu">
+                <button className="w-full flex items-center justify-between hover:font-medium hover:text-violet-600 cursor-pointer">
+                  <span className="text-sm font-semibold">My Orders</span>
+                  <ArrowUpDown size={16} />
+                </button>
 
-                <div className="w-full flex items-center justify-between hover:font-medium  hover:text-violet-600 cursor-pointer">
-                  <p className="text-sm font-semibold">My Profile</p>
+                <button className="w-full flex items-center justify-between hover:font-medium hover:text-violet-600 cursor-pointer">
+                  <span className="text-sm font-semibold">My Profile</span>
                   <UserPen size={16} />
-                </div>
+                </button>
 
-                <div
-                  className="w-full  flex items-center justify-between font-medium text-violet-600 cursor-pointer"
+                <button
+                  className="w-full flex items-center justify-between font-medium text-violet-600 cursor-pointer"
                   onClick={() => signOut()}
                 >
-                  <p className="font-semibold">longout</p>
+                  <span className="font-semibold">Logout</span>
                   <LogOut size={16} />
-                </div>
-              </div>
+                </button>
+              </nav>
             </SignedIn>
-          </section>
+          </aside>
         </div>
-      </section>
+      </nav>
+
       {/* logo */}
-      <Link
+      <MotionLink
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
         to={"/"}
         className="mx-6 font-extrabold text-3xl text-transparent bg-clip-text whitespace-nowrap bg-gradient-to-r from-violet-600 to-indigo-600"
       >
         Story Pixel
-      </Link>
+      </MotionLink>
 
-      {/* Navbar */}
-      <nav className="relative hidden xl:flex items-center justify-evenly h-full w-max text-nowrap space-x-8 text-sm font-semibold">
+      {/* Desktop navbar */}
+      <motion.nav
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, y: [-8, 8, -6, 6, -2, 0] }}
+        transition={{
+          duration: 0.7,
+          delay: 0.5,
+          ease: "easeOut",
+        }}
+        className="relative hidden xl:flex items-center justify-evenly h-full w-max text-nowrap space-x-8 text-sm font-semibold"
+        aria-label="Main navigation"
+      >
         {/* light Novel */}
-        <div
-          className="h-full flex flex-col justify-center cursor-pointer"
-          onMouseEnter={() => setTimeout(() => SetShowMenu("lightNovals"), 300)}
-          onMouseLeave={() => setTimeout(() => SetShowMenu(""), 300)}
-        >
+        <div className="h-full flex flex-col justify-center cursor-pointer group">
           <Link
-            to="/Light Novels"
-            className={`relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300  ${
-              showMenu === "lightNovals"
-                ? "text-violet-800 dark:text-violet-600 after:bg-violet-800 dark:after:bg-violet-600 after:scale-x-100"
-                : ""
-            }`}
+            to="/products/light-novel"
+            className="relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300
+               group-hover:text-violet-800 group-hover:dark:text-violet-600 group-hover:after:bg-violet-800 group-hover:dark:after:bg-violet-600 group-hover:after:scale-x-100"
           >
             Light Novels
           </Link>
-          {showMenu === "lightNovals" && (
+          {data && (
             <NavHiddenMenu
-              category={category.lightNovals.catagory}
-              populareTitels={category.lightNovals.list}
+              category="light-novel"
+              geners={[
+                ...new Set(data.topLightNovels.map((e) => e.genres)),
+              ].slice(0, 10)}
+              populareTitels={[
+                ...new Set(data.topLightNovels.map((e) => e.title)),
+              ].slice(0, 10)}
               bannerImg={[
                 "https://m.media-amazon.com/images/I/81zNudF+N6L._UF894,1000_QL80_.jpg",
                 "https://m.media-amazon.com/images/I/91m+Gr6ddbL.jpg",
@@ -330,89 +308,92 @@ const UserHeader = () => {
           )}
         </div>
 
-        {/* mange */}
-        <div
-          className="h-full flex flex-col justify-center cursor-pointer"
-          onMouseEnter={() => setTimeout(() => SetShowMenu("manga"), 300)}
-          onMouseLeave={() => setTimeout(() => SetShowMenu(""), 300)}
-        >
+        {/* manga */}
+        <div className="h-full flex flex-col justify-center cursor-pointer group">
           <Link
-            className={`relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:bg-violet-800
-             after:scale-x-0 after:origin-center after:transition-transform after:duration-300 ${
-               showMenu === "manga"
-                 ? "text-violet-800 dark:text-violet-600 after:bg-violet-800 dark:after:bg-violet-600 after:scale-x-100"
-                 : ""
-             }`}
-            to={"/Manga"}
+            to={"products/manga"}
+            className="relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300
+               group-hover:text-violet-800 group-hover:dark:text-violet-600 group-hover:after:bg-violet-800 group-hover:dark:after:bg-violet-600 group-hover:after:scale-x-100"
           >
             Manga
           </Link>
-          {showMenu === "manga" && (
+          {data && (
             <NavHiddenMenu
-              category={category.manga.catagory}
-              populareTitels={category.manga.list}
+              category="manga"
+              geners={[...new Set(data.topManga.map((e) => e.genres))].slice(
+                0,
+                10
+              )}
+              populareTitels={[
+                ...new Set(data.topManga.map((e) => e.title)),
+              ].slice(0, 10)}
               bannerImg={[
-                "https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781591161844_9781591161844_hr.jpg",
-                "https://m.media-amazon.com/images/I/71W9NGZ27qL.jpg",
-                "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1564946465i/43909382.jpg",
+                "https://m.media-amazon.com/images/I/81zNudF+N6L._UF894,1000_QL80_.jpg",
+                "https://m.media-amazon.com/images/I/91m+Gr6ddbL.jpg",
+                "https://m.media-amazon.com/images/I/81lxotAeXfL._UF1000,1000_QL80_.jpg",
               ]}
             />
           )}
         </div>
+
         {/* comics */}
-        <div
-          className="h-full flex flex-col justify-center cursor-pointer"
-          onMouseEnter={() => setTimeout(() => SetShowMenu("comics"), 300)}
-          onMouseLeave={() => setTimeout(() => SetShowMenu(""), 300)}
-        >
+        <div className="h-full flex flex-col justify-center cursor-pointer group">
           <Link
-            className={`relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:bg-violet-800
-             after:scale-x-0 hover:after:scale-x-100 after:origin-center after:transition-transform after:duration-300
-              ${
-                showMenu === "comics"
-                  ? "text-violet-800 dark:text-violet-600 after:bg-violet-800 dark:after:bg-violet-600 after:scale-x-100"
-                  : ""
-              }`}
-            to={"/Graphic Novels"}
+            to={"products/comics"}
+            className="relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300
+               group-hover:text-violet-800 group-hover:dark:text-violet-600 group-hover:after:bg-violet-800 group-hover:dark:after:bg-violet-600 group-hover:after:scale-x-100"
           >
             Comics
           </Link>
-          {showMenu === "comics" && (
+          {data && (
             <NavHiddenMenu
-              category={category.comics.catagory}
-              populareTitels={category.comics.list}
+              category="comics"
+              geners={[...new Set(data.topComics.map((e) => e.genres))].slice(
+                0,
+                10
+              )}
+              populareTitels={[
+                ...new Set(data.topComics.map((e) => e.title)),
+              ].slice(0, 10)}
               bannerImg={[
-                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKjqUWLNTs6b0Ic-P3QonM8hOZ3Qi68u40pA&s",
-                "https://m.media-amazon.com/images/I/61BvMZbTw9L._UF1000,1000_QL80_.jpg",
-                "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1318609346i/236557.jpg",
+                "https://m.media-amazon.com/images/I/81zNudF+N6L._UF894,1000_QL80_.jpg",
+                "https://m.media-amazon.com/images/I/91m+Gr6ddbL.jpg",
+                "https://m.media-amazon.com/images/I/81lxotAeXfL._UF1000,1000_QL80_.jpg",
               ]}
             />
           )}
         </div>
-      </nav>
+      </motion.nav>
 
       {/* searchbar */}
-      <SearchBar className="max-md:hidden ml-auto h-3/5 w-full min-w-52 max-w-[380px] flex rounded-full border border-gray-300 dark:border-none" />
+      <SearchBar className="max-md:hidden ml-auto h-3/5 w-full min-w-52 max-w-[380px] flex rounded-full" />
 
       {/* Actionbar */}
-      <div className="h-full w-max ml-[2%] mr-5 flex items-center gap-6 shrink-0">
+      <motion.div
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
+        className="h-full w-max ml-[2%] mr-5 flex items-center gap-6 shrink-0"
+      >
         <Link
           to={"/products/wishlist"}
           className="relative h-full flex items-center"
+          aria-label="Wishlist"
         >
-          <span className="absolute top-[14px] right-[-9px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-800">
+          <span className="absolute top-[15px] right-[-9px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-500 backdrop:blur-sm">
             2
           </span>
-          <Heart className="text-gray-600 block dark:text-gray-300" />
+          <Heart className="text-violet-700" />
         </Link>
         <Link
-          to={"/products/bag"}
+          to={"/checkout/bag"}
           className="relative h-full flex items-center"
+          aria-label="Shopping Bag"
         >
-          <span className="absolute top-[14px] right-[-8px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-800">
+          <span className="absolute top-[15px] right-[-8px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-500 backdrop-blur-sm">
             3
           </span>
-          <Handbag className="text-gray-600 dark:text-gray-300" />
+          <Handbag className="text-violet-700" />
         </Link>
 
         <hr className="rotate-180 border border-gray-300 h-[60%]" />
@@ -420,59 +401,29 @@ const UserHeader = () => {
         <SignedOut>
           <Link
             to={"/Login"}
-            className="hidden xl:block px-1 py-2 text-xs font-semibold outline-none border-2 border-violet-800 dark:border-violet-500  text-violet-800 dark:text-violet-500"
+            className="hidden xl:block px-1 py-2 text-xs font-semibold outline-none border-2 border-violet-800 dark:border-violet-500 text-violet-800 dark:text-violet-500"
           >
             logIn / SignUp
           </Link>
         </SignedOut>
+
         <SignedIn>
           <div className="hidden xl:block relative h-max">
             <button
-              className="h-[40px] w-[40px] rounded-full bg-violet-800 text-white text-center"
+              className="h-[40px] w-[40px] rounded-full bg-violet-600 text-white text-center"
               type="button"
               onClick={() => setShowProfile((prev) => !prev)}
+              aria-label="User menu"
             >
               {user?.username?.[0]?.toUpperCase()}
             </button>
-            {showProfile && (
-              <div
-                className=" absolute top-full right-0 h-max w-max my-3 text-sm font-light bg-white dark:bg-[#1b1b1b] border border-gray-300 rounded-xl"
-                onMouseLeave={() => setShowProfile(false)}
-              >
-                <div className="bg-violet-800 p-4 rounded-t-xl text-center">
-                  <p className="text-base text-white font-medium cursor-default overflow-hidden whitespace-nowrap text-ellipsis">
-                    Welcome {user?.username}
-                  </p>
-                </div>
-                <div className="m-4 space-y-2">
-                  <div className="w-full flex items-center justify-between hover:font-medium  hover:text-violet-500 cursor-pointer">
-                    <p className="">My Orders</p>
-                    <ArrowUpDown className="" size={16} />
-                  </div>
-
-                  <Link
-                    to={"/user"}
-                    className="w-full flex items-center justify-between hover:font-medium  hover:text-violet-500 cursor-pointer"
-                  >
-                    <p>My Profile</p>
-                    <UserPen size={16} />
-                  </Link>
-
-                  <div
-                    className="w-full  flex items-center justify-between font-medium text-violet-500 cursor-pointer"
-                    onClick={() => signOut()}
-                  >
-                    <p>longout</p>
-                    <LogOut size={16} />
-                  </div>
-                </div>
-              </div>
-            )}
+            {showProfile && <UserDropdown setShowProfile={setShowProfile} />}
           </div>
         </SignedIn>
+
         <ThemeButton />
-      </div>
-    </header>
+      </motion.div>
+    </motion.header>
   );
 };
 

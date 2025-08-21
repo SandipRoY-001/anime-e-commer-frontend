@@ -1,39 +1,88 @@
-const ProductCards: React.FC<{ product: Iproduct }> = ({ product }) => {
+import { motion } from "motion/react";
+import { Link } from "react-router";
+
+const ProductCards: React.FC<{ product: IProduct }> = ({ product }) => {
   const stock = product.sellers.find((e) => e.stock > 0) || product.sellers[0];
+
   return (
-    <div className="h-[20rem] p-3 text-sm text-center hover:shadow-lg">
-      <img className="mx-auto h-[75%]" src={product.image} alt="productImg" />
-      <div className="h-[25%]">
-        <span className="block font-semibold text-violet-700 whitespace-nowrap overflow-hidden text-ellipsis">
-          {product.seriesName}
-        </span>
-        <span className="block text-gray-500 dark:text-gray-300 whitespace-nowrap overflow-hidden text-ellipsis">
-          {product.title}
-        </span>
-        <div className="flex items-center justify-center gap-1 ">
-          <span className="font-semibold text-violet-700">
-            Rs.{" "}
-            {Math.floor(stock?.price - (stock?.price * stock?.discount) / 100)}
-          </span>{" "}
-          <span className="text-xs text-gray-500 dark:text-gray-300 line-through">
-            Rs.{" "}
-            {product.sellers.find((e) => e.stock > 0)?.price ??
-              product.sellers[0].price}
-          </span>
-          <span className="text-xs text-violet-700">
-            ({" "}
-            {product.sellers.find((e) => e.stock > 0)?.discount ??
-              product.sellers[0].discount}
-            % OFF )
-          </span>
-        </div>
-        {stock.stock <= 5 && (
-          <span className="block px-9 text-start font-semibold text-violet-700">
-            Few left: {product.sellers.find((e) => e.stock > 0)?.stock ?? 0}
-          </span>
-        )}
-      </div>
-    </div>
+    <Link to={`/product/${product._id}`} className="block">
+      <motion.article
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+        className="mb-4 text-sm text-center bg-gradient-to-b from-violet-300 dark:from-[#1b1b1b] to-[#9974f8] dark:to-[#121212] backdrop-blur-sm  group"
+      >
+        <figure className="mx-auto">
+          <img
+            className="h-[18rem] w-auto object-cover block mx-auto"
+            src={product.image}
+            alt={`${product.seriesName} - ${product.title} cover`}
+          />
+        </figure>
+
+        <section className="h-[9rem] my-2 relative">
+          <header>
+            <h2 className="block font-semibold text-violet-800 whitespace-nowrap overflow-hidden text-ellipsis">
+              {product.seriesName}
+            </h2>
+            <h3 className="block text-xs font-semibold text-violet-200 dark:text-gray-300 whitespace-nowrap overflow-hidden text-ellipsis">
+              {product.title}
+            </h3>
+          </header>
+
+          <dl className="flex items-center justify-center gap-1">
+            <div>
+              <dt className="sr-only">Discounted price</dt>
+              <dd className="font-semibold text-violet-800">
+                Rs.{" "}
+                {Math.floor(
+                  stock?.price - (stock?.price * stock?.discount) / 100
+                )}
+              </dd>
+            </div>
+
+            <div>
+              <dt className="sr-only">Original price</dt>
+              <dd className="text-xs text-violet-200 dark:text-gray-300 line-through">
+                Rs.{" "}
+                {product.sellers.find((e) => e.stock > 0)?.price ??
+                  product.sellers[0].price}
+              </dd>
+            </div>
+
+            <div>
+              <dt className="sr-only">Discount percentage</dt>
+              <dd className="text-xs text-violet-800">
+                (
+                {product.sellers.find((e) => e.stock > 0)?.discount ??
+                  product.sellers[0].discount}
+                % OFF)
+              </dd>
+            </div>
+          </dl>
+
+          <button
+            type="button"
+            aria-label={`Add ${product.seriesName} to wishlist`}
+            className="primaryButton mt-2 absolute right-[20%] bottom-0 opacity-0 group-hover:opacity-100 group-hover:bottom-10 transition-all duration-300 ease-out"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              alert("added to wishlist");
+            }}
+          >
+            Add to Wishlist
+          </button>
+
+          {stock.stock >= 5 && (
+            <p className="block text-xs  font-semibold text-violet-800 mt-5 group-hover:hidden transition-transform">
+              Few left: {product.sellers.find((e) => e.stock > 0)?.stock ?? 0}
+            </p>
+          )}
+        </section>
+      </motion.article>
+    </Link>
   );
 };
 
