@@ -1,33 +1,22 @@
 import { motion } from "framer-motion";
 import React from "react";
+import { useAppDispatch } from "../App/hooks";
+import { setUserOrderAddress } from "../Features/orderAddressSlice";
 
-interface AddressCardProps {
-  name: string;
-  label: "HOME" | "WORK" | "OTHER";
-  address: string;
-  city: string;
-  state: string;
-  pincode: string;
-  mobile: string;
-  codAvailable?: boolean;
-  onEdit: () => void;
-  onRemove: () => void;
-  selected?: boolean;
+interface IAddressCardProps {
+  address: IuserAddress;
+  defaultUserAddressId: string;
+  removeUser: (address: IuserAddress) => void;
+  isUpdating: boolean;
 }
 
-const AddressCard: React.FC<AddressCardProps> = ({
-  name,
-  label,
+const AddressCard: React.FC<IAddressCardProps> = ({
   address,
-  city,
-  state,
-  pincode,
-  mobile,
-  codAvailable = false,
-  onEdit,
-  onRemove,
-  selected = false,
+  defaultUserAddressId,
+  removeUser,
+  isUpdating,
 }) => {
+  const dispatch = useAppDispatch();
   return (
     <motion.article
       initial={{ opacity: 0, y: 30, scale: 0.95 }}
@@ -36,7 +25,7 @@ const AddressCard: React.FC<AddressCardProps> = ({
       transition={{ duration: 0.4, ease: "easeOut" }}
       whileHover={{ scale: 1.02, boxShadow: "0px 8px 24px rgba(0,0,0,0.12)" }}
       className="border border-violet-500 dark:border-none bg-white/40 dark:bg-black/40 backdrop-blur-lg rounded-md shadow-sm p-4 flex flex-col gap-2"
-      aria-label={`${name} address card`}
+      aria-label={`${address.name} address card`}
     >
       {/* Radio button for selection */}
       <label className="flex items-center gap-2 cursor-pointer">
@@ -44,16 +33,21 @@ const AddressCard: React.FC<AddressCardProps> = ({
           whileTap={{ scale: 0.9 }}
           type="radio"
           name="address"
-          checked={selected}
-          onChange={() => {}}
+          checked={address.id === defaultUserAddressId}
+          onChange={(e) => {
+            if (e.target.checked) {
+              if (address.id !== defaultUserAddressId)
+                dispatch(setUserOrderAddress(address));
+            }
+          }}
           className="accent-violet-600"
-          aria-labelledby={`address-${name}`}
+          aria-labelledby={`address-${address.name}`}
         />
         <h2
-          id={`address-${name}`}
+          id={`address-${address.name}`}
           className="font-semibold text-gray-900 dark:text-white"
         >
-          {name}
+          {address.name}
         </h2>
         <motion.span
           initial={{ opacity: 0, scale: 0.8 }}
@@ -61,7 +55,7 @@ const AddressCard: React.FC<AddressCardProps> = ({
           transition={{ delay: 0.2 }}
           className="text-xs font-semibold bg-green-200 text-green-800 px-2 py-0.5 rounded-full uppercase"
         >
-          {label}
+          {address.addressType}
         </motion.span>
       </label>
 
@@ -72,9 +66,9 @@ const AddressCard: React.FC<AddressCardProps> = ({
         transition={{ delay: 0.3 }}
         className="not-italic text-sm text-gray-700 dark:text-gray-300 leading-relaxed"
       >
-        {address}
+        {address.address}
         <br />
-        {city}, {state} - {pincode}
+        {address.city}, {address.state} - {address.pincode}
       </motion.address>
 
       {/* Mobile */}
@@ -84,20 +78,20 @@ const AddressCard: React.FC<AddressCardProps> = ({
         transition={{ delay: 0.4 }}
         className="text-sm text-gray-800 dark:text-gray-200"
       >
-        Mobile: <span className="text-violet-600 font-semibold">{mobile}</span>
+        Mobile:{" "}
+        <span className="text-violet-600 font-semibold">{address.mobile}</span>
       </motion.p>
 
       {/* COD Info */}
-      {codAvailable && (
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="text-sm text-gray-600 dark:text-gray-400"
-        >
-          • Cash on Delivery available
-        </motion.p>
-      )}
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+        className="text-sm text-gray-600 dark:text-gray-400"
+      >
+        • Cash on Delivery available
+      </motion.p>
 
       {/* Actions */}
       <motion.div
@@ -110,7 +104,8 @@ const AddressCard: React.FC<AddressCardProps> = ({
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.9 }}
           type="button"
-          onClick={onRemove}
+          disabled={isUpdating}
+          onClick={() => removeUser(address)}
           className="primaryButton"
         >
           Remove
@@ -119,7 +114,7 @@ const AddressCard: React.FC<AddressCardProps> = ({
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.9 }}
           type="button"
-          onClick={onEdit}
+          onClick={() => {}}
           className="primaryButton"
         >
           Edit

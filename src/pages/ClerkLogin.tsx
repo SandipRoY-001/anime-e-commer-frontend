@@ -4,11 +4,11 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import { Link, useNavigate } from "react-router";
 import TranspAuthBtn from "../Compunents/TransAuthBtn";
 import { Toaster, toast } from "react-hot-toast";
+import { motion } from "motion/react";
 
 const ClerkLogin = () => {
   const { isLoaded, signIn, setActive } = useSignIn();
   const { isSignedIn } = useUser();
-  const [pendingSignInID, setPendingSignInID] = useState<string>("");
   const [btnStatus, setBtnStatus] = useState<boolean>(false);
   const [steps, setSteps] = useState<"logIn" | "verify">("logIn");
   const navigate = useNavigate();
@@ -39,13 +39,17 @@ const ClerkLogin = () => {
               });
 
               if (res.status === "needs_first_factor") {
-                console.log("res id", res.id);
-                setPendingSignInID(res.id || "");
                 setSteps("verify");
                 resetForm();
               }
-            } catch (error) {
-              console.log("im error clerk", error);
+            } catch (error: any) {
+              if (error.errors && Array.isArray(error.errors)) {
+                error.errors.forEach((err: any) => {
+                  toast.error(err.message || "Something went wrong");
+                });
+              } else {
+                toast.error(error.message || "Unexpected error occurred");
+              }
             } finally {
               setSubmitting(false);
               setBtnStatus(false);
@@ -54,14 +58,35 @@ const ClerkLogin = () => {
         >
           {({}) => (
             <section className="bg-black/70 rounded-lg h-full w-full flex items-center justify-center">
-              <div className=" w-[40dvw] p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl">
-                <h1 className="my-2 text-center font-medium text-3xl text-violet-600">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ ease: "easeIn" }}
+                className=" w-[40dvw] p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl"
+              >
+                <motion.h1
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: "easeIn" }}
+                  className="my-2 text-center font-semibold text-3xl text-violet-800"
+                >
                   Welcome Back
-                </h1>
-                <p className="text-center text-gray-400 font-medium">
+                </motion.h1>
+                <motion.p
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.5, ease: "easeIn" }}
+                  className="text-center text-gray-400 font-medium"
+                >
                   Login with
-                </p>
-                <div className="my-2 mx-auto w-1/2 flex justify-evenly space-x-4 h-[3rem] py-1">
+                </motion.p>
+                {/* auth buttons */}
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.7, duration: 0.5, ease: "easeIn" }}
+                  className="my-2 mx-auto w-1/2 flex justify-evenly space-x-4 h-[3rem] py-1"
+                >
                   <TranspAuthBtn
                     imgUrl="https://img.icons8.com/?size=100&id=V5cGWnc9R4xj&format=png&color=000000"
                     alt="google"
@@ -74,15 +99,26 @@ const ClerkLogin = () => {
                     imgUrl="https://img.icons8.com/?size=100&id=uLWV5A9vXIPu&format=png&color=000000"
                     alt="facebook"
                   />
-                </div>
-                <div className="mx-auto my-1 flex items-center justify-center space-x-2">
+                </motion.div>
+                {/* sepreter */}
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.7, duration: 0.5, ease: "easeIn" }}
+                  className="mx-auto my-1 flex items-center justify-center space-x-2"
+                >
                   <hr className="border-t w-[35%]  border-gray-400" />
                   <span className="text-sm text-gray-400 font-medium">or</span>
                   <hr className="border-t w-[35%]  border-gray-400" />
-                </div>
+                </motion.div>
                 <Form>
                   {/* email */}
-                  <div className="z-10 mx-auto w-max my-2">
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.9, duration: 0.5, ease: "easeIn" }}
+                    className="z-10 mx-auto w-max my-2"
+                  >
                     <ErrorMessage name="email" component="p" />
 
                     <label
@@ -98,9 +134,14 @@ const ClerkLogin = () => {
                       type="email"
                       placeholder="enter your email"
                     />
-                  </div>
+                  </motion.div>
                   {/* sumit button */}
-                  <div className="mx-auto my-4 w-max flex items-center text-nowrap space-x-2">
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.1, ease: "easeIn" }}
+                    className="mx-auto my-4 w-max flex items-center text-nowrap space-x-2"
+                  >
                     <button
                       className="mx-auto p-2 rounded-lg bg-violet-950 text-base font-sans hover:bg-violet-800 active:bg-violet-950"
                       type="submit"
@@ -116,9 +157,9 @@ const ClerkLogin = () => {
                         SignUp
                       </Link>
                     </span>
-                  </div>
+                  </motion.div>
                 </Form>
-              </div>
+              </motion.div>
             </section>
           )}
         </Formik>
@@ -145,40 +186,72 @@ const ClerkLogin = () => {
               } else {
                 toast.error(JSON.stringify(res, null, 2));
               }
-            } catch (err) {
-              toast.error(JSON.stringify(err, null, 2));
+            } catch (error: any) {
+              if (error.errors && Array.isArray(error.errors)) {
+                error.errors.forEach((err: any) => {
+                  toast.error(err.message || "Something went wrong");
+                });
+              } else {
+                toast.error(error.message || "Unexpected error occurred");
+              }
             } finally {
               setSubmitting(false);
               setBtnStatus(false);
             }
           }}
         >
-          {({ isSubmitting }) => (
+          {() => (
             <section className="bg-black/70 rounded-lg h-full w-full flex items-center justify-center">
-              <div className=" w-[40dvw] p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl">
-                <h1 className="my-2 text-center font-medium text-3xl text-violet-600">
-                  Verification Code
-                </h1>
-                <p className="my-4 text-center text-gray-400 font-medium">
-                  We sended to your E-mail
-                </p>
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ ease: "easeIn" }}
+                className=" w-full lg:w-[40dvw] p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl"
+              >
+                <motion.h1
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, ease: "easeIn" }}
+                  className="my-2 text-center text-2xl font-semibold text-violet-800"
+                >
+                  Email Verification
+                </motion.h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2, duration: 0.3, ease: "easeIn" }}
+                  className="my-4 text-center text-gray-400 font-medium"
+                >
+                  Enter the Code We Sent to your E-mail
+                </motion.p>
                 <Form className="">
-                  <ErrorMessage name="code" />
-                  <Field
-                    name="code"
-                    type="text"
-                    className="mx-auto h-[2rem] px-2 block bg-black/20 outline-none border border-gray-500 rounded-lg"
-                  />
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.2, duration: 0.5, ease: "easeIn" }}
+                  >
+                    <ErrorMessage name="code" />
+                    <Field
+                      name="code"
+                      type="text"
+                      className="mx-auto h-[2rem] px-2 block bg-black/20 outline-none border border-gray-500 rounded-lg"
+                    />
+                  </motion.div>
+
                   {/* submit button */}
-                  <button
-                    className="mx-auto my-4 block p-2 rounded-lg bg-violet-950 text-base font-sans hover:bg-violet-800 disabled:bg-violet-950 active:bg-violet-900"
+                  <motion.button
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4, ease: "easeIn" }}
+                    className="mx-auto my-4 block p-2 rounded-lg bg-violet-950 text-base font-sans hover:bg-violet-800 active:bg-violet-950"
                     type="submit"
                     disabled={btnStatus}
                   >
                     {btnStatus ? "Verifying..." : "Verify OTP"}
-                  </button>
+                  </motion.button>
                 </Form>
-              </div>
+              </motion.div>
             </section>
           )}
         </Formik>

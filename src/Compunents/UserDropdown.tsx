@@ -7,7 +7,7 @@ interface UserDropdownProps {
 }
 
 const UserDropdown = ({ setShowProfile }: UserDropdownProps) => {
-  // const { user, signOut } = useClerk();
+  const { user, signOut } = useClerk();
 
   return (
     <div
@@ -16,7 +16,7 @@ const UserDropdown = ({ setShowProfile }: UserDropdownProps) => {
     >
       <div className="bg-violet-600 p-4 rounded-t-md text-center">
         <p className="text-base text-white font-semibold cursor-default overflow-hidden whitespace-nowrap text-ellipsis">
-          {/* Welcome {user?.username} */}
+          Welcome {user?.username}
         </p>
       </div>
       <div className="m-4 space-y-2">
@@ -35,7 +35,7 @@ const UserDropdown = ({ setShowProfile }: UserDropdownProps) => {
 
         <div
           className="w-full flex items-center justify-between font-semibold text-violet-700 cursor-pointer"
-          // onClick={() => signOut()}
+          onClick={() => signOut()}
         >
           <p>Logout</p>
           <LogOut size={16} />

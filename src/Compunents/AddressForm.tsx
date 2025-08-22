@@ -4,6 +4,19 @@ import axios from "axios";
 import * as Yup from "yup";
 import toast from "react-hot-toast";
 import { motion } from "framer-motion";
+import { useUser } from "@clerk/clerk-react";
+import { nanoid } from "@reduxjs/toolkit";
+type Address = {
+  name: string;
+  mobile: string;
+  pincode: string;
+  address: string;
+  locality: string;
+  city: string;
+  state: string;
+  addressType: string;
+  defaultAddress: false;
+};
 
 //  Yup Validation Schema
 const validationSchema = Yup.object({
@@ -21,8 +34,11 @@ const validationSchema = Yup.object({
   addressType: Yup.string().required("This is a mandatory field"),
 });
 
-const AddressForm: React.FC = () => {
+const AddressForm: React.FC<{
+  setClose?: React.Dispatch<React.SetStateAction<boolean>>;
+}> = ({ setClose }) => {
   const [localityList, setLocalityList] = useState<string[]>([]);
+  const { user, isLoaded } = useUser();
 
   const handlePincodeBlur = async (
     e: React.FocusEvent<HTMLInputElement>,
@@ -50,6 +66,7 @@ const AddressForm: React.FC = () => {
     }
   };
 
+  if (!isLoaded) return <p>loading...</p>;
   return (
     <Formik
       initialValues={{
@@ -66,8 +83,36 @@ const AddressForm: React.FC = () => {
       validateOnChange={false}
       validateOnBlur={false}
       validationSchema={validationSchema}
-      onSubmit={(values) => {
-        console.log("Form Submitted:", values);
+      onSubmit={async (values, { resetForm, setSubmitting }) => {
+        if (!isLoaded || !user) return;
+
+        const addresses = user.unsafeMetadata?.address as Address[] | undefined;
+
+        try {
+          const updatedUser = await user.update({
+            unsafeMetadata: {
+              ...user.unsafeMetadata,
+              address: addresses
+                ? [...addresses, { id: nanoid(), ...values }]
+                : [{ id: nanoid(), ...values }],
+            },
+          });
+
+          resetForm();
+          setSubmitting(false);
+          if (setClose) {
+            setClose(false);
+          }
+          toast.success("Address added successfully ");
+
+          console.log("Updated user:", updatedUser);
+        } catch (err: any) {
+          toast.error(
+            err?.errors?.[0]?.message ?? err.message ?? "Failed to add address "
+          );
+        } finally {
+          setSubmitting(false);
+        }
       }}
     >
       {({ values, setFieldValue }) => (
@@ -403,15 +448,33 @@ const AddressForm: React.FC = () => {
           </motion.div>
 
           {/* Submit */}
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 0.5, ease: "easeOut" }}
-            type="submit"
-            className="outline-none border-none w-full text-white py-2 bg-violet-950 hover:bg-violet-800 active:bg-violet-500 rounded-md transition"
-          >
-            Save Address
-          </motion.button>
+          {setClose ? (
+            <div className="w-full grid grid-cols-2 gap-2">
+              {" "}
+              <button className="primaryButton" onClick={() => setClose(false)}>
+                cancel
+              </button>
+              <motion.button
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.2, duration: 0.5, ease: "easeOut" }}
+                type="submit"
+                className="outline-none border-none w-full text-white py-2 bg-violet-950 hover:bg-violet-800 active:bg-violet-500 rounded-md transition"
+              >
+                Save Address
+              </motion.button>
+            </div>
+          ) : (
+            <motion.button
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.2, duration: 0.5, ease: "easeOut" }}
+              type="submit"
+              className="outline-none border-none w-full text-white py-2 bg-violet-950 hover:bg-violet-800 active:bg-violet-500 rounded-md transition"
+            >
+              Save Address
+            </motion.button>
+          )}
         </Form>
       )}
     </Formik>

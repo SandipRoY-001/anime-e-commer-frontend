@@ -49,3 +49,16 @@ interface PincodeResponse {
   Status: string;
   PostOffice: PostOffice[] | null;
 }
+
+interface IuserAddress {
+  id: string;
+  city: string;
+  name: string;
+  state: string;
+  mobile: string;
+  address: string;
+  pincode: string;
+  locality: string;
+  addressType: string;
+  defaultAddress: boolean;
+}

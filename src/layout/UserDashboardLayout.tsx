@@ -7,7 +7,7 @@ const UserDashboardLayout = () => {
   const { isSignedIn, isLoaded } = useUser();
 
   const navItems = [
-    { path: "/user", id: "overview", label: "Overview" },
+    { path: "/user/overview", id: "overview", label: "Overview" },
     { path: "/user/profile", id: "edit", label: "Edit Profile" },
     { path: "/user", id: "orders", label: "My Orders" },
     { path: "/user", id: "addresses", label: "Addresses" },
@@ -50,7 +50,7 @@ const UserDashboardLayout = () => {
                 }) => `relative text-left p-4 transition-all duration-200
                   ${
                     isActive
-                      ? "bg-gradient-to-l from-violet-600 to-gray-200 dark:from-violet-800 dark:to-gray-200 text-violet-600 dark:bg-white/20 font-semibold"
+                      ? "bg-gradient-to-l from-violet-600 dark:from-violet-800 dark:to-white/50 to-white/50  text-violet-800 font-semibold"
                       : "hover:bg-white/10 dark:hover:bg-white/10"
                   }`}
               >
