@@ -1,12 +1,12 @@
-import React from "react";
 import { Outlet, Link } from "react-router";
-import { Search } from "lucide-react";
 import UserHeader from "../Compunents/headers/UserHeader";
 import Footer from "../Compunents/footers/Footer";
 import SearchBar from "../Compunents/SearchBar";
+import { useUser } from "@clerk/clerk-react";
 
 const ProductLayout = () => {
-  // const linkCommenStyle = ""
+  const { isLoaded } = useUser();
+  if (!isLoaded) return <p>loading...</p>;
   return (
     <>
       <UserHeader />

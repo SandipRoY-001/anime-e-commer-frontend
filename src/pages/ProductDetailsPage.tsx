@@ -5,18 +5,120 @@ import {
   useGetProductsQuery,
   useGetSingleProductQuery,
 } from "../services/backendProducts";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { motion } from "motion/react";
+import { useUser } from "@clerk/clerk-react";
+import toast from "react-hot-toast";
 
 const ProductDetailsPage = () => {
+  const { user, isLoaded } = useUser();
+  const wishlistArray = (user?.unsafeMetadata?.wishlist as string[]) || [];
+  const bagItemsArray = (user?.unsafeMetadata?.bagitems as string[]) || [];
   const pramas = useParams<{ id: string }>();
-  const { data: singleProduct } = useGetSingleProductQuery(pramas.id || "");
+  const { data: singleProduct, isLoading } = useGetSingleProductQuery(
+    pramas.id || ""
+  );
 
   const { data: similerProducts } = useGetProductsQuery(
     `category=${singleProduct?.product?.category}&${singleProduct?.product?.genres}`
   );
 
-  if (!pramas.id || !singleProduct?.product) return <p>error page</p>;
+  const [isAddingToWishlist, setIsAddingToWishlist] = useState<boolean>(false);
+  const [isRemoving, setIsRemoving] = useState<boolean>(false);
+
+  const navigate = useNavigate();
+
+  const handleAddToWishList = async (_id: string) => {
+    if (!isLoaded) return;
+    if (isLoading) return;
+    if (isAddingToWishlist) return;
+    if (!user) {
+      return navigate("/login", {
+        state: { pathName: location.pathname.toString() },
+        replace: true,
+      });
+    }
+
+    setIsAddingToWishlist(true);
+
+    try {
+      if (wishlistArray?.includes(_id)) {
+        return toast.error("Already in wishlist");
+      }
+      if (bagItemsArray?.includes(_id)) {
+        return toast.error("Already in Bag");
+      }
+
+      const res = await user.update({
+        unsafeMetadata: {
+          ...user.unsafeMetadata,
+          wishlist: wishlistArray?.length > 0 ? [...wishlistArray, _id] : [_id],
+        },
+      });
+
+      if (res) {
+        toast.success("Added to wishlist");
+      }
+    } catch (error: any) {
+      if (error.errors && Array.isArray(error.errors)) {
+        error.errors.forEach((err: any) => {
+          toast.error(err.message || "Something went wrong");
+        });
+      } else {
+        toast.error(error.message || "Unexpected error occurred");
+      }
+    } finally {
+      setIsAddingToWishlist(false);
+    }
+  };
+
+  const handleAddToBag = async (productId: string) => {
+    if (!isLoaded) return;
+    if (isLoading) return;
+    if (isRemoving) return;
+    if (!user) {
+      return navigate("/login", {
+        state: { pathName: location.pathname.toString() },
+        replace: true,
+      });
+    }
+
+    setIsRemoving(true);
+
+    try {
+      if (bagItemsArray?.includes(productId)) {
+        return toast.error("Already in bag");
+      } else {
+        const res = await user?.update({
+          unsafeMetadata: {
+            ...user.unsafeMetadata,
+            bagitems:
+              bagItemsArray.length > 0
+                ? [...bagItemsArray, productId]
+                : [productId],
+          },
+        });
+
+        if (res) {
+          toast.success("Added to the bag");
+        }
+      }
+    } catch (error: any) {
+      if (error.errors && Array.isArray(error.errors)) {
+        error.errors.forEach((err: any) =>
+          toast.error(err.message || "Something went wrong")
+        );
+      } else {
+        toast.error(error.message || "Unexpected error occurred");
+      }
+    } finally {
+      setIsRemoving(false);
+    }
+  };
+
+  if (!pramas.id) return <p>error page</p>;
+  if (isLoading) return <p>loading...</p>;
+  if (!singleProduct?.product) return <p>error Page</p>;
   return (
     <main className="space-y-6">
       {/* product details */}
@@ -154,10 +256,31 @@ const ProductDetailsPage = () => {
             }}
             className="flex items-center justify-evenly font-bold space-x-4"
           >
-            <button className="py-2 w-[50%] text-violet-600 bg-white/25 dark:bg-black/25 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400 backdrop-blur-md">
-              Add to Wishlist
+            <button
+              type="button"
+              disabled={
+                wishlistArray?.includes(singleProduct?.product?._id) ||
+                isAddingToWishlist
+              }
+              onClick={() =>
+                handleAddToWishList(singleProduct?.product?._id || "")
+              }
+              className="py-2 w-[50%] text-violet-600 bg-white/25 dark:bg-black/25 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400 backdrop-blur-md"
+            >
+              {wishlistArray?.includes(singleProduct?.product?._id)
+                ? "wished"
+                : " Add to Wishlist"}
             </button>
-            <button className="py-2 w-[50%] text-violet-600 bg-white/35 dark:bg-black/35 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400">
+            <button
+              disabled={
+                bagItemsArray?.includes(singleProduct?.product?._id) ||
+                isRemoving
+              }
+              onClick={() => {
+                handleAddToBag(singleProduct?.product?._id || "");
+              }}
+              className="py-2 w-[50%] text-violet-600 bg-white/35 dark:bg-black/35 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400"
+            >
               Add to Bag
             </button>
           </motion.div>

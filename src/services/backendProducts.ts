@@ -23,6 +23,14 @@ interface IapiSingleProduct {
   message: string;
   product?: IProduct;
 }
+interface IBagApiRes {
+  success: boolean;
+  message: string;
+  bagProducts?: IProduct[];
+  manga?: IProduct[];
+  lightNovel?: IProduct[];
+  comics?: IProduct[];
+}
 
 // Define a service using a base URL and expected endpoints
 export const backendApi = createApi({
@@ -38,6 +46,12 @@ export const backendApi = createApi({
     getSingleProduct: build.query<IapiSingleProduct, string>({
       query: (prdId: string) => `/product/${prdId}`,
     }),
+    getWishListProduct: build.query<IapiProducts, string>({
+      query: (ids: string) => `/product/wishlist/${ids}`,
+    }),
+    getBagProducts: build.query<IBagApiRes, string>({
+      query: (ids: string) => `/product/bag/${ids}`,
+    }),
   }),
 });
 
@@ -45,4 +59,6 @@ export const {
   useGetHomeProductsQuery,
   useGetProductsQuery,
   useGetSingleProductQuery,
+  useGetWishListProductQuery,
+  useGetBagProductsQuery,
 } = backendApi;

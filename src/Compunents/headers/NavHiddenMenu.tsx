@@ -21,7 +21,7 @@ const NavHiddenMenu: React.FC<Props> = ({
         </li>
         {geners.map((genre, i) => (
           <Link
-            to={`/products/${category.toLocaleLowerCase()}?geners=${genre.toLowerCase()}`}
+            to={`/products/${category.toLocaleLowerCase()}?genres=${genre.toLowerCase()}`}
             className="hover:font-semibold truncate"
             key={i}
           >

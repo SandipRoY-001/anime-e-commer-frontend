@@ -1,10 +1,23 @@
+import { X } from "lucide-react";
 import { motion } from "motion/react";
-const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
+
+interface IwishListCardsProps {
+  product: IProduct;
+  removeFormWishlist: (id: string) => void;
+  handleMoveToBag: (id: string) => void;
+  bagItems: string[];
+}
+const WishListCards: React.FC<IwishListCardsProps> = ({
+  product,
+  removeFormWishlist,
+  handleMoveToBag,
+  bagItems,
+}) => {
   const stock = product.sellers.find((e) => e.stock > 0) || product.sellers[0];
   return (
     <motion.article
-      className="h-[24rem] text-sm text-center p-2 bg-gradient-to-b from-white/30 to-[#9974f8]"
-      aria-labelledby={`product-${product.id}-title`}
+      className="relative h-[24rem] text-sm text-center p-2 bg-gradient-to-b from-white/30 to-[#9974f8]"
+      aria-labelledby={`product-${product._id}-title`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -33,8 +46,8 @@ const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
       {/* Product details */}
       <div className="h-[40%] my-2 space-y-2">
         <motion.h2
-          id={`product-${product.id}-title`}
-          className="font-semibold text-violet-600 whitespace-nowrap overflow-hidden text-ellipsis"
+          id={`product-${product._id}-title`}
+          className="font-semibold text-violet-800 text-base whitespace-nowrap overflow-hidden text-ellipsis"
           initial={{ opacity: 0, y: 15, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
@@ -43,7 +56,7 @@ const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
         </motion.h2>
 
         <motion.p
-          className="text-gray-500 whitespace-nowrap overflow-hidden text-ellipsis"
+          className="text-violet-200 text-sm font-semibold  whitespace-nowrap overflow-hidden text-ellipsis"
           initial={{ opacity: 0, y: 15, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
@@ -59,19 +72,19 @@ const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          <strong className="font-semibold text-violet-600">
+          <strong className="font-semibold text-violet-800">
             Rs.{" "}
             {Math.floor(stock?.price - (stock?.price * stock?.discount) / 100)}
           </strong>
           <span
-            className="text-xs text-gray-500 line-through"
+            className="text-xs text-violet-200 line-through"
             aria-hidden="true"
           >
             Rs.{" "}
             {product.sellers.find((e) => e.stock > 0)?.price ??
               product.sellers[0].price}
           </span>
-          <span className="text-xs text-violet-600">
+          <span className="text-xs text-violet-800">
             (
             {product.sellers.find((e) => e.stock > 0)?.discount ??
               product.sellers[0].discount}
@@ -82,15 +95,17 @@ const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
         {/* CTA button */}
         <motion.button
           type="button"
-          className="block my-2 text-white font-semibold bg-violet-700 p-2 rounded-full w-full active:bg-violet-400"
+          className="block my-2 mx-auto text-white font-semibold bg-violet-700 p-2 rounded-full w-1/2 active:bg-violet-400"
           aria-label={`Add ${product.title} to bag`}
           initial={{ opacity: 0, y: 15, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
+          disabled={bagItems.includes(product._id)}
+          onClick={() => handleMoveToBag(product._id)}
         >
-          Add to bag
+          {bagItems.includes(product._id) ? "In Bag" : "Add to Bag"}
         </motion.button>
 
         {/* Stock warning */}
@@ -106,6 +121,12 @@ const WishListCards: React.FC<{ product: Iproduct }> = ({ product }) => {
           </motion.p>
         )}
       </div>
+      <X
+        className="p-1 bg-white/50 backdrop-blur-sm h-6 w-6 rounded-full absolute top-3 right-5 cursor-pointer"
+        onClick={() => {
+          removeFormWishlist(product._id);
+        }}
+      />
     </motion.article>
   );
 };

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSignIn, useUser } from "@clerk/clerk-react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import TranspAuthBtn from "../Compunents/TransAuthBtn";
 import { Toaster, toast } from "react-hot-toast";
 import { motion } from "motion/react";
@@ -12,12 +12,15 @@ const ClerkLogin = () => {
   const [btnStatus, setBtnStatus] = useState<boolean>(false);
   const [steps, setSteps] = useState<"logIn" | "verify">("logIn");
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.state as any)?.pathName || "/";
+  console.log("im from ", from);
 
   if (!isLoaded) {
     return null;
   }
   if (isSignedIn) {
-    navigate("/");
+    navigate(from, { replace: true });
   }
 
   return (
@@ -170,7 +173,6 @@ const ClerkLogin = () => {
             code: "",
           }}
           onSubmit={async (values, { setSubmitting }) => {
-            console.log("im values formik", values);
             if (!isLoaded) return;
             try {
               if (btnStatus) return;
@@ -182,7 +184,6 @@ const ClerkLogin = () => {
 
               if (res.status === "complete") {
                 await setActive({ session: res.createdSessionId });
-                navigate("/");
               } else {
                 toast.error(JSON.stringify(res, null, 2));
               }

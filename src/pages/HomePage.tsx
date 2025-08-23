@@ -29,7 +29,6 @@ const banners = [
 
 const Home = () => {
   const { data } = useGetHomeProductsQuery();
-
   if (!data) return;
   return (
     <main className="h-max w-full font-bold text-xl ">

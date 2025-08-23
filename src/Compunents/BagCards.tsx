@@ -8,11 +8,10 @@ import {
 import { motion } from "framer-motion";
 
 interface Iprops {
-  delayVal: number;
-  product: Iproduct;
-  setProducts: React.Dispatch<React.SetStateAction<Iproduct[]>>;
+  product: IProduct;
+  handleRemoveFromBag: (id: string) => void;
 }
-const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
+const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
   const stock = product.sellers.find((e) => e.stock > 0) || product.sellers[0];
   const selectedBagItems = useAppSelector((state) => state.selectedBagItems);
   const dispatch = useAppDispatch();
@@ -20,7 +19,7 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
   return (
     <motion.article
       className="relative w-full m-2 p-3 flex items-center space-x-2 text-sm  rounded-lg bg-gradient-to-b from-white/20 to-violet-600 dark:to-violet-800"
-      aria-labelledby={`product-title-${product.id}`}
+      aria-labelledby={`product-title-${product._id}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
@@ -29,13 +28,13 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
       <motion.input
         className="absolute top-4 left-2 outline-none h-4 w-4 accent-violet-700"
         type="checkbox"
-        id={`select-product-${product.id}`}
+        id={`select-product-${product._id}`}
         aria-label={`Select ${product.seriesName} ${product.title}`}
-        checked={selectedBagItems.items.some((obj) => obj.id === product.id)}
+        checked={selectedBagItems.items.some((obj) => obj._id === product._id)}
         onChange={(e) => {
           e.target.checked
             ? dispatch(addOneToSelectedBagItems(product))
-            : dispatch(removeFromSelectedBagItems(product.id));
+            : dispatch(removeFromSelectedBagItems(product._id));
         }}
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
@@ -61,7 +60,7 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
         transition={{ delay: 0.3, duration: 0.5, ease: "easeOut" }}
       >
         <motion.h3
-          id={`product-title-${product.id}`}
+          id={`product-title-${product._id}`}
           className=" text-white font-semibold whitespace-nowrap overflow-hidden text-ellipsis"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -123,13 +122,13 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
         transition={{ delay: 0.5, duration: 0.4 }}
       >
         <label
-          htmlFor={`qty-${product.id}`}
+          htmlFor={`qty-${product._id}`}
           className="font-semibold text-white"
         >
           Qty:
         </label>
         <select
-          id={`qty-${product.id}`}
+          id={`qty-${product._id}`}
           className="outline-none border border-gray-300 rounded-md text-violet-700"
           defaultValue="1"
           aria-label={`Quantity for ${product.seriesName} ${product.title}`}
@@ -146,8 +145,8 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
         className="absolute right-4 top-4 bg-gray-300 dark:bg-black/20 backdrop-blur-lg rounded-full p-1"
         aria-label={`Remove ${product.seriesName} ${product.title} from bag`}
         onClick={() => {
-          setProducts((prev) => prev.filter((obj) => obj.id !== product.id));
-          dispatch(removeFromSelectedBagItems(product.id));
+          // also first we have to remove it form clerk user bagitems oakt
+          dispatch(removeFromSelectedBagItems(product._id));
         }}
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -155,7 +154,7 @@ const BagCards: React.FC<Iprops> = ({ delayVal, product, setProducts }) => {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
       >
-        <X size={22} />
+        <X size={22} onClick={() => handleRemoveFromBag(product._id)} />
       </motion.button>
     </motion.article>
   );

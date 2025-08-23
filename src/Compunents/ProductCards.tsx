@@ -1,7 +1,20 @@
 import { motion } from "motion/react";
 import { Link } from "react-router";
 
-const ProductCards: React.FC<{ product: IProduct }> = ({ product }) => {
+interface IProductCardsProps {
+  product: IProduct;
+  wishlistItems: string[];
+  handleAddToWishlist: (_id: string) => void;
+  isAddingToWishlist: boolean;
+}
+
+const ProductCards: React.FC<IProductCardsProps> = ({
+  product,
+  wishlistItems,
+  handleAddToWishlist,
+  isAddingToWishlist,
+}) => {
+  const isAlreadyInWishlist = wishlistItems.includes(product._id);
   const stock = product.sellers.find((e) => e.stock > 0) || product.sellers[0];
 
   return (
@@ -65,14 +78,15 @@ const ProductCards: React.FC<{ product: IProduct }> = ({ product }) => {
           <button
             type="button"
             aria-label={`Add ${product.seriesName} to wishlist`}
-            className="primaryButton mt-2 absolute right-[20%] bottom-0 opacity-0 group-hover:opacity-100 group-hover:bottom-10 transition-all duration-300 ease-out"
+            className="primaryButton disabled:bg-red-600 mt-2 absolute -translate-x-1/2 bottom-0 opacity-0 group-hover:opacity-100 group-hover:bottom-10 transition-all duration-300 ease-out whitespace-nowrap"
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              alert("added to wishlist");
+              handleAddToWishlist(product._id);
             }}
+            disabled={isAlreadyInWishlist || isAddingToWishlist}
           >
-            Add to Wishlist
+            {isAlreadyInWishlist ? "Wished" : "Add to Wishlist"}
           </button>
 
           {stock.stock >= 5 && (

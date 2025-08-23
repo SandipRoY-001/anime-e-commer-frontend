@@ -12,7 +12,7 @@ import {
   UserPen,
   LogOut,
 } from "lucide-react";
-import { SignedIn, SignedOut, useClerk } from "@clerk/clerk-react";
+import { SignedIn, SignedOut, useClerk, useUser } from "@clerk/clerk-react";
 import SearchBar from "../SearchBar";
 import ThemeButton from "../ThemeButton";
 import { useGetHomeProductsQuery } from "../../services/backendProducts";
@@ -27,7 +27,8 @@ const UserHeader = () => {
   const [showBgrSubMenu, setBgrSubMenu] = useState<IBurgerSubMenu>("");
   const [showProfile, setShowProfile] = useState<boolean>(false);
 
-  const { user, signOut } = useClerk();
+  const { signOut } = useClerk();
+  const { user } = useUser();
   const { data } = useGetHomeProductsQuery();
 
   const handleBurgerMenu = () => {
@@ -35,7 +36,6 @@ const UserHeader = () => {
     document.body.style.overflowY =
       document.body.style.overflowY === "hidden" ? "" : "hidden";
   };
-
   return (
     <motion.header
       initial={{ y: 20, opacity: 0 }}
@@ -380,9 +380,12 @@ const UserHeader = () => {
           className="relative h-full flex items-center"
           aria-label="Wishlist"
         >
-          <span className="absolute top-[15px] right-[-9px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-500 backdrop:blur-sm">
-            2
-          </span>
+          {(user?.unsafeMetadata?.wishlist as string[])?.length > 0 && (
+            <span className="absolute top-[15px] right-[-9px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-500 backdrop-blur-sm">
+              {(user?.unsafeMetadata?.wishlist as string[])?.length}
+            </span>
+          )}
+
           <Heart className="text-violet-700" />
         </Link>
         <Link
@@ -390,9 +393,12 @@ const UserHeader = () => {
           className="relative h-full flex items-center"
           aria-label="Shopping Bag"
         >
-          <span className="absolute top-[15px] right-[-8px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-500 backdrop-blur-sm">
-            3
-          </span>
+          {(user?.unsafeMetadata?.bagitems as string[])?.length > 0 && (
+            <span className="absolute top-[15px] right-[-8px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-500 backdrop-blur-sm">
+              {(user?.unsafeMetadata?.bagitems as string[])?.length}
+            </span>
+          )}
+
           <Handbag className="text-violet-700" />
         </Link>
 

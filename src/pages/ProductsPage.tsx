@@ -1,5 +1,16 @@
-import { useEffect, useMemo, useState, type ChangeEvent } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+} from "react";
+import {
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router";
 import {
   ListFilterPlus,
   FunnelPlus,
@@ -17,37 +28,16 @@ import {
 import ProductCards from "../Compunents/ProductCards";
 import { useGetProductsQuery } from "../services/backendProducts";
 import { motion } from "motion/react";
-
-import { type Variants } from "framer-motion";
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      staggerChildren: 0.1,
-      duration: 0.6,
-      ease: [0.25, 0.1, 0.25, 1], // use cubic-bezier array instead of string
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 15 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.25, 0.1, 0.25, 1], // same here
-    },
-  },
-};
+import { useUser } from "@clerk/clerk-react";
+import toast from "react-hot-toast";
 
 const Products = () => {
+  const { isLoaded, user } = useUser();
+  const wishlistArray = (user?.unsafeMetadata?.wishlist as string[]) || [];
+  const bagItemsArray = (user?.unsafeMetadata?.bagitems as string[]) || [];
   const params = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   // fatching data
@@ -60,6 +50,7 @@ const Products = () => {
   const { data, isLoading } = useGetProductsQuery(queryString, {
     refetchOnMountOrArgChange: true,
   });
+  const [urlGenresQuery, setUrlGenresQuery] = useState<string[]>([]);
 
   const [sortBy, setSortBy] = useState<{
     showMenu: boolean;
@@ -67,6 +58,14 @@ const Products = () => {
   }>({
     showMenu: false,
     value: "",
+  });
+
+  const [filter, setFilter] = useState<{
+    showMenu: boolean;
+    value: "category" | "genres" | "price";
+  }>({
+    showMenu: false,
+    value: "category",
   });
 
   const filterProducts = useMemo(() => {
@@ -94,16 +93,9 @@ const Products = () => {
     });
   }, [data?.products, sortBy.value]);
 
-  const [filter, setFilter] = useState<{
-    showMenu: boolean;
-    value: "category" | "genres" | "price";
-  }>({
-    showMenu: false,
-    value: "category",
-  });
+  const [isAddingToWishlist, setIsAddingToWishlist] = useState<boolean>(false);
 
   const currentPage = data?.nextPage || 1;
-  const [urlGenresQuery, setUrlGenresQuery] = useState<string[]>([]);
 
   useEffect(() => {
     const genres = searchParams.get("genres")?.split(",") || [];
@@ -134,7 +126,58 @@ const Products = () => {
     }
   };
 
-  if (isLoading) return <p>loading...</p>;
+  const handleAddToWishlist = useCallback(
+    async (_id: string) => {
+      if (!isLoaded) return;
+      if (!user) {
+        return navigate("/login", {
+          state: { pathName: location.pathname.toString() },
+          replace: true,
+        });
+      }
+      if (isAddingToWishlist) return;
+
+      try {
+        setIsAddingToWishlist(true);
+
+        if (wishlistArray?.includes(_id)) {
+          return toast.error("Already in wishlist");
+        }
+        if (bagItemsArray?.includes(_id)) {
+          return toast.error("Already in Bag");
+        }
+
+        const res = await user.update({
+          unsafeMetadata: {
+            ...user.unsafeMetadata,
+            wishlist:
+              wishlistArray?.length > 0 ? [...wishlistArray, _id] : [_id],
+          },
+        });
+
+        if (res) {
+          toast.success("Added to wishlist");
+        }
+      } catch (error: any) {
+        if (error.errors && Array.isArray(error.errors)) {
+          error.errors.forEach((err: any) => {
+            toast.error(err.message || "Something went wrong");
+          });
+        } else {
+          toast.error(error.message || "Unexpected error occurred");
+        }
+      } finally {
+        setIsAddingToWishlist(false);
+      }
+    },
+    [isLoaded, user, isAddingToWishlist, navigate]
+  );
+
+  if (!isLoaded) return <p>loading clerk...</p>;
+  if (isLoading) return <p>loading data ...</p>;
+  if (!data?.products || data.products.length === 0) {
+    return <p>error page..</p>;
+  }
 
   return (
     <main className="h-max">
@@ -640,7 +683,13 @@ const Products = () => {
           >
             {data?.products &&
               filterProducts.map((obj, i) => (
-                <ProductCards key={i} product={obj} />
+                <ProductCards
+                  key={i}
+                  product={obj}
+                  wishlistItems={wishlistArray}
+                  handleAddToWishlist={handleAddToWishlist}
+                  isAddingToWishlist={isAddingToWishlist}
+                />
               ))}
           </motion.section>
 
