@@ -7,6 +7,7 @@ import { useUser } from "@clerk/clerk-react";
 import { useEffect, useState, useCallback } from "react";
 import { useAppDispatch, useAppSelector } from "../App/hooks";
 import { setUserOrderAddress } from "../Features/orderAddressSlice";
+import AnimeLoader from "./LoadingPage";
 
 const AddressPage = () => {
   const { user, isLoaded } = useUser();
@@ -75,8 +76,7 @@ const AddressPage = () => {
     [isLoaded, isUpdating, user, dispatch]
   );
 
-  if (!isLoaded) return <p>loading...</p>;
-  console.log("im user order address", userOrderAddress);
+  if (!isLoaded) return <AnimeLoader />;
 
   return (
     <main className="py-6 px-4 xl:px-10 space-y-4">

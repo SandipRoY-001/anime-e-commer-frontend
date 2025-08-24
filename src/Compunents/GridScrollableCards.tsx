@@ -11,7 +11,7 @@ const GridScrollableCards: React.FC<{ list: IProduct[] }> = ({ list }) => {
       className="h-[40rem] w-full my-10 py-4 bg-cover bg-violet-600 dark:bg-[#1b1b1b] backdrop:blur-md"
       modules={[Grid]}
       spaceBetween={20}
-      slidesPerView={3.5}
+      slidesPerView={2.5}
       grid={{ rows: 2, fill: "row" }}
       breakpoints={{
         1024: {
@@ -26,7 +26,12 @@ const GridScrollableCards: React.FC<{ list: IProduct[] }> = ({ list }) => {
           className="h-full text-white text-sm text-center font-semibold whitespace-nowrap overflow-hidden text-ellipsis rounded-t-xl bg-gradient-to-b from-violet-500 to-violet-600"
         >
           <Link className="h-full" key={i} to={`/products/${e.title}`}>
-            <img className="mx-auto h-[70%]" src={e.image} alt="productImg" />
+            <img
+              loading="lazy"
+              className="mx-auto h-[70%]"
+              src={e.image}
+              alt="productImg"
+            />
             <p className="font-semibold">{e.seriesName}</p>
             <p className="font-semibold">{e.title}</p>
             <p>

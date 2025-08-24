@@ -11,7 +11,12 @@ const TranspAuthBtn: React.FC<Iprops> = ({ imgUrl, classname, alt }) => {
       type="button"
       className={`p-2 w-[4rem] outline-none bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 active:bg-white/50 border border-gray-500 ${classname}`}
     >
-      <img className="mx-auto h-full object-cover" src={imgUrl} alt={alt} />
+      <img
+        loading="lazy"
+        className="mx-auto h-full object-cover"
+        src={imgUrl}
+        alt={alt}
+      />
     </button>
   );
 };

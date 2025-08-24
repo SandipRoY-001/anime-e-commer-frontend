@@ -1,4 +1,5 @@
 import {
+  lazy,
   useCallback,
   useEffect,
   useMemo,
@@ -30,16 +31,14 @@ import { useGetProductsQuery } from "../services/backendProducts";
 import { motion } from "motion/react";
 import { useUser } from "@clerk/clerk-react";
 import toast from "react-hot-toast";
+const AnimeLoader = lazy(() => import("./LoadingPage"));
 
 const Products = () => {
   const { isLoaded, user } = useUser();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const params = useParams();
   const wishlistArray = (user?.unsafeMetadata?.wishlist as string[]) || [];
   const bagItemsArray = (user?.unsafeMetadata?.bagitems as string[]) || [];
-  const params = useParams();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [searchParams, setSearchParams] = useSearchParams();
-
   // fatching data
   const queryString = `${
     params.category
@@ -50,6 +49,9 @@ const Products = () => {
   const { data, isLoading } = useGetProductsQuery(queryString, {
     refetchOnMountOrArgChange: true,
   });
+
+  const navigate = useNavigate();
+  const location = useLocation();
   const [urlGenresQuery, setUrlGenresQuery] = useState<string[]>([]);
 
   const [sortBy, setSortBy] = useState<{
@@ -173,8 +175,8 @@ const Products = () => {
     [isLoaded, user, isAddingToWishlist, navigate]
   );
 
-  if (!isLoaded) return <p>loading clerk...</p>;
-  if (isLoading) return <p>loading data ...</p>;
+  if (!isLoaded) return;
+  if (isLoading) return <AnimeLoader />;
   if (!data?.products || data.products.length === 0) {
     return <p>error page..</p>;
   }

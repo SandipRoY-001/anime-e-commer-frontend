@@ -14,7 +14,8 @@ const NavHiddenMenu: React.FC<Props> = ({
   bannerImg,
 }) => {
   return (
-    <section className="absolute top-full cursor-default -left-20 h-[50vh] w-[80vw] p-4 items-center hidden group-hover:flex  bg-white/60 dark:bg-black/60 backdrop-blur-md rounded-lg text-sm font-normal transition-all ">
+    <section className="absolute top-full cursor-default -left-20 h-[50vh] w-[80vw] p-4 items-center hidden group-hover:flex group-cl  bg-white/60 dark:bg-black/60 backdrop-blur-md rounded-lg text-sm font-normal transition-all ">
+      {/* genres */}
       <ul className="h-full w-[20%] flex flex-col items-center">
         <li className="text-base text-violet-700 dark:text-violet-600 font-semibold mb-2">
           Genres
@@ -29,7 +30,7 @@ const NavHiddenMenu: React.FC<Props> = ({
           </Link>
         ))}
       </ul>
-
+      {/* populer Titeles */}
       <ul className="h-full w-[30%] flex flex-col items-center ">
         <li className="text-base text-violet-700 dark:text-violet-600 font-semibold mb-2 ">
           Popular Titles
@@ -48,16 +49,19 @@ const NavHiddenMenu: React.FC<Props> = ({
       <div className="h-full w-[50%] flex flex-col items-center">
         <div className="h-[80%] my-2 flex -space-x-8">
           <img
+            loading="lazy"
             className=" h-full [clip-path:polygon(25%_0%,100%_0%,75%_100%,0%_100%)]"
             src={bannerImg[0]}
             alt="ProductImages"
           />
           <img
+            loading="lazy"
             className=" h-full [clip-path:polygon(25%_0%,100%_0%,75%_100%,0%_100%)]"
             src={bannerImg[1]}
             alt="ProductImages"
           />
           <img
+            loading="lazy"
             className=" h-full [clip-path:polygon(25%_0%,100%_0%,75%_100%,0%_100%)]"
             src={bannerImg[2]}
             alt="productImg"

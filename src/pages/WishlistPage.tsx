@@ -160,7 +160,7 @@ const WishlistPage = () => {
   );
 
   if (!user)
-    return navigate("/login", {
+    navigate("/login", {
       state: { pathName: location.pathname.toString() },
       replace: true,
     });

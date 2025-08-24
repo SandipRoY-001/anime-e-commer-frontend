@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { X, Send } from "lucide-react";
 import { motion } from "motion/react";
 
 interface IwishListCardsProps {
@@ -37,6 +37,7 @@ const WishListCards: React.FC<IwishListCardsProps> = ({
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <img
+          loading="lazy"
           className="mx-auto h-full object-cover rounded-md"
           src={product.image}
           alt={`Image of ${product.title}`}
@@ -95,7 +96,8 @@ const WishListCards: React.FC<IwishListCardsProps> = ({
         {/* CTA button */}
         <motion.button
           type="button"
-          className="block my-2 mx-auto text-white font-semibold bg-violet-700 p-2 rounded-full w-1/2 active:bg-violet-400"
+          className="relative mx-auto flex items-center justify-center gap-2 p-2 px-8 rounded-sm bg-violet-800 cursor-pointer 
+                 hover:bg-[linear-gradient(45deg,#6c00fa,#db1334)] duration-200 group/button overflow-hidden"
           aria-label={`Add ${product.title} to bag`}
           initial={{ opacity: 0, y: 15, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -105,7 +107,18 @@ const WishListCards: React.FC<IwishListCardsProps> = ({
           disabled={bagItems.includes(product._id)}
           onClick={() => handleMoveToBag(product._id)}
         >
-          {bagItems.includes(product._id) ? "In Bag" : "Add to Bag"}
+          <span className="text-white text-xs font-semibold transition-transform duration-200 group-hover/button:-translate-x-[20px]">
+            {bagItems.includes(product._id) ? "In Bag" : "Add to Bag"}
+          </span>
+
+          <Send
+            size={16}
+            className="text-white absolute right-4 duration-200 transition-transform translate-x-[70px] opacity-0
+                group-hover/button:opacity-100 group-hover/button:translate-x-0 group-disabled/button:opacity-0
+                group-active/button:translate-x-[100px] group-active/button:-translate-y-[60px]"
+            stroke="white"
+            fill="white"
+          />
         </motion.button>
 
         {/* Stock warning */}

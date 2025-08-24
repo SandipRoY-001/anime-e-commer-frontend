@@ -1,21 +1,24 @@
 import { useSignUp, useUser } from "@clerk/clerk-react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import TranspAuthBtn from "../Compunents/TransAuthBtn";
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { motion } from "motion/react";
+import AnimeLoader from "./LoadingPage";
 
 const ClerkSignUp = () => {
   const { isLoaded, setActive, signUp } = useSignUp();
   const { isSignedIn } = useUser();
   const navigate = useNavigate();
+  const location = useLocation();
+  console.log(location);
 
   const [steps, setSteps] = useState<"signUp" | "verify">("signUp");
   const [buttonStatus, setButtonStatus] = useState<boolean>(false);
 
   if (!isLoaded) {
-    return null;
+    return <AnimeLoader />;
   }
   if (isSignedIn) {
     navigate("/");
@@ -46,7 +49,7 @@ const ClerkSignUp = () => {
                   role: "user",
                 },
               });
-              // email verification after user created if the user bypass the verifiction we have
+              // email verification after user created
               await signUp.prepareEmailAddressVerification({
                 strategy: "email_code",
               });
@@ -82,6 +85,16 @@ const ClerkSignUp = () => {
                 >
                   Every Hero Has a Beginning!
                 </motion.h1>
+                {location?.state?.signup && (
+                  <motion.p
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.5, ease: "easeIn" }}
+                    className="my-2 text-center text-sm font-semibold text-red-500"
+                  >
+                    {location.state.signup}
+                  </motion.p>
+                )}
                 <motion.p
                   initial={{ opacity: 0, scale: 0 }}
                   animate={{ opacity: 1, scale: 1 }}

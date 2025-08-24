@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import TranspAuthBtn from "../Compunents/TransAuthBtn";
 import { Toaster, toast } from "react-hot-toast";
 import { motion } from "motion/react";
+import AnimeLoader from "./LoadingPage";
 
 const ClerkLogin = () => {
   const { isLoaded, signIn, setActive } = useSignIn();
@@ -14,10 +15,9 @@ const ClerkLogin = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as any)?.pathName || "/";
-  console.log("im from ", from);
 
   if (!isLoaded) {
-    return null;
+    return <AnimeLoader />;
   }
   if (isSignedIn) {
     navigate(from, { replace: true });
@@ -25,7 +25,6 @@ const ClerkLogin = () => {
 
   return (
     <main className="bg-cover bg-[url('https://cdn.wallpapersafari.com/23/30/dIEcBw.jpg')] h-full">
-      <Toaster />
       {steps === "logIn" && (
         <Formik
           initialValues={{
@@ -47,6 +46,15 @@ const ClerkLogin = () => {
               }
             } catch (error: any) {
               if (error.errors && Array.isArray(error.errors)) {
+                const err = error.errors[0];
+
+                if (err.code === "form_identifier_not_found") {
+                  navigate("/signup", {
+                    state: { signup: "Account Not Found" },
+                  });
+                  return;
+                }
+
                 error.errors.forEach((err: any) => {
                   toast.error(err.message || "Something went wrong");
                 });
@@ -60,12 +68,12 @@ const ClerkLogin = () => {
           }}
         >
           {({}) => (
-            <section className="bg-black/70 rounded-lg h-full w-full flex items-center justify-center">
+            <section className="bg-black/70 rounded-lg h-full flex items-center justify-center">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ ease: "easeIn" }}
-                className=" w-[40dvw] p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl"
+                className=" sm:w-[40dvw] p-4 bg-black/50 backdrop-blur-sm text-white rounded-2xl"
               >
                 <motion.h1
                   initial={{ opacity: 0, y: 30 }}

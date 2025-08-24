@@ -3,8 +3,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import ScrollableAutoCards from "../Compunents/ScrollableAutoCards";
 import offerBanner from "../assets/images/offer banner.png";
 import GridScrollableCards from "../Compunents/GridScrollableCards";
-import { useGetHomeProductsQuery } from "../services/backendProducts";
 import { motion } from "motion/react";
+import { useGetHomeProductsQuery } from "../services/backendProducts";
 
 const banners = [
   {
@@ -29,7 +29,8 @@ const banners = [
 
 const Home = () => {
   const { data } = useGetHomeProductsQuery();
-  if (!data) return;
+
+  console.log(data);
   return (
     <main className="h-max w-full font-bold text-xl ">
       <motion.img
@@ -113,7 +114,9 @@ const Home = () => {
         >
           Trending Series
         </motion.h2>
-        {data && <GridScrollableCards list={data?.bestSellsProducts || []} />}
+        {data?.bestSellsProducts && (
+          <GridScrollableCards list={data?.bestSellsProducts || []} />
+        )}
       </motion.section>
 
       {/* Top Light Novels */}
@@ -125,7 +128,9 @@ const Home = () => {
         viewport={{ once: true, amount: 0.2 }}
       >
         <h2 className="my-14 text-3xl text-violet-800">Top Light Novels</h2>
-        {data && <ScrollableAutoCards items={data.topLightNovels || []} />}
+        {data?.topLightNovels && (
+          <ScrollableAutoCards items={data.topLightNovels || []} />
+        )}
       </motion.section>
 
       {/* Top Mangas */}
@@ -138,7 +143,7 @@ const Home = () => {
       >
         <h2 className="my-14 text-3xl text-violet-800">Top Mangas</h2>
 
-        {data && <ScrollableAutoCards items={data?.topManga || []} />}
+        {data?.topManga && <ScrollableAutoCards items={data?.topManga || []} />}
       </motion.section>
 
       {/* Top Comics */}
@@ -150,7 +155,9 @@ const Home = () => {
         viewport={{ once: true, amount: 0.2 }}
       >
         <h2 className="my-14 text-3xl text-violet-800">Top Comics</h2>
-        {data && <ScrollableAutoCards items={data.topComics || []} />}
+        {data?.topComics && (
+          <ScrollableAutoCards items={data.topComics || []} />
+        )}
       </motion.section>
 
       {/* New Arrivals */}
@@ -169,7 +176,9 @@ const Home = () => {
         >
           New Arrivals
         </motion.h2>
-        {data && <GridScrollableCards list={data?.newProducts || []} />}
+        {data?.newProducts && (
+          <GridScrollableCards list={data?.newProducts || []} />
+        )}
       </motion.section>
     </main>
   );

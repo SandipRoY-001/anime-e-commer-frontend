@@ -3,23 +3,23 @@ import ScrollableAutoCards from "../Compunents/ScrollableAutoCards";
 import {
   addManyToSelectedBagItems,
   clearSelectedBagItems,
+  removeFromSelectedBagItems,
 } from "../Features/selectedBagItems/selectedBagItemsSlice";
 import { useAppDispatch, useAppSelector } from "../App/hooks";
 import BagSummary from "../Compunents/BagSummary";
 import { motion } from "motion/react";
 import { useUser } from "@clerk/clerk-react";
-import { useNavigate } from "react-router";
 import {
   backendApi,
   useGetBagProductsQuery,
 } from "../services/backendProducts";
 import { useCallback } from "react";
 import toast from "react-hot-toast";
+import AnimeLoader from "./LoadingPage";
 
 const BagPage = () => {
   const { user, isLoaded } = useUser();
-  const bagArray = (user?.unsafeMetadata?.bagitems as string[]) ?? [];
-  const navigate = useNavigate();
+  const bagArray = (user?.unsafeMetadata?.bagitems as string[]) || [];
   const { data, isLoading } = useGetBagProductsQuery(bagArray.join(","), {
     skip: !isLoaded || bagArray?.length === 0,
   });
@@ -31,6 +31,7 @@ const BagPage = () => {
       if (!isLoaded) return;
 
       try {
+        const prevKey = bagArray.join(",");
         const filterBagItemsArray = bagArray.filter((id) => id !== productId);
 
         const res = await user?.update({
@@ -44,7 +45,7 @@ const BagPage = () => {
           dispatch(
             backendApi.util.updateQueryData(
               "getBagProducts",
-              bagArray.join(","),
+              prevKey,
               (draft) => {
                 draft.bagProducts = draft.bagProducts?.filter(
                   (p) => p._id !== productId
@@ -52,6 +53,8 @@ const BagPage = () => {
               }
             )
           );
+
+          dispatch(removeFromSelectedBagItems(productId));
 
           toast.success("removed from Bag");
         }
@@ -68,17 +71,16 @@ const BagPage = () => {
     [isLoaded, isLoading, user, bagArray, dispatch]
   );
 
-  if (!user) return navigate("/login");
-  if (isLoading) return <p>loading</p>;
-  if (!data) return <p>error page</p>;
+  if (isLoading) return <AnimeLoader />;
+  if (!data) return <p>no product </p>;
 
   return (
-    <main className="py-6 px-4 xl:px-10 space-y-4">
+    <main className="py-6 px-4 xl:px-10 space-y-8">
       <h1 className="hidden md:block text-2xl text-violet-800 font-bold">
         SHOPPING BAG
       </h1>
       {/* main con */}
-      <section className="xl:flex max-xl:space-y-2 xl:space-x-4 ">
+      <section className="xl:flex max-xl:space-y-2 xl:space-x-4">
         {/* leftSide con */}
         <section className="xl:w-[60%]  bg-violet-600 dark:bg-violet-800 rounded-lg p-4">
           <motion.h2
@@ -122,7 +124,8 @@ const BagPage = () => {
           </motion.section>
           {/* display products */}
           <section className="w-full space-y-4">
-            {data?.bagProducts &&
+            {data.bagProducts &&
+              data?.bagProducts?.length > 0 &&
               data?.bagProducts.map((obj, i) => (
                 <BagCards
                   key={i}
@@ -137,7 +140,7 @@ const BagPage = () => {
       </section>
       {/* best selling products */}
       {data && data?.lightNovel && data?.lightNovel?.length > 0 && (
-        <section className="my-4">
+        <section className="my-6">
           <h2 className="text-xl text-violet-800 font-bold  ">
             Fan Favorites: Light Novels{" "}
           </h2>

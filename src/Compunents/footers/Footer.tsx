@@ -21,7 +21,7 @@ const Footer = () => {
         },
       }}
       viewport={{ once: true, amount: 0.2 }}
-      className="static bottom-0 z-50 w-full py-8 px-12 bg-violet-400 dark:bg-[#1b1b1b] border-t border-gray-300 dark:border-gray-800 flex max-md:flex-col max-md:space-y-4 md:justify-between"
+      className="static bottom-0 z-50 py-8 sm:px-12 border-t border-gray-300 dark:border-gray-800 flex max-md:flex-col max-md:space-y-4 md:justify-between items-center"
     >
       {/* Left Section */}
       <motion.section
@@ -82,7 +82,7 @@ const Footer = () => {
           transition: { duration: 0.8, ease: "easeOut", staggerChildren: 0.25 },
         }}
         viewport={{ once: true }}
-        className="h-full mx-auto md:mr-0 flex flex-col space-y-4 text-nowrap"
+        className="h-full mx-auto md:mr-0 flex flex-col items-center justify-center space-y-4 text-nowrap"
       >
         {/* social media */}
         <motion.div
@@ -122,7 +122,7 @@ const Footer = () => {
 
         {/* CopyRight */}
         <motion.span
-          className="text-violet-800 font-semibold"
+          className="text-violet-800 font-semibold mx-auto px-2"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}

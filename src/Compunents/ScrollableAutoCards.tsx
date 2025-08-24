@@ -40,6 +40,7 @@ const ScrollableAutoCards: React.FC<{
           >
             <Link className="h-full" key={i} to={`/products/${e.title}`}>
               <img
+                loading="lazy"
                 className="mx-auto h-[70%] object-cover"
                 src={e.image}
                 alt="productImg"

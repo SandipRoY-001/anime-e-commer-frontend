@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { Link } from "react-router";
+import { Send } from "lucide-react";
 
 interface IProductCardsProps {
   product: IProduct;
@@ -28,6 +29,7 @@ const ProductCards: React.FC<IProductCardsProps> = ({
       >
         <figure className="mx-auto">
           <img
+            loading="lazy"
             className="h-[18rem] w-auto object-cover block mx-auto"
             src={product.image}
             alt={`${product.seriesName} - ${product.title} cover`}
@@ -75,19 +77,34 @@ const ProductCards: React.FC<IProductCardsProps> = ({
             </div>
           </dl>
 
-          <button
-            type="button"
-            aria-label={`Add ${product.seriesName} to wishlist`}
-            className="primaryButton disabled:bg-red-600 mt-2 absolute -translate-x-1/2 bottom-0 opacity-0 group-hover:opacity-100 group-hover:bottom-10 transition-all duration-300 ease-out whitespace-nowrap"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              handleAddToWishlist(product._id);
-            }}
-            disabled={isAlreadyInWishlist || isAddingToWishlist}
-          >
-            {isAlreadyInWishlist ? "Wished" : "Add to Wishlist"}
-          </button>
+          <div className="inline absolute -translate-x-1/2 bottom-0 opacity-0 group-hover:opacity-100 group-hover:bottom-10 transition-all whitespace-nowrap">
+            <button
+              type="button"
+              aria-label={`Add ${product.seriesName} to wishlist`}
+              className="relative mx-auto flex items-center justify-center gap-2 p-2 px-8 rounded-sm bg-violet-800 cursor-pointer 
+                 hover:bg-[linear-gradient(45deg,#6c00fa,#db1334)] duration-200 group/button overflow-hidden"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                handleAddToWishlist(product._id);
+                console.log("im button triggered");
+              }}
+              disabled={isAlreadyInWishlist || isAddingToWishlist}
+            >
+              <span className="text-white text-xs font-semibold transition-transform duration-200 group-hover/button:-translate-x-[20px]">
+                {isAlreadyInWishlist ? "Wished" : "Add to Wishlist"}
+              </span>
+
+              <Send
+                size={16}
+                className="text-white absolute right-4 duration-200 transition-transform translate-x-[70px] opacity-0
+                group-hover/button:opacity-100 group-hover/button:translate-x-0 group-disabled/button:opacity-0
+                group-active/button:translate-x-[100px] group-active/button:-translate-y-[60px]"
+                stroke="white"
+                fill="white"
+              />
+            </button>
+          </div>
 
           {stock.stock >= 5 && (
             <p className="block text-xs  font-semibold text-violet-800 mt-5 group-hover:hidden transition-transform">

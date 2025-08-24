@@ -1,47 +1,57 @@
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router";
-import Home from "./pages/HomePage";
-import ProductLayout from "./layout/ProductLayout";
-import ClerkLogin from "./pages/ClerkLogin";
-import ClerkSignUp from "./pages/ClerkSignUp";
-import Products from "./pages/ProductsPage";
-import ProductDetailsPage from "./pages/ProductDetailsPage";
-import WishlistPage from "./pages/WishlistPage";
-import BagPage from "./pages/BagPage";
-import CheckoutLayout from "./layout/CheckoutLayout";
-import AddressPage from "./pages/AddressPage";
-import PaymentSuccessPage from "./pages/PaymentSuccessPage";
-import UserDashboardLayout from "./layout/UserDashboardLayout";
-import UserOverviewPage from "./pages/userdashboardPages/UserOverviewPage";
-import UserProfilePage from "./pages/userdashboardPages/UserProfilePage";
+import AnimeLoader from "./pages/LoadingPage.tsx";
+import NotFoundPage from "./pages/NotFoundPage.tsx";
+const UserLogInPage = lazy(() => import("./pages/ClerkLogin.tsx"));
+const UserSignUpPage = lazy(() => import("./pages/ClerkSignUp.tsx"));
+const ProductLayout = lazy(() => import("./layout/ProductLayout.tsx"));
+const HomePage = lazy(() => import("./pages/HomePage.tsx"));
+const ProductsPage = lazy(() => import("./pages/ProductsPage.tsx"));
+const WishlistPage = lazy(() => import("./pages/WishlistPage.tsx"));
+const SingleProductPage = lazy(() => import("./pages/ProductDetailsPage.tsx"));
+const CheckoutLayout = lazy(() => import("./layout/CheckoutLayout.tsx"));
+const BagPage = lazy(() => import("./pages/BagPage.tsx"));
+const AddressPage = lazy(() => import("./pages/AddressPage.tsx"));
+const PaymentSuccessPage = lazy(() => import("./pages/PaymentSuccessPage.tsx"));
+const UserDashboardLayout = lazy(() => import("./layout/UserDashboardLayout"));
+const UserOverviewPage = lazy(
+  () => import("./pages/userdashboardPages/UserOverviewPage")
+);
+const UserProfilePage = lazy(
+  () => import("./pages/userdashboardPages/UserProfilePage")
+);
 
 const MyRoutes = () => {
   return (
     <>
-      <Routes>
-        <Route path="login" element={<ClerkLogin />} />
-        <Route path="signup" element={<ClerkSignUp />} />
-        <Route path="/" element={<ProductLayout />}>
-          <Route index element={<Home />} />
-          <Route path="product/:id" element={<ProductDetailsPage />} />
-          <Route path="products">
-            <Route path=":category" element={<Products />} />
-            <Route path="wishlist" element={<WishlistPage />} />
+      <Suspense fallback={<AnimeLoader />}>
+        <Routes>
+          <Route path="login" element={<UserLogInPage />} />
+          <Route path="signup" element={<UserSignUpPage />} />
+          <Route path="/" element={<ProductLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="products">
+              <Route path=":category" element={<ProductsPage />} />
+              <Route path="wishlist" element={<WishlistPage />} />
+            </Route>
+            <Route />
+            <Route path="product/:id" element={<SingleProductPage />} />
           </Route>
-          <Route />
-        </Route>
-        <Route path="checkout" element={<CheckoutLayout />}>
-          <Route path="bag" element={<BagPage />} />
-          <Route path="address" element={<AddressPage />} />
-          <Route path="payment" />
-          <Route path="success" element={<PaymentSuccessPage />} />
-        </Route>
-        <Route path="user" element={<UserDashboardLayout />}>
-          <Route index element={<UserOverviewPage />} />
-          <Route path="profile" element={<UserProfilePage />} />
-          <Route />
-        </Route>
-        <Route path="/saller" element={<h1>im saller page</h1>} />
-      </Routes>
+          <Route path="checkout" element={<CheckoutLayout />}>
+            <Route path="bag" element={<BagPage />} />
+            <Route path="address" element={<AddressPage />} />
+            <Route path="payment" />
+            <Route path="success" element={<PaymentSuccessPage />} />
+          </Route>
+          <Route path="user" element={<UserDashboardLayout />}>
+            <Route index element={<UserOverviewPage />} />
+            <Route path="profile" element={<UserProfilePage />} />
+            <Route />
+          </Route>
+          <Route path="/saller" element={<h1>im saller page</h1>} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
     </>
   );
 };

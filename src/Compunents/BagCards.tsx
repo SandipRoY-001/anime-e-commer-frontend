@@ -43,13 +43,13 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
 
       {/* Product Image */}
       <motion.img
+        loading="lazy"
         className="h-[8rem] px-6 object-contain"
         src={product.image}
         alt={`${product.seriesName} ${product.title}`}
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.2, duration: 0.5, ease: "easeOut" }}
-        whileHover={{ scale: 1.05 }}
       />
 
       {/* Product Details */}
@@ -142,19 +142,21 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
 
       {/* Remove Button */}
       <motion.button
-        className="absolute right-4 top-4 bg-gray-300 dark:bg-black/20 backdrop-blur-lg rounded-full p-1"
+        className="absolute right-4 top-4 bg-white/30 dark:bg-black/20 backdrop-blur-lg rounded-full p-1.5"
         aria-label={`Remove ${product.seriesName} ${product.title} from bag`}
         onClick={() => {
-          // also first we have to remove it form clerk user bagitems oakt
-          dispatch(removeFromSelectedBagItems(product._id));
+          handleRemoveFromBag(product._id);
         }}
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.55, duration: 0.4, ease: "easeOut" }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
+        whileHover={{
+          scale: 1.1,
+          transition: { duration: 0.1, delay: 0 },
+        }}
+        whileTap={{ scale: 0.8, transition: { duration: 0.1, delay: 0 } }}
       >
-        <X size={22} onClick={() => handleRemoveFromBag(product._id)} />
+        <X size={16} />
       </motion.button>
     </motion.article>
   );

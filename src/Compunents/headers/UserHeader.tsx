@@ -28,7 +28,7 @@ const UserHeader = () => {
   const [showProfile, setShowProfile] = useState<boolean>(false);
 
   const { signOut } = useClerk();
-  const { user } = useUser();
+  const { isLoaded, user } = useUser();
   const { data } = useGetHomeProductsQuery();
 
   const handleBurgerMenu = () => {
@@ -36,12 +36,15 @@ const UserHeader = () => {
     document.body.style.overflowY =
       document.body.style.overflowY === "hidden" ? "" : "hidden";
   };
+
+  if (!isLoaded) return;
+
   return (
     <motion.header
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ ease: "easeOut", duration: 0.2 }}
-      className="h-[4.5rem] flex items-center justify-between xl:justify-evenly px-4 shadow-md sticky top-0 z-50 bg-violet-300 dark:bg-[#1b1b1b]"
+      className=" h-[4.5rem] flex items-center justify-between xl:justify-evenly px-4 shadow-md sticky top-0 z-50 bg-violet-300 dark:bg-[#1b1b1b]"
     >
       {/* burger menu */}
       <nav className="flex-shrink-0 xl:hidden" aria-label="Mobile Navigation">
@@ -109,7 +112,7 @@ const UserHeader = () => {
                   <li className="font-semibold text-violet-800 dark:text-violet-600">
                     Genres
                   </li>
-                  {data &&
+                  {data?.topLightNovels &&
                     [...new Set(data.topLightNovels.map((e) => e.genres))].map(
                       (e, i) => (
                         <li
@@ -158,8 +161,8 @@ const UserHeader = () => {
                   <li className="font-semibold text-violet-800 dark:text-violet-600">
                     Genres
                   </li>
-                  {data &&
-                    [...new Set(data.topLightNovels.map((e) => e.genres))].map(
+                  {data?.topManga &&
+                    [...new Set(data.topManga.map((e) => e.genres))].map(
                       (e, i) => (
                         <li
                           key={i}
@@ -207,8 +210,8 @@ const UserHeader = () => {
                   <li className="font-semibold text-violet-800 dark:text-violet-600">
                     Genres
                   </li>
-                  {data &&
-                    [...new Set(data.topLightNovels.map((e) => e.genres))].map(
+                  {data?.topComics &&
+                    [...new Set(data.topComics.map((e) => e.genres))].map(
                       (e, i) => (
                         <li
                           key={i}
@@ -264,7 +267,7 @@ const UserHeader = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
         to={"/"}
-        className="mx-6 font-extrabold text-3xl text-transparent bg-clip-text whitespace-nowrap bg-gradient-to-r from-violet-600 to-indigo-600"
+        className="mx-6 font-extrabold text-3xl text-transparent bg-clip-text whitespace-nowrap bg-gradient-to-r from-violet-600 to-indigo-600 "
       >
         Story Pixel
       </MotionLink>
@@ -290,7 +293,7 @@ const UserHeader = () => {
           >
             Light Novels
           </Link>
-          {data && (
+          {data?.topLightNovels && (
             <NavHiddenMenu
               category="light-novel"
               geners={[
@@ -317,7 +320,7 @@ const UserHeader = () => {
           >
             Manga
           </Link>
-          {data && (
+          {data?.topManga && (
             <NavHiddenMenu
               category="manga"
               geners={[...new Set(data.topManga.map((e) => e.genres))].slice(
@@ -345,7 +348,7 @@ const UserHeader = () => {
           >
             Comics
           </Link>
-          {data && (
+          {data?.topComics && (
             <NavHiddenMenu
               category="comics"
               geners={[...new Set(data.topComics.map((e) => e.genres))].slice(
@@ -373,7 +376,7 @@ const UserHeader = () => {
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className="h-full w-max ml-[2%] mr-5 flex items-center gap-6 shrink-0"
+        className="h-full w-max ml-[2%] mr-5 flex items-center gap-3 sm:gap-6 shrink-0"
       >
         <Link
           to={"/products/wishlist"}

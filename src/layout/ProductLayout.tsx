@@ -3,10 +3,11 @@ import UserHeader from "../Compunents/headers/UserHeader";
 import Footer from "../Compunents/footers/Footer";
 import SearchBar from "../Compunents/SearchBar";
 import { useUser } from "@clerk/clerk-react";
+import AnimeLoader from "../pages/LoadingPage";
 
 const ProductLayout = () => {
   const { isLoaded } = useUser();
-  if (!isLoaded) return <p>loading...</p>;
+  if (!isLoaded) return <AnimeLoader />;
   return (
     <>
       <UserHeader />

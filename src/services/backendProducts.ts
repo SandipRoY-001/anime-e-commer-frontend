@@ -1,13 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-interface homeProducts {
+interface IHomeProducts {
   success: boolean;
   message: string;
-  newProducts: IProduct[];
+  newProducts?: IProduct[];
   bestSellsProducts: IProduct[];
-  topComics: IProduct[];
-  topLightNovels: IProduct[];
-  topManga: IProduct[];
+  topComics?: IProduct[];
+  topLightNovels?: IProduct[];
+  topManga?: IProduct[];
 }
 interface IapiProducts {
   success: boolean;
@@ -37,7 +37,7 @@ export const backendApi = createApi({
   reducerPath: "products",
   baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:5000/api/v1" }),
   endpoints: (build) => ({
-    getHomeProducts: build.query<homeProducts, void>({
+    getHomeProducts: build.query<IHomeProducts, void>({
       query: () => "/home",
     }),
     getProducts: build.query<IapiProducts, string>({
