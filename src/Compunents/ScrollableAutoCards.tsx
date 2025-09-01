@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
+import { Autoplay, FreeMode, Keyboard } from "swiper/modules";
 
 const ScrollableAutoCards: React.FC<{
   items: IProduct[];
@@ -10,18 +10,26 @@ const ScrollableAutoCards: React.FC<{
   const stock = items.map(
     (obj) => obj.sellers.find((e) => e.stock > 0) || obj.sellers[0]
   );
+
   return (
     <Swiper
-      className="h-[25rem] w-full my-4"
-      spaceBetween={10}
-      slidesPerView={2}
-      modules={[Autoplay]}
+      className="h-[25rem] w-full imgCon"
+      grabCursor={true}
+      centeredSlides={false}
+      slidesPerView={1}
+      freeMode={true}
+      spaceBetween={20}
+      modules={[FreeMode, Keyboard, Autoplay]}
+      keyboard={{
+        enabled: true,
+        onlyInViewport: true,
+        pageUpDown: true,
+      }}
       autoplay={{
         delay: speed || 2000,
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
       }}
-      loop={true}
       breakpoints={{
         768: {
           slidesPerView: 3,
@@ -36,22 +44,25 @@ const ScrollableAutoCards: React.FC<{
           <SwiperSlide
             key={i}
             virtualIndex={i}
-            className="h-full bg-gradient-to-b from-white/30 to-[#9974f8] rounded-md text-sm text-center whitespace-nowrap overflow-hidden text-ellipsis p-2"
+            className="h-full bg-gradient-to-b from-texts/20 to-white/50 dark:from-white/10 dark:to-primaryColor backdrop:blur-sm rounded-xl text-sm text-center whitespace-nowrap overflow-hidden text-ellipsis p-3"
           >
-            <Link className="h-full" key={i} to={`/products/${e.title}`}>
+            <Link className="h-full" to={`/products/${e.title}`}>
               <img
                 loading="lazy"
-                className="mx-auto h-[70%] object-cover"
+                className="mx-auto h-[70%] object-cover rounded-md"
                 src={e.image}
                 alt="productImg"
               />
-              <div className="text-violet-800 dark:text-violet-400 my-2 space-y-1">
-                <p>{e.seriesName}</p>
-                <p className="text-violet-200 ">{e.title}</p>
+              <div className="my-2 space-y-1 text-texts font-normal text-sm">
+                <h2 className="text-lg font-bold text-primaryColor whitespace-nowrap overflow-hidden text-ellipsis">
+                  {e.seriesName}
+                </h2>
+                <p className="whitespace-nowrap overflow-hidden text-ellipsis">
+                  {e.title}
+                </p>
                 <p>
-                  <span className="text-violet-300">vol: {e.vol}</span>
-                  {"  "}
-                  <span className="">
+                  <span>vol: {e.vol}</span>{" "}
+                  <span className="text-secondaryColor">
                     MRP: &#8377;{" "}
                     {Math.floor(
                       stock[i].price -
@@ -59,7 +70,7 @@ const ScrollableAutoCards: React.FC<{
                     )}
                   </span>
                 </p>
-                <p className="text-violet-300">reviews: {e.ratingCount}</p>
+                <p className="text-accent">reviews: {e.ratingCount}</p>
               </div>
             </Link>
           </SwiperSlide>

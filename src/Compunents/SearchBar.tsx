@@ -7,18 +7,22 @@ const SearchBar: React.FC<{ className?: string }> = ({ className }) => {
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      className={`flex items-center ${className}`}
+      className={`flex items-center border border-primaryColor ${className}`}
     >
       <input
-        className="h-full w-[80%] px-4 bg-violet-100 outline-none border-none rounded-l-full text-gray-700"
+        className="h-full w-[80%] px-4 bg-[#f9fafb]  outline-none border-none rounded-l-full text-gray-700"
         type="text"
         placeholder="Search..."
       />
       <button
-        className="h-full w-[20%] py-1 border-none outline-none bg-violet-700 rounded-r-full"
+        className="group/searchbar h-full w-[20%] py-1 border-none outline-none bg-primaryColor rounded-r-full"
         type="button"
       >
-        <Search className="mx-auto text-center" color="white" size={16} />
+        <Search
+          className="group-hover/searchbar:scale-150 mx-auto text-center transition-transform duration-200"
+          color="white"
+          size={16}
+        />
       </button>
     </motion.div>
   );

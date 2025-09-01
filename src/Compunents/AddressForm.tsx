@@ -104,8 +104,6 @@ const AddressForm: React.FC<{
             setClose(false);
           }
           toast.success("Address added successfully ");
-
-          console.log("Updated user:", updatedUser);
         } catch (err: any) {
           toast.error(
             err?.errors?.[0]?.message ?? err.message ?? "Failed to add address "
@@ -117,7 +115,7 @@ const AddressForm: React.FC<{
     >
       {({ values, setFieldValue }) => (
         <Form
-          className="mx-auto border border-gray-400 rounded-lg p-6 shadow-sm space-y-6 bg-violet-600 dark:bg-violet-800"
+          className="mx-auto border relative inset-0 z-40 border-gray-400 rounded-lg p-6 shadow-sm space-y-6 bg-primaryColor "
           aria-label="Address Form"
         >
           {/* Contact Section */}
@@ -132,7 +130,7 @@ const AddressForm: React.FC<{
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-lg font-semibold border-b border-gray-400 dark:border-gray-500 pb-2 text-white"
+              className="text-xl font-bold border-b border-white pb-2 text-white"
             >
               Contact Details
             </motion.h2>
@@ -149,7 +147,7 @@ const AddressForm: React.FC<{
                 name="name"
                 type="text"
                 placeholder=" "
-                className="peer p-2 w-full text-white dark:bg-white/20 bg-black/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
+                className="peer p-2 w-full text-white bg-white/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
               />
               <label
                 htmlFor="name"
@@ -165,7 +163,7 @@ const AddressForm: React.FC<{
                 name="name"
                 component="div"
                 aria-live="polite"
-                className="text-red-500 text-sm mt-1"
+                className="text-red-400 font-semibold text-sm mt-1"
               />
             </motion.div>
 
@@ -181,7 +179,7 @@ const AddressForm: React.FC<{
                 name="mobile"
                 type="tel"
                 placeholder=" "
-                className="peer p-2 w-full text-white dark:bg-white/20 bg-black/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
+                className="peer p-2 w-full text-white bg-white/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
               />
               <label
                 htmlFor="mobile"
@@ -197,7 +195,7 @@ const AddressForm: React.FC<{
                 name="mobile"
                 component="div"
                 aria-live="polite"
-                className="text-red-500 text-sm mt-1"
+                className="text-red-400 font-semibold text-sm mt-1"
               />
             </motion.div>
           </motion.section>
@@ -211,7 +209,7 @@ const AddressForm: React.FC<{
           >
             <motion.h2
               id="address-heading"
-              className="text-lg font-semibold border-b border-gray-400 dark:border-gray-500 pb-2 text-white"
+              className="text-lg font-semibold border-b border-white pb-2 text-white"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.6 }}
@@ -231,7 +229,7 @@ const AddressForm: React.FC<{
                 name="pincode"
                 type="text"
                 placeholder=" "
-                className="peer p-2 w-full text-white dark:bg-white/20 bg-black/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
+                className="peer p-2 w-full text-white bg-white/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
                 onBlur={(e: any) => handlePincodeBlur(e, setFieldValue)}
               />
               <label
@@ -248,7 +246,7 @@ const AddressForm: React.FC<{
                 name="pincode"
                 component="div"
                 aria-live="polite"
-                className="text-red-500 text-sm mt-1"
+                className="text-red-400 font-semibold text-sm mt-1"
               />
             </motion.div>
 
@@ -264,7 +262,7 @@ const AddressForm: React.FC<{
                 name="address"
                 as="textarea"
                 placeholder=""
-                className="peer p-2 w-full text-white dark:bg-white/20 bg-black/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
+                className="peer p-2 w-full text-white bg-white/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
               />
               <label
                 htmlFor="address"
@@ -280,7 +278,7 @@ const AddressForm: React.FC<{
                 name="address"
                 component="div"
                 aria-live="polite"
-                className="text-red-500 text-sm mt-1"
+                className="text-red-400 font-semibold text-sm mt-1"
               />
             </motion.div>
 
@@ -297,7 +295,7 @@ const AddressForm: React.FC<{
                 name="locality"
                 list="localityOptions"
                 placeholder=" "
-                className="peer p-2 w-full text-white dark:bg-white/20 bg-black/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
+                className="peer p-2 w-full text-white bg-white/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
               />
               <label
                 htmlFor="locality"
@@ -320,7 +318,7 @@ const AddressForm: React.FC<{
                 name="locality"
                 component="div"
                 aria-live="polite"
-                className="text-red-500 text-sm mt-1"
+                className="text-red-400 font-semibold text-sm mt-1"
               />
             </motion.div>
 
@@ -339,7 +337,7 @@ const AddressForm: React.FC<{
                   readOnly
                   placeholder=" "
                   value={values.city}
-                  className="peer p-2 w-full text-white dark:bg-white/20 bg-black/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
+                  className="peer p-2 w-full text-white bg-white/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
                 />
                 <label
                   htmlFor="city"
@@ -355,7 +353,7 @@ const AddressForm: React.FC<{
                   name="city"
                   component="div"
                   aria-live="polite"
-                  className="text-red-500 text-sm mt-1"
+                  className="text-red-400 font-semibold text-sm mt-1"
                 />
               </div>
 
@@ -367,7 +365,7 @@ const AddressForm: React.FC<{
                   readOnly
                   placeholder=" "
                   value={values.state}
-                  className="peer p-2 w-full text-white dark:bg-white/20 bg-black/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
+                  className="peer p-2 w-full text-white bg-white/20 backdrop:blur-md border rounded-md placeholder-transparent focus:outline-none"
                 />
                 <label
                   htmlFor="state"
@@ -383,7 +381,7 @@ const AddressForm: React.FC<{
                   name="state"
                   component="div"
                   aria-live="polite"
-                  className="text-red-500 text-sm mt-1"
+                  className="text-red-400 font-semibold text-sm mt-1"
                 />
               </div>
             </motion.div>
@@ -404,21 +402,21 @@ const AddressForm: React.FC<{
               Address Type
             </legend>
             <div className="flex gap-6 text-sm font-semibold">
-              <label className="flex items-center gap-2 text-violet-200">
+              <label className="flex items-center gap-2 text-gray-300">
                 <Field
                   type="radio"
                   name="addressType"
                   value="Home"
-                  className="accent-red-600"
+                  className="accent-secondaryColor"
                 />{" "}
                 Home
               </label>
-              <label className="flex items-center gap-2 text-violet-200">
+              <label className="flex items-center gap-2 text-gray-300">
                 <Field
                   type="radio"
                   name="addressType"
                   value="Office"
-                  className="accent-red-600"
+                  className="accent-secondaryColor border-none outline-none"
                 />{" "}
                 Office
               </label>
@@ -427,7 +425,7 @@ const AddressForm: React.FC<{
               name="addressType"
               component="div"
               aria-live="polite"
-              className="text-red-500 text-sm mt-1"
+              className="text-red-400 font-semibold text-sm mt-1"
             />
           </motion.fieldset>
 
@@ -437,11 +435,11 @@ const AddressForm: React.FC<{
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 0.5, ease: "easeOut" }}
           >
-            <label className="flex items-center gap-2 text-sm text-violet-200 font-semibold">
+            <label className="flex items-center gap-2 text-sm text-gray-300 font-semibold">
               <Field
                 type="checkbox"
                 name="defaultAddress"
-                className="accent-red-600 h-4 w-4 "
+                className="accent-secondaryColor h-4 w-4"
               />{" "}
               Make this my default address
             </label>
@@ -451,7 +449,10 @@ const AddressForm: React.FC<{
           {setClose ? (
             <div className="w-full grid grid-cols-2 gap-2">
               {" "}
-              <button className="primaryButton" onClick={() => setClose(false)}>
+              <button
+                className="font-bold outline-none border-none w-full text-secondaryColor py-2 bg-white hover:bg-primaryColor hover:text-white active:bg-white active:text-secondaryColor rounded-md transition-colors"
+                onClick={() => setClose(false)}
+              >
                 cancel
               </button>
               <motion.button
@@ -459,7 +460,7 @@ const AddressForm: React.FC<{
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.2, duration: 0.5, ease: "easeOut" }}
                 type="submit"
-                className="outline-none border-none w-full text-white py-2 bg-violet-950 hover:bg-violet-800 active:bg-violet-500 rounded-md transition"
+                className="font-bold outline-none border-none w-full text-primaryColor py-2 bg-white hover:bg-primaryColor hover:text-white active:bg-white active:text-primaryColor rounded-md transition-colors"
               >
                 Save Address
               </motion.button>
@@ -470,7 +471,7 @@ const AddressForm: React.FC<{
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2, duration: 0.5, ease: "easeOut" }}
               type="submit"
-              className="outline-none border-none w-full text-white py-2 bg-violet-950 hover:bg-violet-800 active:bg-violet-500 rounded-md transition"
+              className="outline-none border-none w-full text-primaryColor font-bold py-2 bg-white/80 hover:bg-white active:bg-primaryColor active:text-white rounded-md transition"
             >
               Save Address
             </motion.button>

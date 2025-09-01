@@ -16,12 +16,6 @@ createRoot(document.getElementById("root")!).render(
   <Provider store={store}>
     <ClerkProvider publishableKey={PUBLISHABLE_KEY}>
       <BrowserRouter>
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            style: { fontSize: "14px" },
-          }}
-        />
         <MyRoutes />
       </BrowserRouter>
     </ClerkProvider>

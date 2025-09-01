@@ -21,7 +21,7 @@ const Footer = () => {
         },
       }}
       viewport={{ once: true, amount: 0.2 }}
-      className="static bottom-0 z-50 py-8 sm:px-12 border-t border-gray-300 dark:border-gray-800 flex max-md:flex-col max-md:space-y-4 md:justify-between items-center"
+      className="static bottom-0 z-50 py-8 sm:px-12 border-t border-gray-300 dark:border-gray-800 bg-violet-400 dark:bg-[#1b1b1b] flex max-md:flex-col max-md:space-y-4 md:justify-between items-center"
     >
       {/* Left Section */}
       <motion.section

@@ -175,34 +175,36 @@ const Products = () => {
     [isLoaded, user, isAddingToWishlist, navigate]
   );
 
-  if (!isLoaded) return;
+  if (!isLoaded) return <AnimeLoader />;
   if (isLoading) return <AnimeLoader />;
   if (!data?.products || data.products.length === 0) {
-    return <p>error page..</p>;
+    return <p className="mt-4">error page..</p>;
   }
 
   return (
     <main className="h-max">
       {/* display navigation */}
       <motion.section
-        className="my-4 px-6 text-white"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
+        className=" hidden md:block mt-6 mb-4 px-14 text-texts"
+        initial={{ opacity: 0, x: -50 }}
+        animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
       >
-        <p className="text-sm text-violet-800 ">
-          <span className="font-semibold">Home {">"}</span>{" "}
+        <p className="text-sm">
+          <span className="font-semibold text-texts/70">Home {">"}</span>{" "}
           {params.category && (
             <span
               className={`${
-                urlGenresQuery.length > 0 ? "text-violet-800" : "text-white"
-              } font-semibold`}
+                urlGenresQuery.length > 0
+                  ? "text-texts/70 fonst-semibold"
+                  : "text-accent font-bold"
+              }`}
             >
               {params.category} {urlGenresQuery.length > 0 && ">"}
             </span>
           )}{" "}
           {urlGenresQuery.length > 0 && (
-            <span className="font-semibold text-white">
+            <span className="font-bold text-accent">
               {urlGenresQuery.join(" > ")}
             </span>
           )}
@@ -211,17 +213,17 @@ const Products = () => {
       {/* display numbers of products found  */}
       {data?.total && (
         <motion.section
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <p className="my-4 px-6 text-sm text-white">
+          <p className="my-4 px-14 text-xs text-texts font-normal">
             {params.geners ? (
-              <span className="font-bold text-base text-violet-800">
+              <span className="font-bold text-base text-primaryColor">
                 {params.geners}
               </span>
             ) : (
-              <span className="font-bold text-base text-violet-800">
+              <span className="font-bold text-base text-primaryColor">
                 {params.category} -
               </span>
             )}{" "}
@@ -231,14 +233,19 @@ const Products = () => {
       )}
 
       {/* splite con */}
-      <section className="flex max-xl:flex-col">
+      <section className="flex max-xl:flex-col items-start">
         {/* filter Con */}
-        <aside className=" w-[20%] hidden xl:block ">
+        <motion.aside
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.4, ease: "easeIn" }}
+          className=" w-[20%] hidden xl:block "
+        >
           <motion.h2
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="font-semibold text-lg text-violet-800 px-6 py-[0.8rem] border-b border-gray-300 dark:border-gray-500"
+            className="py-[0.3rem] px-8 font-bold text-lg text-primaryColor border-b border-gray-300 dark:border-gray-500"
           >
             Filters
           </motion.h2>
@@ -247,11 +254,9 @@ const Products = () => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="px-6 pb-2 text-xs text-white font-semibold border-b border-r border-gray-300 dark:border-gray-500"
+            className="px-6 pb-2 text-xs text-texts font-semibold border-b border-r border-gray-300 dark:border-gray-500"
           >
-            <h3 className="p-2 text-sm font-semibold text-violet-800">
-              Genres
-            </h3>
+            <h3 className="p-2 text-sm font-bold text-primaryColor">Genres</h3>
             <div className="space-y-3">
               {data?.genres?.length ? (
                 data?.genres?.map((genres, i) => (
@@ -260,7 +265,7 @@ const Products = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.4, delay: i * 0.05 }}
                     key={genres}
-                    className="flex items-center"
+                    className="flex items-center cursor-pointer"
                   >
                     <input
                       value={genres}
@@ -288,9 +293,9 @@ const Products = () => {
               <div className="h-full bg-violet-500 rounded-md"></div>
             </div>
           </section>
-        </aside>
+        </motion.aside>
         {/* mobile filter Con */}
-        <aside className="xl:hidden sticky top-[93.5%] bg-white dark:bg-[#1b1b1b] w-full">
+        <aside className="xl:hidden sticky z-50 top-[93.5%] bg-white dark:bg-[#1b1b1b] w-full">
           {/* hidden Con visible on onclick */}
           {/* sortby Con */}
           {sortBy.showMenu && (
@@ -553,30 +558,35 @@ const Products = () => {
         </aside>
 
         {/* products Con */}
-        <section className="w-full xl:w-[80%]">
+        <motion.section
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.4, ease: "easeIn" }}
+          className="w-full xl:w-[80%]"
+        >
           {/* filter buttons & sortby button con */}
           <motion.section
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-            className="hidden xl:flex items-center justify-between px-8 py-2 border-b border-gray-300 dark:border-gray-500"
+            className="hidden xl:flex items-center justify-between px-8 border-b border-gray-300 dark:border-gray-500"
           >
             {/* filter con */}
             <div>
-              <span className="font-medium text-sm text-violet-800 cursor-default">
+              <span className="font-medium text-sm text-primaryColor cursor-default">
                 Remove Filters :{" "}
                 {[...searchParams.keys()].map((key, i) => (
                   <motion.span
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3, delay: i * 0.05 }}
-                    className=" mx-2 py-2 px-3 text-xs font-semibold rounded-full bg-white/20 dark:bg-[#1b1b1b] "
+                    className="mx-2 py-1.5 px-3 text-xs text-secondaryColor font-semibold rounded-full bg-gray-100 hover:bg-primaryColor/20  dark:bg-[#1b1b1b]"
                     key={i}
                   >
                     {key}{" "}
                     <X
-                      className="inline text-white font-normal cursor-pointer"
-                      size={18}
+                      className="inline font-normal cursor-pointer"
+                      size={14}
                       onClick={() => {
                         const newParams = new URLSearchParams(searchParams);
                         newParams.delete(key);
@@ -592,7 +602,7 @@ const Products = () => {
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-              className="relative min-w-[12rem] py-2 px-4 text-sm border border-gray-300 dark:border-violet-800 text-white bg-violet-800 hover:cursor-pointer"
+              className="relative min-w-[12rem] py-2 px-4 text-sm border border-gray-300 text-white bg-primaryColor hover:cursor-pointer"
               onClick={() =>
                 setSortBy((prev) => ({ ...prev, showMenu: !prev.showMenu }))
               }
@@ -600,7 +610,10 @@ const Products = () => {
                 setSortBy((prev) => ({ ...prev, showMenu: false }))
               }
             >
-              <button className="w-full flex items-center" type="button">
+              <button
+                className="w-full flex items-center border-none outline-none"
+                type="button"
+              >
                 <ListFilterPlus
                   className="inline-block mr-1"
                   size={15}
@@ -618,15 +631,15 @@ const Products = () => {
               </button>
               {sortBy.showMenu && (
                 <div
-                  className="w-full flex flex-col absolute top-full z-50 right-0 whitespace-nowrap text-gray-900 dark:text-gray-400 bg-white/60 dark:bg-[#1b1b1b]/60 backdrop-blur-sm border border-gray-400 dark:border-[#1b1b1b]"
+                  className="w-full flex flex-col absolute top-full z-50 right-0 whitespace-nowrap text-texts dark:text-gray-400 bg-white/60 dark:bg-[#1b1b1b]/60 backdrop-blur-sm border border-primaryColor"
                   onMouseLeave={() =>
                     setSortBy((prev) => ({ ...prev, showMenu: !prev.showMenu }))
                   }
                 >
                   {" "}
                   <span
-                    className={`p-2 hover:bg-violet-500 hover:text-white hover:font-semibold ${
-                      sortBy.value === "" ? "font-semibold" : ""
+                    className={`p-2 hover:bg-primaryColor/70 hover:text-white hover:font-semibold ${
+                      sortBy.value === "" ? "font-bold text-secondaryColor" : ""
                     }`}
                     onClick={() =>
                       setSortBy((prev) => ({ ...prev, value: "" }))
@@ -635,8 +648,10 @@ const Products = () => {
                     none
                   </span>
                   <span
-                    className={`p-2 hover:bg-violet-500 hover:text-white hover:font-semibold ${
-                      sortBy.value === "populerSeries" ? "font-semibold" : ""
+                    className={`p-2 hover:bg-primaryColor/70 hover:text-white hover:font-semibold ${
+                      sortBy.value === "populerSeries"
+                        ? "font-bold text-secondaryColor"
+                        : ""
                     }`}
                     defaultValue={"Popular Series"}
                     onClick={() =>
@@ -649,8 +664,10 @@ const Products = () => {
                     Popular Series
                   </span>
                   <span
-                    className={`p-2 hover:bg-violet-500 hover:text-white hover:font-semibold ${
-                      sortBy.value === "lowToHigh" ? "font-semibold" : ""
+                    className={`p-2 hover:bg-primaryColor/70 hover:text-white hover:font-semibold ${
+                      sortBy.value === "lowToHigh"
+                        ? "font-bold text-secondaryColor"
+                        : ""
                     }`}
                     onClick={() =>
                       setSortBy((prev) => ({ ...prev, value: "lowToHigh" }))
@@ -659,8 +676,10 @@ const Products = () => {
                     low to high
                   </span>
                   <span
-                    className={`p-2 hover:bg-violet-500 hover:text-white hover:font-semibold ${
-                      sortBy.value === "highToLow" ? "font-semibold" : ""
+                    className={`p-2 hover:bg-primaryColor/70 hover:text-white hover:font-semibold ${
+                      sortBy.value === "highToLow"
+                        ? "font-bold text-secondaryColor"
+                        : ""
                     }`}
                     onClick={() =>
                       setSortBy((prev) => ({ ...prev, value: "highToLow" }))
@@ -674,7 +693,7 @@ const Products = () => {
           </motion.section>
           {/* display Products Cards Con */}
           <motion.section
-            className="xl:p-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-6"
+            className="xl:p-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-6"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -740,7 +759,7 @@ const Products = () => {
               Next <ChevronRight className="inline-block " />
             </button>
           </section>
-        </section>
+        </motion.section>
       </section>
     </main>
   );

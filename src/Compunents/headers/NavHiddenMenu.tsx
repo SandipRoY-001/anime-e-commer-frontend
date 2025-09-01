@@ -1,3 +1,4 @@
+import { Send } from "lucide-react";
 import React from "react";
 import { Link } from "react-router";
 interface Props {
@@ -14,16 +15,14 @@ const NavHiddenMenu: React.FC<Props> = ({
   bannerImg,
 }) => {
   return (
-    <section className="absolute top-full cursor-default -left-20 h-[50vh] w-[80vw] p-4 items-center hidden group-hover:flex group-cl  bg-white/60 dark:bg-black/60 backdrop-blur-md rounded-lg text-sm font-normal transition-all ">
+    <section className="absolute top-full cursor-default -left-20 h-[50vh] w-[80vw] p-4 items-center hidden group-hover:flex  bg-white/70 dark:bg-black/70 backdrop-blur-md rounded-lg text-sm font-normal transition-all ">
       {/* genres */}
       <ul className="h-full w-[20%] flex flex-col items-center">
-        <li className="text-base text-violet-700 dark:text-violet-600 font-semibold mb-2">
-          Genres
-        </li>
+        <li className="text-sm text-[#f43f5e] font-bold mb-2">Genres</li>
         {geners.map((genre, i) => (
           <Link
             to={`/products/${category.toLocaleLowerCase()}?genres=${genre.toLowerCase()}`}
-            className="hover:font-semibold truncate"
+            className="hover:font-bold text-[14px] truncate text-[#1e293b] dark:text-white"
             key={i}
           >
             {genre}
@@ -32,13 +31,13 @@ const NavHiddenMenu: React.FC<Props> = ({
       </ul>
       {/* populer Titeles */}
       <ul className="h-full w-[30%] flex flex-col items-center ">
-        <li className="text-base text-violet-700 dark:text-violet-600 font-semibold mb-2 ">
+        <li className="text-sm text-[#f43f5e] font-bold mb-2 ">
           Popular Titles
         </li>
         {populareTitels.map((name, i) => (
           <Link
             to={`/products/${category.toLocaleLowerCase()}?name=${name}`}
-            className="hover:font-semibold "
+            className="hover:font-bold text-[14px] truncate text-[#1e293b] dark:text-white "
             key={i}
           >
             {name}
@@ -70,10 +69,21 @@ const NavHiddenMenu: React.FC<Props> = ({
 
         <Link
           to={`/products/${category.toLocaleLowerCase()}`}
-          className="py-2 px-6 bg-violet-800 text-white font-semibold hover:bg-violet-700 active:bg-violet-950 rounded-full "
+          className="relative mx-auto flex items-center justify-center gap-2 p-3 px-6 rounded-full bg-primaryColor cursor-pointer 
+                 hover:bg-[linear-gradient(45deg,#6366f1,#f43f5e)] duration-200 group/button overflow-hidden"
           type="button"
         >
-          View All
+          <span className="text-white text-sm font-bold transition-transform duration-200 group-hover/button:-translate-x-[12px]">
+            View All
+          </span>
+          <Send
+            size={16}
+            className="text-white absolute right-4 duration-200 transition-transform translate-x-[70px] opacity-0
+                group-hover/button:opacity-100 group-hover/button:translate-x-0 group-disabled/button:opacity-0
+                group-active/button:translate-x-[100px] group-active/button:-translate-y-[60px]"
+            stroke="white"
+            fill="white"
+          />
         </Link>
       </div>
     </section>

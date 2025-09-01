@@ -35,7 +35,7 @@ interface IBagApiRes {
 // Define a service using a base URL and expected endpoints
 export const backendApi = createApi({
   reducerPath: "products",
-  baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:5000/api/v1" }),
+  baseQuery: fetchBaseQuery({ baseUrl: "http://192.168.1.34:5000/api/v1" }),
   endpoints: (build) => ({
     getHomeProducts: build.query<IHomeProducts, void>({
       query: () => "/home",

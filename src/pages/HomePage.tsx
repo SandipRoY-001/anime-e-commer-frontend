@@ -30,9 +30,8 @@ const banners = [
 const Home = () => {
   const { data } = useGetHomeProductsQuery();
 
-  console.log(data);
   return (
-    <main className="h-max w-full font-bold text-xl ">
+    <main className="font-bold text-xl ">
       <motion.img
         animate={{ scale: [0, 1.4, 1] }}
         transition={{ delay: 0.5, duration: 0.5, ease: "easeIn" }}
@@ -47,7 +46,7 @@ const Home = () => {
         transition={{ delay: 0.5, duration: 0.5, ease: "easeIn" }}
       >
         {" "}
-        <div className="w-full h-[25rem] relative">
+        <div className="h-[65dvh] relative">
           <Swiper
             modules={[Autoplay, Pagination, Navigation]}
             autoplay={{ delay: 2500, disableOnInteraction: false }}
@@ -72,16 +71,16 @@ const Home = () => {
                     transition={{ duration: 0.8 }}
                     className="absolute left-8 top-1/2 -translate-y-1/2 text-white max-w-lg"
                   >
-                    <h2 className="text-4xl ml-8 font-extrabold drop-shadow-lg bg-gradient-to-r from-violet-500 to-white bg-clip-text text-transparent">
+                    <h2 className="text-4xl ml-10 font-extrabold drop-shadow-lg bg-primaryColor bg-clip-text text-transparent">
                       {banner.title}
                     </h2>
-                    <p className="mt-3 text-lg font-medium">
+                    <p className="mt-3 ml-10 text-lg font-medium">
                       {banner.subtitle}
                     </p>
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className="mt-5 ml-8 px-6 py-3 rounded-xl bg-violet-500 hover:bg-violet-600 font-semibold shadow-lg"
+                      className="mt-5 ml-10 px-6 py-3 rounded-xl bg-primaryColor font-semibold shadow-lg"
                     >
                       Shop Now
                     </motion.button>
@@ -104,9 +103,10 @@ const Home = () => {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
         viewport={{ once: true, amount: 0.2 }}
+        className="my-20"
       >
         <motion.h2
-          className="my-14 text-3xl text-center text-violet-800"
+          className="my-10 text-3xl text-center text-primaryColor"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
@@ -121,16 +121,23 @@ const Home = () => {
 
       {/* Top Light Novels */}
       <motion.section
-        className="px-6"
+        className="px-6 my-20 relative"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
         viewport={{ once: true, amount: 0.2 }}
       >
-        <h2 className="my-14 text-3xl text-violet-800">Top Light Novels</h2>
-        {data?.topLightNovels && (
-          <ScrollableAutoCards items={data.topLightNovels || []} />
-        )}
+        <div className="absolute inset-0 bg-gradient-to-r from-pink-500 via-yellow-400 to-blue-500 rounded-full blur-3xl opacity-30" />
+
+        <h2 className="my-14 text-3xl text-primaryColor relative z-10">
+          Top Light Novels
+        </h2>
+
+        <div className="relative z-10">
+          {data?.topLightNovels && (
+            <ScrollableAutoCards items={data.topLightNovels || []} />
+          )}
+        </div>
       </motion.section>
 
       {/* Top Mangas */}
@@ -141,7 +148,7 @@ const Home = () => {
         transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
         viewport={{ once: true, amount: 0.2 }}
       >
-        <h2 className="my-14 text-3xl text-violet-800">Top Mangas</h2>
+        <h2 className="my-14 text-3xl text-primaryColor">Top Mangas</h2>
 
         {data?.topManga && <ScrollableAutoCards items={data?.topManga || []} />}
       </motion.section>
@@ -154,7 +161,7 @@ const Home = () => {
         transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
         viewport={{ once: true, amount: 0.2 }}
       >
-        <h2 className="my-14 text-3xl text-violet-800">Top Comics</h2>
+        <h2 className="my-14 text-3xl text-primaryColor">Top Comics</h2>
         {data?.topComics && (
           <ScrollableAutoCards items={data.topComics || []} />
         )}
@@ -168,7 +175,7 @@ const Home = () => {
         viewport={{ once: true, amount: 0.2 }}
       >
         <motion.h2
-          className="my-14 text-3xl text-center text-violet-800"
+          className="my-14 text-3xl text-center text-primaryColor"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}

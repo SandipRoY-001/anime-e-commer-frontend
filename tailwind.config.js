@@ -2,30 +2,16 @@
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    extend: {},
-  },
-  plugins: [
-    function ({ addComponents }) {
-      addComponents({
-        ".primaryButton": {
-          padding: "0.5rem 0.75rem",
-          borderRadius: "0.375rem",
-          border: "none",
-          outline: "none",
-          backgroundColor: "#7c3aed",
-          color: "white",
-          fontWeight: "600",
-          fontSize: "0.875rem",
-
-          "&:hover": {
-            backgroundColor: "#5b21b6",
-          },
-          "&:active": {
-            backgroundColor: "#8b5cf6",
-          },
-        },
-      });
+    extend: {
+      colors: {
+        primaryColor: "#6366f1",
+        secondaryColor: "#f43f5e",
+        accent: "#10b981",
+        background: "#f9fafb",
+        texts: "#1e293b",
+      },
     },
-  ],
+  },
+  plugins: [],
   darkMode: "class",
 };

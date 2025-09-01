@@ -1,5 +1,5 @@
 import { lazy, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 const NavHiddenMenu = lazy(() => import("./NavHiddenMenu"));
 import UserDropdown from "../UserDropdown";
 import {
@@ -28,23 +28,27 @@ const UserHeader = () => {
   const [showProfile, setShowProfile] = useState<boolean>(false);
 
   const { signOut } = useClerk();
-  const { isLoaded, user } = useUser();
+  const { user } = useUser();
   const { data } = useGetHomeProductsQuery();
-
+  const location = useLocation();
   const handleBurgerMenu = () => {
     setBurgerMenu(!showBurgerMenu);
     document.body.style.overflowY =
       document.body.style.overflowY === "hidden" ? "" : "hidden";
   };
 
-  if (!isLoaded) return;
-
   return (
     <motion.header
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ ease: "easeOut", duration: 0.2 }}
-      className=" h-[4.5rem] flex items-center justify-between xl:justify-evenly px-4 shadow-md sticky top-0 z-50 bg-violet-300 dark:bg-[#1b1b1b]"
+      className={`h-[4.5rem] w-full flex items-center justify-between xl:justify-evenly px-4 shadow-md 
+      ${
+        location.pathname === "/"
+          ? "fixed bg-transparent"
+          : "sticky bg-[#f9fafb]  dark:bg-[#1b1b1b]"
+      } top-0 right-0 z-50 
+         text-texts dark:text-white`}
     >
       {/* burger menu */}
       <nav className="flex-shrink-0 xl:hidden" aria-label="Mobile Navigation">
@@ -57,14 +61,14 @@ const UserHeader = () => {
         </button>
 
         <div
-          className={`h-[89dvh] w-full absolute z-50 top-full ${
+          className={`h-[89dvh] w-full absolute z-50 top-0 ${
             showBurgerMenu ? "left-0" : "-left-full"
-          } bg-black/50 h-[100dvh] w-[99dvw] transition-all duration-300`}
+          } bg-black/50 h-[100dvh] w-full transition-all duration-300`}
           aria-hidden={!showBurgerMenu}
         >
-          <aside className="h-full w-[60%] rounded-r-xl  bg-white/60 dark:bg-black/60 backdrop-blur-md overflow-hidden overflow-y-auto">
+          <aside className="h-full w-[70%] rounded-r-xl bg-white/60 dark:bg-black/60 backdrop-blur-md overflow-hidden overflow-y-auto">
             {/* header */}
-            <header className="h-[15%] w-full flex justify-between px-4 items-center bg-violet-600">
+            <header className="h-[15%] w-full flex justify-between px-4 items-center bg-[#6366f1]">
               <SignedOut>
                 <button
                   className="m-2 p-1.5 font-semibold text-white text-sm border-2 border-white outline-none"
@@ -267,7 +271,7 @@ const UserHeader = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
         to={"/"}
-        className="mx-6 font-extrabold text-3xl text-transparent bg-clip-text whitespace-nowrap bg-gradient-to-r from-violet-600 to-indigo-600 "
+        className="mx-6 text-primaryColor font-extrabold text-3xl whitespace-nowrap"
       >
         Story Pixel
       </MotionLink>
@@ -288,8 +292,8 @@ const UserHeader = () => {
         <div className="h-full flex flex-col justify-center cursor-pointer group">
           <Link
             to="/products/light-novel"
-            className="relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300
-               group-hover:text-violet-800 group-hover:dark:text-violet-600 group-hover:after:bg-violet-800 group-hover:dark:after:bg-violet-600 group-hover:after:scale-x-100"
+            className="font-bold text-sm relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300
+            group-hover:text-secondaryColor group-hover:after:bg-[#f43f5e] group-hover:dark:after:bg-[#f43f5e] group-hover:after:scale-x-100"
           >
             Light Novels
           </Link>
@@ -315,8 +319,8 @@ const UserHeader = () => {
         <div className="h-full flex flex-col justify-center cursor-pointer group">
           <Link
             to={"products/manga"}
-            className="relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300
-               group-hover:text-violet-800 group-hover:dark:text-violet-600 group-hover:after:bg-violet-800 group-hover:dark:after:bg-violet-600 group-hover:after:scale-x-100"
+            className="font-bold text-sm relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300
+            group-hover:text-secondaryColor group-hover:after:bg-[#f43f5e] group-hover:dark:after:bg-[#f43f5e] group-hover:after:scale-x-100"
           >
             Manga
           </Link>
@@ -343,8 +347,8 @@ const UserHeader = () => {
         <div className="h-full flex flex-col justify-center cursor-pointer group">
           <Link
             to={"products/comics"}
-            className="relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300
-               group-hover:text-violet-800 group-hover:dark:text-violet-600 group-hover:after:bg-violet-800 group-hover:dark:after:bg-violet-600 group-hover:after:scale-x-100"
+            className="font-bold text-sm relative after:content-[''] after:absolute after:left-0 after:-bottom-full after:h-[2px] after:w-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300
+            group-hover:text-secondaryColor group-hover:after:bg-[#f43f5e] group-hover:dark:after:bg-[#f43f5e] group-hover:after:scale-x-100"
           >
             Comics
           </Link>
@@ -384,12 +388,12 @@ const UserHeader = () => {
           aria-label="Wishlist"
         >
           {(user?.unsafeMetadata?.wishlist as string[])?.length > 0 && (
-            <span className="absolute top-[15px] right-[-9px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-500 backdrop-blur-sm">
+            <span className="absolute top-[17px] left-[17px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-accent backdrop-blur-sm">
               {(user?.unsafeMetadata?.wishlist as string[])?.length}
             </span>
           )}
 
-          <Heart className="text-violet-700" />
+          <Heart className="text-primaryColor" />
         </Link>
         <Link
           to={"/checkout/bag"}
@@ -397,12 +401,12 @@ const UserHeader = () => {
           aria-label="Shopping Bag"
         >
           {(user?.unsafeMetadata?.bagitems as string[])?.length > 0 && (
-            <span className="absolute top-[15px] right-[-8px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-violet-500 backdrop-blur-sm">
+            <span className="absolute top-[17px] left-[17px] h-[17px] w-[17px] text-center text-xs font-semibold rounded-full text-white bg-accent backdrop-blur-sm">
               {(user?.unsafeMetadata?.bagitems as string[])?.length}
             </span>
           )}
 
-          <Handbag className="text-violet-700" />
+          <Handbag className="text-primaryColor" />
         </Link>
 
         <hr className="rotate-180 border border-gray-300 h-[60%]" />
@@ -410,7 +414,7 @@ const UserHeader = () => {
         <SignedOut>
           <Link
             to={"/Login"}
-            className="hidden xl:block px-1 py-2 text-xs font-semibold outline-none border-2 border-violet-800 dark:border-violet-500 text-violet-800 dark:text-violet-500"
+            className="hidden xl:block px-1 py-2 text-xs font-semibold outline-none border-2 border-primaryColor text-primaryColor"
           >
             logIn / SignUp
           </Link>
@@ -419,7 +423,7 @@ const UserHeader = () => {
         <SignedIn>
           <div className="hidden xl:block relative h-max">
             <button
-              className="h-[40px] w-[40px] rounded-full bg-violet-600 text-white text-center"
+              className="h-[40px] w-[40px] rounded-full bg-primaryColor text-white text-center"
               type="button"
               onClick={() => setShowProfile((prev) => !prev)}
               aria-label="User menu"

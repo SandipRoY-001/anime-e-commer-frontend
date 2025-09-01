@@ -18,7 +18,8 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
 
   return (
     <motion.article
-      className="relative w-full m-2 p-3 flex items-center space-x-2 text-sm  rounded-lg bg-gradient-to-b from-white/20 to-violet-600 dark:to-violet-800"
+      className="relative top-0 right-2 w-full m-2 p-3 flex items-center space-x-2 text-sm bg-white/15 backdrop-blur-md rounded-md
+      shadow-md shadow-white/10 border border-white/20"
       aria-labelledby={`product-title-${product._id}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -26,7 +27,7 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
     >
       {/* Product Checkbox */}
       <motion.input
-        className="absolute top-4 left-2 outline-none h-4 w-4 accent-violet-700"
+        className="absolute top-4 left-2 outline-none h-4 w-4 accent-secondaryColor"
         type="checkbox"
         id={`select-product-${product._id}`}
         aria-label={`Select ${product.seriesName} ${product.title}`}
@@ -61,7 +62,7 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
       >
         <motion.h3
           id={`product-title-${product._id}`}
-          className=" text-white font-semibold whitespace-nowrap overflow-hidden text-ellipsis"
+          className=" text-white font-bold whitespace-nowrap overflow-hidden text-ellipsis"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.4 }}
@@ -70,7 +71,7 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
         </motion.h3>
 
         <motion.p
-          className="block text-sm font-semibold text-gray-300 whitespace-nowrap overflow-hidden text-ellipsis"
+          className="block text-sm font-semibold text-white/60 whitespace-nowrap overflow-hidden text-ellipsis"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.37, duration: 0.4 }}
@@ -85,16 +86,16 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.4 }}
         >
-          <span className="font-semibold text-violet-900">
+          <span className="font-semibold text-accent">
             Rs.{" "}
             {Math.floor(stock?.price - (stock?.price * stock?.discount) / 100)}
           </span>
-          <span className="text-xs text-gray-300 line-through">
+          <span className="text-xs text-white/60 line-through">
             Rs.{" "}
             {product.sellers.find((e) => e.stock > 0)?.price ??
               product.sellers[0].price}
           </span>
-          <span className="text-sm text-violet-900">
+          <span className="text-sm text-secondaryColor/80">
             (
             {product.sellers.find((e) => e.stock > 0)?.discount ??
               product.sellers[0].discount}
@@ -142,7 +143,7 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
 
       {/* Remove Button */}
       <motion.button
-        className="absolute right-4 top-4 bg-white/30 dark:bg-black/20 backdrop-blur-lg rounded-full p-1.5"
+        className="absolute right-4 top-4 bg-white/30  backdrop-blur-lg rounded-full p-1.5"
         aria-label={`Remove ${product.seriesName} ${product.title} from bag`}
         onClick={() => {
           handleRemoveFromBag(product._id);

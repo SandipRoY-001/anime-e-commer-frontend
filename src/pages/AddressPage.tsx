@@ -79,7 +79,7 @@ const AddressPage = () => {
   if (!isLoaded) return <AnimeLoader />;
 
   return (
-    <main className="py-6 px-4 xl:px-10 space-y-4">
+    <main className="md:py-6 px-2 md:px-4 xl:px-10 space-y-4">
       <Toaster />
       <motion.h1
         initial={{ opacity: 0, y: 30 }}
@@ -99,22 +99,20 @@ const AddressPage = () => {
           <motion.section
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
-            className="xl:w-[60%] border border-gray-300 dark:border-gray-500 bg-violet-600 dark:bg-violet-800  rounded-lg p-4"
+            className="xl:w-[60%] border border-white bg-primaryColor rounded-lg p-4"
           >
             {/* heading */}
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
-              className="flex items-center justify-between text-white border-b border-gray-300 dark:border-gray-500 py-1"
+              className="flex items-center justify-between text-white border-b border-gray-300 py-1"
             >
-              <h1 className="text-base font-semibold">
-                Select Delivery Address
-              </h1>
+              <h1 className="text-base font-bold">Select Delivery Address</h1>
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.9 }}
-                className="outline-none p-2 border border-violet-600 text-xs font-semibold rounded-md"
+                className="outline-none p-2 border-none bg-white/80 text-primaryColor active:text-white active:bg-primaryColor transition-colors duration-200 text-xs font-bold rounded-md"
                 onClick={() => setAddAddress(true)}
               >
                 ADD ADDRESS
@@ -125,7 +123,7 @@ const AddressPage = () => {
               initial={{ opacity: 0, x: -15 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2, duration: 0.4 }}
-              className="my-4 text-xs text-violet-200 font-semibold"
+              className="my-4 text-xs text-gray-200 font-semibold"
             >
               YOUR ADDRESS
             </motion.h2>

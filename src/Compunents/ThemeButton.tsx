@@ -35,7 +35,9 @@ const ThemeButton = () => {
       <div
         className={`w-6 h-6 rounded-full shadow-md transform transition-transform duration-300
       ${
-        isDark ? "translate-x-6 bg-violet-800 " : "translate-x-0 bg-violet-600"
+        isDark
+          ? "translate-x-6 bg-secondaryColor "
+          : "translate-x-0 bg-primaryColor"
       }`}
       />
     </div>

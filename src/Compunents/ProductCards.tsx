@@ -25,31 +25,33 @@ const ProductCards: React.FC<IProductCardsProps> = ({
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
         viewport={{ once: true, amount: 0.2 }}
-        className="mb-4 text-sm text-center bg-gradient-to-b from-violet-300 dark:from-[#1b1b1b] to-[#9974f8] dark:to-[#121212] backdrop-blur-sm  group"
+        className="md:mb-4 text-sm text-center bg-gradient-to-b from-[#f9fafb] dark:from-[#121212] to-texts/15 dark:to-texts/15 backdrop-blur-sm md:rounded-md group"
       >
         <figure className="mx-auto">
           <img
             loading="lazy"
-            className="h-[18rem] w-auto object-cover block mx-auto"
+            className={`h-[18rem] rounded-md w-auto object-cover block mx-auto ${
+              stock.stock === 0 ? "filter grayscale" : ""
+            }`}
             src={product.image}
             alt={`${product.seriesName} - ${product.title} cover`}
           />
         </figure>
 
         <section className="h-[9rem] my-2 relative">
-          <header>
-            <h2 className="block font-semibold text-violet-800 whitespace-nowrap overflow-hidden text-ellipsis">
+          <header className="space-y-1">
+            <h2 className="text-base font-bold text-primaryColor whitespace-nowrap overflow-hidden text-ellipsis">
               {product.seriesName}
             </h2>
-            <h3 className="block text-xs font-semibold text-violet-200 dark:text-gray-300 whitespace-nowrap overflow-hidden text-ellipsis">
+            <h3 className="text-sm font-normal text-texts dark:text-gray-300 whitespace-nowrap overflow-hidden text-ellipsis">
               {product.title}
             </h3>
           </header>
 
-          <dl className="flex items-center justify-center gap-1">
+          <dl className="flex items-center justify-center gap-1 my-1">
             <div>
               <dt className="sr-only">Discounted price</dt>
-              <dd className="font-semibold text-violet-800">
+              <dd className="font-semibold text-secondaryColor">
                 Rs.{" "}
                 {Math.floor(
                   stock?.price - (stock?.price * stock?.discount) / 100
@@ -59,7 +61,7 @@ const ProductCards: React.FC<IProductCardsProps> = ({
 
             <div>
               <dt className="sr-only">Original price</dt>
-              <dd className="text-xs text-violet-200 dark:text-gray-300 line-through">
+              <dd className="text-xs text-texts dark:text-gray-300 line-through">
                 Rs.{" "}
                 {product.sellers.find((e) => e.stock > 0)?.price ??
                   product.sellers[0].price}
@@ -68,7 +70,7 @@ const ProductCards: React.FC<IProductCardsProps> = ({
 
             <div>
               <dt className="sr-only">Discount percentage</dt>
-              <dd className="text-xs text-violet-800">
+              <dd className="text-xs text-secondaryColor">
                 (
                 {product.sellers.find((e) => e.stock > 0)?.discount ??
                   product.sellers[0].discount}
@@ -77,22 +79,27 @@ const ProductCards: React.FC<IProductCardsProps> = ({
             </div>
           </dl>
 
-          <div className="inline absolute -translate-x-1/2 bottom-0 opacity-0 group-hover:opacity-100 group-hover:bottom-10 transition-all whitespace-nowrap">
+          <div className="inline absolute -translate-x-1/2 bottom-0 opacity-0  group-hover:opacity-100 group-hover:bottom-8 transition-all whitespace-nowrap">
             <button
               type="button"
               aria-label={`Add ${product.seriesName} to wishlist`}
-              className="relative mx-auto flex items-center justify-center gap-2 p-2 px-8 rounded-sm bg-violet-800 cursor-pointer 
-                 hover:bg-[linear-gradient(45deg,#6c00fa,#db1334)] duration-200 group/button overflow-hidden"
+              className="relative mx-auto flex items-center justify-center gap-2 p-2 px-8 rounded-sm bg-primaryColor cursor-pointer 
+                 hover:bg-[linear-gradient(45deg,#6366f1,#f43f5e)] duration-200 group/button overflow-hidden"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 handleAddToWishlist(product._id);
-                console.log("im button triggered");
               }}
-              disabled={isAlreadyInWishlist || isAddingToWishlist}
+              disabled={
+                stock.stock <= 0 || isAlreadyInWishlist || isAddingToWishlist
+              }
             >
               <span className="text-white text-xs font-semibold transition-transform duration-200 group-hover/button:-translate-x-[20px]">
-                {isAlreadyInWishlist ? "Wished" : "Add to Wishlist"}
+                {stock.stock <= 0
+                  ? "out off stock"
+                  : isAlreadyInWishlist
+                  ? "Wished"
+                  : "Add to Wishlist"}
               </span>
 
               <Send
@@ -106,8 +113,8 @@ const ProductCards: React.FC<IProductCardsProps> = ({
             </button>
           </div>
 
-          {stock.stock >= 5 && (
-            <p className="block text-xs  font-semibold text-violet-800 mt-5 group-hover:hidden transition-transform">
+          {stock.stock > 0 && (
+            <p className="block text-xs  font-semibold text-accent mt-5 group-hover:hidden transition-transform">
               Few left: {product.sellers.find((e) => e.stock > 0)?.stock ?? 0}
             </p>
           )}

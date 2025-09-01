@@ -19,28 +19,12 @@
 }
 
 .swiper-pagination-bullet-active {
-  @apply bg-purple-800;
+  @apply bg-secondaryColor;
 }
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@layer utilities {
-  @keyframes glow {
-    0%,
-    100% {
-      text-shadow: 0 0 60px rgba(255, 255, 255, 0.5);
-    }
-    50% {
-      text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
-    }
-  }
-
-  .animate-glow {
-    animation: glow 1s infinite alternate;
-  }
-}
 
 * {
   box-sizing: border-box;
@@ -48,14 +32,15 @@
   margin: 0;
   transition: background-color 0.5s, color 0.5s, border-color 0.5s;
 }
+
 body {
   height: 100dvh;
-  background-color: #9974f8;
-  color: #121212;
-  font-family: "Delius", cursive;
-  font-weight: 400;
+  /* @apply bg-gradient-to-r to-emerald-500 from-emerald-900; */
+  background-color: #f9fafb;
+  color: #1e293b;
+  font-family: "Mulish", sans-serif;
+  font-optical-sizing: auto;
   font-style: normal;
-  letter-spacing: 1px;
 }
 .dark {
   background-color: #121212;

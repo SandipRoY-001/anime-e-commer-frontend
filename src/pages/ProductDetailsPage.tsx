@@ -9,6 +9,7 @@ import { useNavigate, useParams } from "react-router";
 import { motion } from "motion/react";
 import { useUser } from "@clerk/clerk-react";
 import toast from "react-hot-toast";
+import AnimeLoader from "./LoadingPage";
 
 const ProductDetailsPage = () => {
   const { user, isLoaded } = useUser();
@@ -44,9 +45,6 @@ const ProductDetailsPage = () => {
     try {
       if (wishlistArray?.includes(_id)) {
         return toast.error("Already in wishlist");
-      }
-      if (bagItemsArray?.includes(_id)) {
-        return toast.error("Already in Bag");
       }
 
       const res = await user.update({
@@ -113,11 +111,12 @@ const ProductDetailsPage = () => {
       }
     } finally {
       setIsRemoving(false);
+      toast.success("imworking");
     }
   };
 
   if (!pramas.id) return <p>error page</p>;
-  if (isLoading) return <p>loading...</p>;
+  if (isLoading) return <AnimeLoader />;
   if (!singleProduct?.product) return <p>error Page</p>;
   return (
     <main className="space-y-6">
@@ -134,7 +133,7 @@ const ProductDetailsPage = () => {
             delay: 0.5,
           },
         }}
-        className="grid xl:grid-cols-2 px-4 max-xl:space-y-3"
+        className="flex flex-col xl:flex-row px-4 space-y-3 md:space-y-0 md:space-x-6"
       >
         {/* product leftSide Con */}
         <motion.div
@@ -144,22 +143,28 @@ const ProductDetailsPage = () => {
             y: 0,
             transition: { duration: 0.8, ease: "easeOut" },
           }}
-          className="xl:px-10"
+          className="flex-1 xl:px-10"
         >
           {/* DISPLAY NAVIGATION */}
-          <h2 className="my-6 max-xl:text-center text-violet-800">
-            <span>{singleProduct.product.category}</span>{" "}
-            <ChevronRight className="inline-block" />
-            <span>{singleProduct.product.genres}</span>
-            <ChevronRight className="inline-block" />
-            <span>{singleProduct.product.seriesName}</span>
-            <ChevronRight className="inline-block" />
-            <span className="text-white font-bold">
+          <h2 className="my-6 max-xl:text-center text-sm text-texts overflow-hidden whitespace-nowrap text-ellipsis">
+            <span className="hidden md:inline-block">
+              {singleProduct.product.category}
+            </span>{" "}
+            <ChevronRight className="hidden md:inline-block" />
+            <span className="hidden md:inline-block">
+              {singleProduct.product.genres}
+            </span>
+            <ChevronRight className="hidden md:inline-block" />
+            <span className="hidden md:inline-block">
+              {singleProduct.product.seriesName}
+            </span>
+            <ChevronRight className="hidden md:inline-block" />
+            <span className="text-accent font-bold">
               {singleProduct.product.title}
             </span>
           </h2>
           <img
-            className="mx-auto px-8 h-[80%] object-cover rounded-lg"
+            className="mx-auto px-8 h-[60vh]  rounded-lg"
             src={singleProduct.product.image}
             alt="productImg"
           />
@@ -173,12 +178,12 @@ const ProductDetailsPage = () => {
             y: 0,
             transition: { duration: 0.8, ease: "easeOut" },
           }}
-          className="xl:px-10 space-y-3"
+          className="flex-1 xl:px-10 space-y-3"
         >
-          <h2 className="mt-6 text-lg text-violet-800 font-bold">
+          <h2 className="mt-6 text-base text-texts dark:text-white font-bold">
             {singleProduct.product.seriesName}
           </h2>
-          <h3 className="text-2xl text-white font-extrabold">
+          <h3 className="text-2xl text-primaryColor font-bold">
             {singleProduct.product.title}
           </h3>
 
@@ -194,10 +199,10 @@ const ProductDetailsPage = () => {
           >
             {/* price */}
             <div className="space-x-4">
-              <span className="line-through text-gray-200">
+              <span className="line-through text-texts/60 dark:text-white/60">
                 {singleProduct.product.sellers[0].price.toFixed(2)}
               </span>
-              <span className="text-violet-800 text-2xl font-bold">
+              <span className="text-secondaryColor text-lg font-bold">
                 Rs.{" "}
                 {Math.round(
                   singleProduct.product.sellers[0].price -
@@ -208,7 +213,7 @@ const ProductDetailsPage = () => {
               </span>
             </div>
             {/* review */}
-            <span className="text-violet-800 dark:text-gray-200 font-semibold">
+            <span className="text-accent font-semibold">
               {singleProduct.product.ratingCount} reviews
             </span>
           </motion.div>
@@ -222,10 +227,10 @@ const ProductDetailsPage = () => {
               transition: { duration: 0.5, ease: "easeOut" },
             }}
           >
-            <h3 className="text-lg font-semibold text-violet-800">
+            <h3 className="text-lg font-semibold text-texts dark:text-white">
               Descripton:-
             </h3>
-            <p className="text-sm font-semibold text-gray-300">
+            <p className="text-sm font-semibold text-texts/60 dark:text-white/60">
               {singleProduct.product.description}
             </p>
           </motion.div>
@@ -239,9 +244,8 @@ const ProductDetailsPage = () => {
               transition: { duration: 0.5, ease: "easeOut" },
             }}
           >
-            <h3 className="font-semibold text-violet-800">
-              Vol:{" "}
-              <span className="text-gray-300">{singleProduct.product.vol}</span>
+            <h3 className="font-semibold text-accent">
+              Vol: <span className="">{singleProduct.product.vol}</span>
             </h3>
             <p> list of season </p>
           </motion.div>
@@ -254,7 +258,7 @@ const ProductDetailsPage = () => {
               y: 0,
               transition: { duration: 0.5, ease: "easeOut" },
             }}
-            className="flex items-center justify-evenly font-bold space-x-4"
+            className="flex items-center justify-evenly font-bold space-x-4 sticky bottom-0 right-0 bg-[#f9fafb] dark:bg-black w-full py-2"
           >
             <button
               type="button"
@@ -265,7 +269,7 @@ const ProductDetailsPage = () => {
               onClick={() =>
                 handleAddToWishList(singleProduct?.product?._id || "")
               }
-              className="py-2 w-[50%] text-violet-600 bg-white/25 dark:bg-black/25 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400 backdrop-blur-md"
+              className="py-2 w-[50%] text-primaryColor bg-white/25 dark:bg-black/25 rounded-xl border border-gray-300 dark:border-black hover:bg-primaryColor dark:hover:bg-primaryColor active:bg-primaryColor/50 dark:active:bg-primaryColor/50  hover:text-white disabled:text-primaryColor disabled:bg-white backdrop-blur-md"
             >
               {wishlistArray?.includes(singleProduct?.product?._id)
                 ? "wished"
@@ -279,9 +283,11 @@ const ProductDetailsPage = () => {
               onClick={() => {
                 handleAddToBag(singleProduct?.product?._id || "");
               }}
-              className="py-2 w-[50%] text-violet-600 bg-white/35 dark:bg-black/35 rounded-xl border border-gray-300 dark:border-black hover:bg-violet-700 dark:hover:bg-violet-900 hover:border-violet-700 dark:hover:border-violet-900 hover:text-white active:bg-violet-950 dark:active:bg-violet-400"
+              className="py-2 w-[50%] text-secondaryColor bg-white/35 dark:bg-black/35 rounded-xl border border-gray-300 dark:border-black hover:bg-secondaryColor dark:hover:bg-secondaryColor hover:text-white active:bg-secondaryColor/60 dark:active:bg-secondaryColor/60 disabled:text-secondaryColor disabled:bg-white"
             >
-              Add to Bag
+              {bagItemsArray?.includes(singleProduct.product._id)
+                ? "In Bag"
+                : "Add to Bag"}
             </button>
           </motion.div>
 
@@ -294,26 +300,26 @@ const ProductDetailsPage = () => {
               transition: { duration: 0.5, ease: "easeOut" },
             }}
           >
-            <span className="inline-block underline text-xs text-violet-800 font-semibold">
+            <span className="inline-block underline text-xs text-primaryColor font-semibold">
               Delivery Terms & Condition
             </span>
-            <h3 className="my-2 text-viaolet-700 text-gray-300 font-bold">
+            <h3 className="my-2  text-texts/60 font-bold">
               Secure your payment guarantee.
             </h3>
             {/* payment logos */}
             <div className="flex items-center space-x-4 justify-start">
               <img
-                className="h-[2rem] bg-white/35 dark:bg-black/35 px-3 rounded-md backdrop:blur-md"
+                className="h-[2rem] bg-texts/20 dark:bg-black/50 px-3 rounded-md backdrop:blur-md"
                 src="https://img.icons8.com/?size=100&id=13608&format=png&color=000000"
                 alt="visa"
               />
               <img
-                className="h-[2rem] bg-white/35 dark:bg-black/35 px-3 rounded-md backdrop:blur-md"
+                className="h-[2rem] bg-texts/20 dark:bg-black/50 px-3 rounded-md backdrop:blur-md"
                 src="https://cdn.iconscout.com/icon/free/png-256/free-mastercard-25-675722.png?f=webp&w=128"
                 alt="masterCard"
               />
               <img
-                className="h-[2rem] bg-white/35 dark:bg-black/35 px-3 rounded-md backdrop:blur-md"
+                className="h-[2rem] bg-texts/20 dark:bg-black/50 px-3 rounded-md backdrop:blur-md"
                 src="https://cdn.iconscout.com/icon/free/png-256/free-paypal-58-711793.png?f=webp&w=128"
                 alt="payPal"
               />
@@ -327,14 +333,14 @@ const ProductDetailsPage = () => {
               y: 0,
               transition: { duration: 0.5, ease: "easeOut" },
             }}
-            className="border text-gray-300 border-violet-800 p-3 space-y-4 rounded-md"
+            className="border text-texts/60 dark:text-white/60 border-texts/60 dark:border-black/50 p-3 space-y-4 rounded-md"
           >
-            <h3 className="flex text-violet-800 items-center space-x-2">
+            <h3 className="flex text-texts dark:text-white items-center space-x-2">
               <CalendarSync className="inline-block" />{" "}
               <span className="font-semibold">Return</span>
             </h3>
-            <hr className="border-violet-800 rotate-180" />
-            <p className="text-xs font-semibold whitespace-nowrap">
+            <hr className="border-texts dark:border-black/50 rotate-180" />
+            <p className="text-xs font-semibold">
               You have 7 days to return item(s) using any of the following
               methods:
             </p>
@@ -361,10 +367,12 @@ const ProductDetailsPage = () => {
           viewport={{ once: true, amount: 0.2 }} // triggers when 20% visible, only once
           className="px-4 xl:px-10"
         >
-          <h2 className="text-violet-800 text-2xl font-bold">
+          <h2 className="my-2 text-primaryColor text-2xl font-bold">
             Similer Series <ChevronDown className="inline-block" />
           </h2>
-          <ScrollableAutoCards items={similerProducts.products} />
+          <div className="mb-10">
+            <ScrollableAutoCards items={similerProducts.products} />
+          </div>
         </motion.section>
       )}
     </main>

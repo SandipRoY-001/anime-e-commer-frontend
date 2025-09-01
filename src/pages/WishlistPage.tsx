@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import WishListCards from "../Compunents/WishListCards";
 import { motion } from "motion/react";
 import {
@@ -11,7 +11,7 @@ import { useAppDispatch } from "../App/hooks";
 import toast from "react-hot-toast";
 
 const WishlistPage = () => {
-  const { user, isLoaded } = useUser();
+  const { user, isLoaded, isSignedIn } = useUser();
   const wishlistArray = (user?.unsafeMetadata?.wishlist as string[]) ?? [];
   const bagItemsArray = (user?.unsafeMetadata.bagitems as string[]) ?? [];
 
@@ -159,11 +159,15 @@ const WishlistPage = () => {
     ]
   );
 
-  if (!user)
-    navigate("/login", {
-      state: { pathName: location.pathname.toString() },
-      replace: true,
-    });
+  useEffect(() => {
+    if (isLoaded && !isSignedIn) {
+      navigate("/login", {
+        state: { pathName: location.pathname.toString() },
+        replace: true,
+      });
+    }
+  }, [isLoaded, user, navigate]);
+
   if (isLoading) return <p>loading</p>;
 
   return (
@@ -177,7 +181,7 @@ const WishlistPage = () => {
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.7, ease: "easeIn" }}
-        className="text-xl text-violet-800 font-bold"
+        className="text-xl text-center sm:text-left text-primaryColor font-bold"
       >
         YOUR WISHLIST
       </motion.h1>
@@ -189,7 +193,7 @@ const WishlistPage = () => {
           duration: 0.7,
           ease: "easeIn",
         }}
-        className="space-x-4 font-semibold text-white flex items-center"
+        className="space-x-3 whitespace-nowrap font-semibold text-texts dark:text-white flex items-center"
       >
         filter :-
         <motion.button
@@ -199,8 +203,8 @@ const WishlistPage = () => {
           transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
           className={`ml-2 text-sm font-normal p-2 rounded-full  backdrop-blur-sm ${
             filterBtnValue === "light-novel"
-              ? "bg-violet-800 text-white"
-              : " bg-white/25 border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
+              ? "bg-primaryColor text-white"
+              : " bg-white/25 border border-gray-400 hover:bg-primaryColor hover:text-white active:bg-primaryColor/20 hover:border-primaryColor"
           }`}
           disabled={filterBtnValue === "light-novel"}
           onClick={() => setFilterBtnValue("light-novel")}
@@ -214,8 +218,8 @@ const WishlistPage = () => {
           transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
           className={`text-sm font-normal p-2 rounded-full backdrop-blur-sm ${
             filterBtnValue === "manga"
-              ? "bg-violet-700 text-white"
-              : " bg-white/25 border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
+              ? "bg-primaryColor text-white"
+              : " bg-white/25 border border-gray-400 hover:bg-primaryColor hover:text-white active:bg-primaryColor/20 hover:border-primaryColor"
           }`}
           disabled={filterBtnValue === "manga"}
           onClick={() => setFilterBtnValue("manga")}
@@ -229,8 +233,8 @@ const WishlistPage = () => {
           transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
           className={`text-sm font-normal p-2 rounded-full backdrop-blur-sm ${
             filterBtnValue === "comics"
-              ? "bg-violet-700 text-white"
-              : "bg-white/25 border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
+              ? "bg-primaryColor text-white"
+              : " bg-white/25 border border-gray-400 hover:bg-primaryColor hover:text-white active:bg-primaryColor/20 hover:border-primaryColor"
           }`}
           disabled={filterBtnValue === "comics"}
           onClick={() => setFilterBtnValue("comics")}
@@ -244,8 +248,8 @@ const WishlistPage = () => {
           transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
           className={`text-sm font-normal p-2 rounded-full backdrop-blur-sm ${
             filterBtnValue === "All"
-              ? "bg-violet-700 text-white"
-              : "bg-white/25 border border-gray-400 hover:bg-violet-700 hover:text-white active:bg-violet-950 hover:border-violet-700"
+              ? "bg-primaryColor text-white"
+              : " bg-white/25 border border-gray-400 hover:bg-primaryColor hover:text-white active:bg-primaryColor/20 hover:border-primaryColor"
           }`}
           disabled={filterBtnValue === "All"}
           onClick={() => setFilterBtnValue("All")}

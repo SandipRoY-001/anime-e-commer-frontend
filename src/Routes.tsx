@@ -2,10 +2,11 @@ import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router";
 import AnimeLoader from "./pages/LoadingPage.tsx";
 import NotFoundPage from "./pages/NotFoundPage.tsx";
+import ProductLayout from "./layout/ProductLayout.tsx";
 const UserLogInPage = lazy(() => import("./pages/ClerkLogin.tsx"));
 const UserSignUpPage = lazy(() => import("./pages/ClerkSignUp.tsx"));
-const ProductLayout = lazy(() => import("./layout/ProductLayout.tsx"));
 const HomePage = lazy(() => import("./pages/HomePage.tsx"));
+const Test = lazy(() => import("./Compunents/footers/Test.tsx"));
 const ProductsPage = lazy(() => import("./pages/ProductsPage.tsx"));
 const WishlistPage = lazy(() => import("./pages/WishlistPage.tsx"));
 const SingleProductPage = lazy(() => import("./pages/ProductDetailsPage.tsx"));
@@ -29,7 +30,8 @@ const MyRoutes = () => {
           <Route path="login" element={<UserLogInPage />} />
           <Route path="signup" element={<UserSignUpPage />} />
           <Route path="/" element={<ProductLayout />}>
-            <Route index element={<HomePage />} />
+            {/* <Route index element={<HomePage />} /> */}
+            <Route index element={<Test />} />
             <Route path="products">
               <Route path=":category" element={<ProductsPage />} />
               <Route path="wishlist" element={<WishlistPage />} />

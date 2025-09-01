@@ -8,14 +8,23 @@ const GridScrollableCards: React.FC<{ list: IProduct[] }> = ({ list }) => {
   );
   return (
     <Swiper
-      className="h-[40rem] w-full my-10 py-4 bg-cover bg-violet-600 dark:bg-[#1b1b1b] backdrop:blur-md"
+      className="h-[120dvh] mx-4 bg-[#f9fafb] dark:bg-[#1b1b1b]"
       modules={[Grid]}
-      spaceBetween={20}
-      slidesPerView={2.5}
+      slidesPerView={1.5}
+      spaceBetween={10}
       grid={{ rows: 2, fill: "row" }}
       breakpoints={{
+        768: {
+          slidesPerView: 3.5,
+        },
         1024: {
           slidesPerView: 4.5,
+        },
+        1280: {
+          slidesPerView: 5.5,
+        },
+        1536: {
+          slidesPerView: 6.5,
         },
       }}
     >
@@ -23,28 +32,37 @@ const GridScrollableCards: React.FC<{ list: IProduct[] }> = ({ list }) => {
         <SwiperSlide
           key={i}
           virtualIndex={i}
-          className="h-full text-white text-sm text-center font-semibold whitespace-nowrap overflow-hidden text-ellipsis rounded-t-xl bg-gradient-to-b from-violet-500 to-violet-600"
+          className="h-[40%] text-sm rounded-2xl backdrop-blur-md bg-texts/10 overflow-hidden"
         >
-          <Link className="h-full" key={i} to={`/products/${e.title}`}>
+          <Link
+            className="h-full w-full p-2 flex flex-col items-center justify-evenly"
+            key={i}
+            to={`/products/${e.title}`}
+          >
             <img
               loading="lazy"
-              className="mx-auto h-[70%]"
+              className="object-cover mx-auto h-[65%] rounded-lg"
               src={e.image}
               alt="productImg"
             />
-            <p className="font-semibold">{e.seriesName}</p>
-            <p className="font-semibold">{e.title}</p>
-            <p>
-              <span className=" text-violet-300">vol:{e.vol}</span>
-              {"  "}
-              <span className="text-xs">
-                MRP: &#8377;{" "}
-                {Math.floor(
-                  stock[i].price - (stock[i].price * stock[i].discount) / 100
-                )}
-              </span>
-            </p>
-            <p className="text-violet-300">rating: {e.ratingCount}</p>
+            <div className="w-full flex flex-col text-center items-center justify-evenly text-texts text-sm font-normal dark:text-gray-300 overflow-hidden">
+              <p className="w-full px-2 font-bold text-base text-primaryColor truncate whitespace-nowrap">
+                {e.seriesName}
+              </p>
+              <p className="w-full px-2 truncate whitespace-nowrap">
+                {e.title}
+              </p>
+              <p className="w-[70%] truncate whitespace-nowrap text-sm text-center">
+                <span>vol: {e.vol}</span>{" "}
+                <span className="text-secondaryColor">
+                  MRP: &#8377;{" "}
+                  {Math.floor(
+                    stock[i].price - (stock[i].price * stock[i].discount) / 100
+                  )}
+                </span>
+              </p>
+              <p className="text-accent">Rating: {e.ratingCount}</p>
+            </div>
           </Link>
         </SwiperSlide>
       ))}
