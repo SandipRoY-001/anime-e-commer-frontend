@@ -6,20 +6,27 @@ import {
   removeFromSelectedBagItems,
 } from "../Features/selectedBagItems/selectedBagItemsSlice";
 import { motion } from "framer-motion";
-
 interface Iprops {
-  product: IProduct;
+  product: IBagProducts;
+  handleQtyChange: (productId: string, newQty: number) => void;
   handleRemoveFromBag: (id: string) => void;
 }
-const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
-  const stock = product.sellers.find((e) => e.stock > 0) || product.sellers[0];
+const BagCards: React.FC<Iprops> = ({
+  product,
+  handleQtyChange,
+  handleRemoveFromBag,
+}) => {
   const selectedBagItems = useAppSelector((state) => state.selectedBagItems);
   const dispatch = useAppDispatch();
 
   return (
     <motion.article
-      className="relative top-0 right-2 w-full m-2 p-3 flex items-center space-x-2 text-sm bg-white/15 backdrop-blur-md rounded-md
-      shadow-md shadow-white/10 border border-white/20"
+      className={`relative top-0 left-0 w-full m-2 p-2 flex items-center text-sm bg-white/15 backdrop-blur-md rounded-md
+      shadow-md shadow-white/15 border ${
+        product.sellers.length <= 0
+          ? "border-secondaryColor"
+          : "border-white/20"
+      } `}
       aria-labelledby={`product-title-${product._id}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -31,6 +38,7 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
         type="checkbox"
         id={`select-product-${product._id}`}
         aria-label={`Select ${product.seriesName} ${product.title}`}
+        disabled={product.sellers.length <= 0}
         checked={selectedBagItems.items.some((obj) => obj._id === product._id)}
         onChange={(e) => {
           e.target.checked
@@ -45,7 +53,9 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
       {/* Product Image */}
       <motion.img
         loading="lazy"
-        className="h-[8rem] px-6 object-contain"
+        className={`h-[8rem] px-6 object-contain ${
+          product.sellers.length <= 0 ? "filter grayscale" : ""
+        }`}
         src={product.image}
         alt={`${product.seriesName} ${product.title}`}
         initial={{ opacity: 0, x: -20 }}
@@ -80,32 +90,33 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
         </motion.p>
 
         {/* Price Display */}
-        <motion.div
-          className="xl:flex items-center justify-start space-x-2 whitespace-nowrap"
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.4 }}
-        >
-          <span className="font-semibold text-accent">
-            Rs.{" "}
-            {Math.floor(stock?.price - (stock?.price * stock?.discount) / 100)}
-          </span>
-          <span className="text-xs text-white/60 line-through">
-            Rs.{" "}
-            {product.sellers.find((e) => e.stock > 0)?.price ??
-              product.sellers[0].price}
-          </span>
-          <span className="text-sm text-secondaryColor/80">
-            (
-            {product.sellers.find((e) => e.stock > 0)?.discount ??
-              product.sellers[0].discount}
-            % OFF)
-          </span>
-        </motion.div>
+        {product.sellers.length === 1 && (
+          <motion.div
+            className="xl:flex items-center justify-start space-x-2 whitespace-nowrap"
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.4 }}
+          >
+            <span className="font-semibold text-accent">
+              Rs.{" "}
+              {Math.floor(
+                product.sellers[0]?.price -
+                  (product.sellers[0]?.price * product.sellers[0]?.discount) /
+                    100
+              )}
+            </span>
+            <span className="text-xs text-white/60 line-through">
+              Rs. {product.sellers[0].price}
+            </span>
+            <span className="text-sm text-secondaryColor/80">
+              ({product.sellers[0].discount}% OFF)
+            </span>
+          </motion.div>
+        )}
 
-        {stock.stock <= 5 && (
+        {product.sellers[0]?.stock <= 5 && (
           <motion.p
-            className="block text-start font-semibold text-violet-900"
+            className="m-1 block text-start font-semibold text-secondaryColor/80"
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45, duration: 0.4 }}
@@ -116,30 +127,45 @@ const BagCards: React.FC<Iprops> = ({ product, handleRemoveFromBag }) => {
       </motion.div>
 
       {/* Quantity Selector */}
-      <motion.div
-        className="absolute sm:relative max-sm:bottom-3 max-sm:left-36 w-[10%] flex items-center space-x-1 flex-shrink-0"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.4 }}
-      >
-        <label
-          htmlFor={`qty-${product._id}`}
-          className="font-semibold text-white"
+      {product.sellers.length === 1 && (
+        <motion.div
+          className="absolute left-[80%] max-sm:bottom-2 max-sm:left-[32%] w-[10%] flex items-center space-x-1 flex-shrink-0"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.4 }}
         >
-          Qty:
-        </label>
-        <select
-          id={`qty-${product._id}`}
-          className="outline-none border border-gray-300 rounded-md text-violet-700"
-          defaultValue="1"
-          aria-label={`Quantity for ${product.seriesName} ${product.title}`}
-        >
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-        </select>
-      </motion.div>
+          <label
+            htmlFor={`qty-${product._id}`}
+            className="font-semibold text-white"
+          >
+            Qty:
+          </label>
+          <select
+            id={`qty-${product._id}`}
+            className="outline-none border border-gray-300 rounded-md text-primaryColor"
+            defaultValue="1"
+            aria-label={`Quantity for ${product.seriesName} ${product.title}`}
+            onChange={(e) =>
+              handleQtyChange(product._id, parseInt(e.target.value))
+            }
+            value={product.orderQty}
+          >
+            {product.sellers.length === 1 && product.sellers[0]?.stock >= 6
+              ? // Show 1–6 if 1 seller with stock >= 6
+                [...Array(6)].map((_, i) => (
+                  <option key={i + 1} value={i + 1}>
+                    {i + 1}
+                  </option>
+                ))
+              : // Else show options based on stock, if seller exists
+                [...Array(product.sellers[0]?.stock || 0)].map((_, i) => (
+                  <option key={i + 1} value={i + 1}>
+                    {i + 1}
+                  </option>
+                ))}
+          </select>
+        </motion.div>
+      )}
 
       {/* Remove Button */}
       <motion.button

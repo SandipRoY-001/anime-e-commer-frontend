@@ -1,6 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { canAddToBag } from "../../utils/bagHelper";
 
-const initialState: { items: IProduct[] } = {
+interface IselectBagItems extends IProduct {
+  orderQty: number;
+}
+
+const initialState: { items: IselectBagItems[] } = {
   items: [],
 };
 
@@ -8,21 +13,37 @@ export const selectedBagItemsSlice = createSlice({
   name: "selectedBagItems",
   initialState,
   reducers: {
-    addOneToSelectedBagItems: (state, action: PayloadAction<IProduct>) => {
-      const isExisted = state.items.some(
-        (obj) => obj._id === action.payload._id
-      );
-      if (!isExisted) {
+    addOneToSelectedBagItems: (
+      state,
+      action: PayloadAction<IselectBagItems>
+    ) => {
+      if (canAddToBag(state.items, action.payload)) {
         state.items.push(action.payload);
       }
     },
-    addManyToSelectedBagItems: (state, action: PayloadAction<IProduct[]>) => {
-      action.payload.forEach((newItem) => {
-        if (!state.items.some((obj) => obj._id === newItem._id)) {
-          state.items.push(newItem);
+
+    addManyToSelectedBagItems: (
+      state,
+      action: PayloadAction<IselectBagItems[]>
+    ) => {
+      action.payload.forEach((productObj) => {
+        if (canAddToBag(state.items, productObj)) {
+          state.items.push(productObj);
         }
       });
     },
+
+    updateSelectedBagProductQty: (
+      state,
+      action: PayloadAction<{ productId: string; newQty: number }>
+    ) => {
+      const { productId, newQty } = action.payload;
+      const item = state.items.find((item) => item._id === productId);
+      if (item) {
+        item.orderQty = newQty;
+      }
+    },
+
     removeFromSelectedBagItems: (state, action: PayloadAction<string>) => {
       state.items = state.items.filter((item) => item._id !== action.payload);
     },
@@ -35,6 +56,7 @@ export const selectedBagItemsSlice = createSlice({
 export const {
   addOneToSelectedBagItems,
   addManyToSelectedBagItems,
+  updateSelectedBagProductQty,
   removeFromSelectedBagItems,
   clearSelectedBagItems,
 } = selectedBagItemsSlice.actions;

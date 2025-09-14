@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-const initialState: { items?: IuserAddress } = {
-  items: undefined,
+const initialState: { items: IuserAddress | null } = {
+  items: null,
 };
 
 export const userOrderAddress = createSlice({

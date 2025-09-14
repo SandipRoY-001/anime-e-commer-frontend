@@ -3,34 +3,91 @@ import { useAppSelector } from "../App/hooks";
 import { useLocation, useNavigate } from "react-router";
 import toast from "react-hot-toast";
 import { motion } from "framer-motion";
+import { useCreateOrderMutation } from "../services/backendProducts";
+import { useUser } from "@clerk/clerk-react";
 
-const BagSummary = () => {
+interface IbagProps {
+  paymentMethod?: string;
+}
+
+const BagSummary: React.FC<IbagProps> = ({ paymentMethod }) => {
+  const { user, isLoaded } = useUser();
   const selectedBagItems = useAppSelector((state) => state.selectedBagItems);
+  const userOrderAddress = useAppSelector((state) => state.userOrderAddress);
+  const [createOrder] = useCreateOrderMutation();
   const location = useLocation();
   const navigate = useNavigate();
 
   // handle priceDetails calculation
   const { totalMrp, discountMrp } = useMemo(() => {
     const total = selectedBagItems.items.reduce((sum, product) => {
-      const sellerWithStock = product.sellers.find((s) => s.stock > 0);
-      return sum + (sellerWithStock ? sellerWithStock.price : 0);
+      return sum + product.sellers[0].price * product.orderQty;
     }, 0);
 
     const discount = selectedBagItems.items.reduce((sum, product) => {
-      const sellerWithStock = product.sellers.find((s) => s.stock > 0);
       return (
         sum +
-        (sellerWithStock
-          ? (sellerWithStock.price * sellerWithStock.discount) / 100
-          : 0)
+        (product.sellers[0].price *
+          product.orderQty *
+          product.sellers[0].discount) /
+          100
       );
     }, 0);
 
     return { totalMrp: total, discountMrp: discount };
-  }, [selectedBagItems.items]);
+  }, [selectedBagItems?.items]);
+
+  const handlePlaceOrder = async () => {
+    if (paymentMethod && ["cod", "card"].includes(paymentMethod)) {
+      if (!isLoaded) return;
+
+      if (!user?.id) {
+        navigate("/login", {
+          state: { pathName: location.pathname },
+          replace: true,
+        });
+        return;
+      }
+
+      try {
+        const response = await createOrder({
+          userId: user.id.toString(),
+          orderProducts: selectedBagItems.items.map((e) => ({
+            productId: e._id,
+            sellerId: e.sellers[0].sellerId,
+            qty: e.orderQty,
+            discount: e.sellers[0].discount,
+            discountMRP: Math.floor(
+              e.sellers[0]?.price -
+                (e.sellers[0]?.price * e.sellers[0]?.discount) / 100
+            ),
+            mrp: e.sellers[0].price,
+            currency: "inr",
+            name: e.title,
+            discription: e.description,
+            images: e.image,
+          })),
+          paymentMode: paymentMethod,
+        }).unwrap();
+
+        if (response?.success && response?.url) {
+          toast.success(response.message);
+          console.log("Order successful:", response);
+          window.location.href = response.url;
+        } else if (response.success) {
+          toast.success(response.message);
+        } else {
+          console.warn("Order failed:", response);
+        }
+      } catch (error) {
+        console.error("Error creating order:", error);
+      }
+    }
+  };
+
   return (
     <motion.section
-      className="xl:w-[40%] h-max bg-primaryColor  text-white rounded-lg p-4 space-y-3"
+      className="w-full xl:w-[40%] h-max bg-primaryColor  text-white rounded-lg p-4 space-y-3"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
@@ -129,17 +186,43 @@ const BagSummary = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
           onClick={() => {
-            if (selectedBagItems.items.length <= 0)
-              return toast.error("No Items Selected");
+            const noItems = selectedBagItems?.items?.length <= 0;
+            const noAddress = !userOrderAddress?.items?.id;
+
+            const showError = (msg: string, redirect?: string) => {
+              toast.error(msg);
+              if (redirect) navigate(redirect);
+            };
+
             if (location.pathname === "/checkout/bag") {
-              navigate("/checkout/address");
-            } else if (location.pathname === "/checkout/address") {
-              navigate("/checkout/payment");
+              if (noItems) return showError("No Items Selected");
+              return navigate("/checkout/address");
+            }
+
+            if (location.pathname === "/checkout/address") {
+              if (noItems)
+                return showError("No Items Selected", "/checkout/bag");
+              if (noAddress)
+                return showError("Address is empty please select one");
+              return navigate("/checkout/payment");
+            }
+
+            if (location.pathname === "/checkout/payment") {
+              if (noItems)
+                return showError("No Items Selected", "/checkout/bag");
+              if (noAddress)
+                return showError(
+                  "Address is empty please select one",
+                  "/checkout/address"
+                );
+              handlePlaceOrder();
+              console.log(selectedBagItems.items);
             }
           }}
         >
-          {location.pathname === "/checkout/bag" && "Place Order"}
-          {location.pathname === "/checkout/address" && "Continue..."}
+          {location.pathname === "/checkout/payment"
+            ? "Place Order"
+            : "Continue..."}
         </motion.button>
       </motion.section>
     </motion.section>

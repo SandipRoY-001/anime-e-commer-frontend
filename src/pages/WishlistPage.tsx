@@ -5,22 +5,38 @@ import {
   backendApi,
   useGetWishListProductQuery,
 } from "../services/backendProducts";
-import { useUser } from "@clerk/clerk-react";
+import { useAuth, useUser } from "@clerk/clerk-react";
 import { useNavigate } from "react-router";
 import { useAppDispatch } from "../App/hooks";
 import toast from "react-hot-toast";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const WishlistPage = () => {
   const { user, isLoaded, isSignedIn } = useUser();
+
   const wishlistArray = (user?.unsafeMetadata?.wishlist as string[]) ?? [];
-  const bagItemsArray = (user?.unsafeMetadata.bagitems as string[]) ?? [];
+
+  const userBagItemsArray =
+    (user?.unsafeMetadata.bagitems as IUserBagObj[]) ?? [];
+
+  const bagItmesIds = userBagItemsArray.map((obj) => obj.id);
 
   const { data, isLoading } = useGetWishListProductQuery(
-    (user?.unsafeMetadata?.wishlist as string[])?.join(","),
-    {
-      skip: !isLoaded || wishlistArray?.length === 0,
-    }
+    wishlistArray.length > 0 ? wishlistArray.join(",") : skipToken
   );
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isLoaded && !isSignedIn) {
+      navigate("/login", {
+        state: { pathName: location.pathname.toString() },
+        replace: true,
+      });
+    }
+  }, [isLoaded, user, navigate]);
+
+  const dispatch = useAppDispatch();
 
   const [filterBtnValue, setFilterBtnValue] = useState<
     "All" | "light-novel" | "manga" | "comics"
@@ -36,20 +52,11 @@ const WishlistPage = () => {
             filterBtnValue.trim().toLowerCase()
         );
   }, [filterBtnValue, data?.products, data]);
-  const navigate = useNavigate();
-  const dispatch = useAppDispatch();
 
   const handleRemoveFromWishlist = useCallback(
     async (productId: string) => {
       if (!isLoaded) return;
-      if (!user) {
-        return navigate("/login", {
-          state: { pathName: location.pathname.toString() },
-          replace: true,
-        });
-      }
       if (isremoving) return;
-
       setIsRemoving(true);
 
       try {
@@ -68,7 +75,7 @@ const WishlistPage = () => {
           dispatch(
             backendApi.util.updateQueryData(
               "getWishListProduct",
-              wishlistArray.join(","),
+              filterWishListArray.join(","),
               (draft) => {
                 draft.products = draft.products?.filter(
                   (p) => p._id !== productId
@@ -97,12 +104,6 @@ const WishlistPage = () => {
   const handleMoveToBag = useCallback(
     async (productId: string) => {
       if (!isLoaded) return;
-      if (!user) {
-        return navigate("/login", {
-          state: { pathName: location.pathname.toString() },
-          replace: true,
-        });
-      }
       if (isremoving) return;
 
       setIsRemoving(true);
@@ -114,9 +115,9 @@ const WishlistPage = () => {
             ...user.unsafeMetadata,
             wishlist: newWishList,
             bagitems:
-              bagItemsArray.length > 0
-                ? [...bagItemsArray, productId]
-                : [productId],
+              userBagItemsArray.length > 0
+                ? [...userBagItemsArray, { id: productId, qty: 1 }]
+                : [{ id: productId, qty: 1 }],
           },
         });
 
@@ -124,7 +125,7 @@ const WishlistPage = () => {
           dispatch(
             backendApi.util.updateQueryData(
               "getWishListProduct",
-              wishlistArray.join(","),
+              newWishList.join(","),
               (draft) => {
                 draft.products = draft.products?.filter(
                   (p) => p._id !== productId
@@ -151,7 +152,7 @@ const WishlistPage = () => {
       isLoaded,
       isLoading,
       isremoving,
-      bagItemsArray,
+      userBagItemsArray,
       user,
       wishlistArray,
       dispatch,
@@ -159,17 +160,7 @@ const WishlistPage = () => {
     ]
   );
 
-  useEffect(() => {
-    if (isLoaded && !isSignedIn) {
-      navigate("/login", {
-        state: { pathName: location.pathname.toString() },
-        replace: true,
-      });
-    }
-  }, [isLoaded, user, navigate]);
-
   if (isLoading) return <p>loading</p>;
-
   return (
     <motion.main
       initial={{ opacity: 0, y: 30 }}
@@ -193,15 +184,15 @@ const WishlistPage = () => {
           duration: 0.7,
           ease: "easeIn",
         }}
-        className="space-x-3 whitespace-nowrap font-semibold text-texts dark:text-white flex items-center"
+        className="space-x-3 whitespace-nowrap font-bold text-texts dark:text-white flex items-center"
       >
-        filter :-
+        Filter :-
         <motion.button
           animate={{
             scale: [1, 1.2, 1],
           }}
           transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
-          className={`ml-2 text-sm font-normal p-2 rounded-full  backdrop-blur-sm ${
+          className={`ml-2 text-xs font-semibold p-1 px-2 rounded-full  backdrop-blur-sm ${
             filterBtnValue === "light-novel"
               ? "bg-primaryColor text-white"
               : " bg-white/25 border border-gray-400 hover:bg-primaryColor hover:text-white active:bg-primaryColor/20 hover:border-primaryColor"
@@ -216,7 +207,7 @@ const WishlistPage = () => {
             scale: [1, 1.2, 1],
           }}
           transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
-          className={`text-sm font-normal p-2 rounded-full backdrop-blur-sm ${
+          className={`text-xs font-semibold p-1 px-2 rounded-full backdrop-blur-sm ${
             filterBtnValue === "manga"
               ? "bg-primaryColor text-white"
               : " bg-white/25 border border-gray-400 hover:bg-primaryColor hover:text-white active:bg-primaryColor/20 hover:border-primaryColor"
@@ -231,7 +222,7 @@ const WishlistPage = () => {
             scale: [1, 1.2, 1],
           }}
           transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
-          className={`text-sm font-normal p-2 rounded-full backdrop-blur-sm ${
+          className={`text-xs font-semibold p-1 px-2 rounded-full backdrop-blur-sm ${
             filterBtnValue === "comics"
               ? "bg-primaryColor text-white"
               : " bg-white/25 border border-gray-400 hover:bg-primaryColor hover:text-white active:bg-primaryColor/20 hover:border-primaryColor"
@@ -246,7 +237,7 @@ const WishlistPage = () => {
             scale: [1, 1.2, 1],
           }}
           transition={{ delay: 0.7, duration: 0.5, ease: "easeOut" }}
-          className={`text-sm font-normal p-2 rounded-full backdrop-blur-sm ${
+          className={`text-xs font-semibold p-1 px-2 rounded-full backdrop-blur-sm ${
             filterBtnValue === "All"
               ? "bg-primaryColor text-white"
               : " bg-white/25 border border-gray-400 hover:bg-primaryColor hover:text-white active:bg-primaryColor/20 hover:border-primaryColor"
@@ -265,7 +256,7 @@ const WishlistPage = () => {
             <WishListCards
               key={i}
               product={obj}
-              bagItems={bagItemsArray}
+              bagItems={bagItmesIds}
               removeFormWishlist={handleRemoveFromWishlist}
               handleMoveToBag={handleMoveToBag}
             />

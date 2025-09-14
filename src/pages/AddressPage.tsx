@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import AddressForm from "../Compunents/AddressForm";
 import BagSummary from "../Compunents/BagSummary";
-import AddressCard from "../Compunents/addressCard";
+import AddressCard from "../Compunents/AddressCard";
 import toast, { Toaster } from "react-hot-toast";
 import { useUser } from "@clerk/clerk-react";
 import { useEffect, useState, useCallback } from "react";
@@ -78,6 +78,8 @@ const AddressPage = () => {
 
   if (!isLoaded) return <AnimeLoader />;
 
+  console.log("im user address", userOrderAddress);
+
   return (
     <main className="md:py-6 px-2 md:px-4 xl:px-10 space-y-4">
       <Toaster />
@@ -135,18 +137,17 @@ const AddressPage = () => {
               transition={{ delay: 0.3, duration: 0.4 }}
               className="space-y-2"
             >
-              {userOrderAddress?.id &&
-                (user?.unsafeMetadata.address as IuserAddress[]).map(
-                  (obj, i) => (
-                    <AddressCard
-                      key={i}
-                      address={obj as IuserAddress}
-                      defaultUserAddressId={userOrderAddress?.id}
-                      removeUser={handleRemoveUserAddress}
-                      isUpdating={isUpdating}
-                    />
-                  )
-                )}
+              {(user?.unsafeMetadata.address as IuserAddress[]).map(
+                (obj, i) => (
+                  <AddressCard
+                    key={i}
+                    address={obj as IuserAddress}
+                    defaultUserAddressId={userOrderAddress?.id}
+                    removeUser={handleRemoveUserAddress}
+                    isUpdating={isUpdating}
+                  />
+                )
+              )}
             </motion.div>
             {/* add address from */}
             {addAddress && (

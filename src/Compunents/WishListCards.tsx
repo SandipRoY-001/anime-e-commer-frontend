@@ -14,16 +14,9 @@ const WishListCards: React.FC<IwishListCardsProps> = ({
   handleMoveToBag,
   bagItems,
 }) => {
-  const stock = product.sellers.find((e) => e.stock > 0) || product.sellers[0];
-  const [isOutOfStock, setIsOutOfStock] = useState<boolean>(false);
-
-  useEffect(() => {
-    setIsOutOfStock(stock.stock <= 0 ? true : false);
-  }, [product]);
   return (
     <motion.article
-      className="
-  flex flex-col items-center justify-center relative h-[24rem] text-sm text-center p-3
+      className="flex flex-col items-center justify-center relative h-[24rem] text-sm text-center p-3
   bg-white/80 dark:bg-white/10
   backdrop-blur-md rounded-md
   shadow-md shadow-black/20 dark:shadow-white/10
@@ -51,7 +44,7 @@ const WishListCards: React.FC<IwishListCardsProps> = ({
         <img
           loading="lazy"
           className={`mx-auto h-full object-cover rounded-md ${
-            isOutOfStock ? "filter grayscale" : ""
+            product.sellers.length === 0 ? "filter grayscale" : ""
           }`}
           src={product.image}
           alt={`Image of ${product.title}`}
@@ -80,29 +73,31 @@ const WishListCards: React.FC<IwishListCardsProps> = ({
         </motion.p>
 
         {/* Pricing */}
-        <motion.p
-          className="flex items-center justify-center gap-2"
-          aria-label="Price details"
-          initial={{ opacity: 0, y: 15, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-        >
-          <strong className="font-semibold text-secondaryColor">
-            Rs.{" "}
-            {Math.floor(stock?.price - (stock?.price * stock?.discount) / 100)}
-          </strong>
-          <span className=" text-texts/50 line-through" aria-hidden="true">
-            Rs.{" "}
-            {product.sellers.find((e) => e.stock > 0)?.price ??
-              product.sellers[0].price}
-          </span>
-          <span className="text-xs text-primaryColor">
-            (
-            {product.sellers.find((e) => e.stock > 0)?.discount ??
-              product.sellers[0].discount}
-            % OFF)
-          </span>
-        </motion.p>
+
+        {product.sellers.length === 1 && (
+          <motion.p
+            className="flex items-center justify-center gap-2"
+            aria-label="Price details"
+            initial={{ opacity: 0, y: 15, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+          >
+            <strong className="font-semibold text-secondaryColor">
+              Rs.{" "}
+              {Math.floor(
+                product?.sellers[0]?.price -
+                  (product?.sellers[0]?.price * product.sellers[0]?.discount) /
+                    100
+              )}
+            </strong>
+            <span className="text-texts/50 line-through" aria-hidden="true">
+              Rs. {product.sellers[0].price}
+            </span>
+            <span className="text-xs text-primaryColor">
+              ({product.sellers[0].discount} % OFF)
+            </span>
+          </motion.p>
+        )}
 
         {/* CTA button */}
         <motion.button
@@ -115,11 +110,11 @@ const WishListCards: React.FC<IwishListCardsProps> = ({
           transition={{ duration: 0.5, ease: "easeOut" }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          disabled={stock.stock === 0 || bagItems.includes(product._id)}
+          disabled={product.sellers.length === 0}
           onClick={() => handleMoveToBag(product._id)}
         >
           <span className="text-white text-sm font-bold transition-transform duration-200 group-hover/button:-translate-x-[12px]">
-            {isOutOfStock
+            {product.sellers.length === 0
               ? "Out Of Stock"
               : bagItems.includes(product._id)
               ? "In Bag"
@@ -137,7 +132,7 @@ const WishListCards: React.FC<IwishListCardsProps> = ({
         </motion.button>
 
         {/* Stock warning */}
-        {stock.stock <= 5 && (
+        {product.sellers.length === 1 && product.sellers[0].stock <= 5 && (
           <motion.p
             className="px-9 text-center font-semibold text-violet-600"
             role="status"

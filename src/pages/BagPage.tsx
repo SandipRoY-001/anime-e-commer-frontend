@@ -4,35 +4,54 @@ import {
   addManyToSelectedBagItems,
   clearSelectedBagItems,
   removeFromSelectedBagItems,
+  updateSelectedBagProductQty,
 } from "../Features/selectedBagItems/selectedBagItemsSlice";
 import { useAppDispatch, useAppSelector } from "../App/hooks";
 import BagSummary from "../Compunents/BagSummary";
 import { motion } from "motion/react";
-import { useUser } from "@clerk/clerk-react";
+import { useAuth, useUser } from "@clerk/clerk-react";
 import {
   backendApi,
   useGetBagProductsQuery,
 } from "../services/backendProducts";
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import AnimeLoader from "./LoadingPage";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const BagPage = () => {
   const { user, isLoaded } = useUser();
-  const bagArray = (user?.unsafeMetadata?.bagitems as string[]) || [];
-  const { data, isLoading } = useGetBagProductsQuery(bagArray.join(","), {
-    skip: !isLoaded || bagArray?.length === 0,
-  });
+  const { getToken } = useAuth();
+
+  const [token, setToken] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      if (isLoaded && user) {
+        const token = await getToken();
+        setToken(token);
+      }
+    };
+
+    fetchToken();
+  }, [isLoaded, user, getToken]);
+
+  const userBagItems = (user?.unsafeMetadata?.bagitems as IUserBagObj[]) || [];
+
+  const { data, isLoading } = useGetBagProductsQuery(token ? token : skipToken);
+
   const selectedBagItems = useAppSelector((state) => state.selectedBagItems);
   const dispatch = useAppDispatch();
 
   const handleRemoveFromBag = useCallback(
     async (productId: string) => {
       if (!isLoaded) return;
+      if (!token) return;
 
       try {
-        const prevKey = bagArray.join(",");
-        const filterBagItemsArray = bagArray.filter((id) => id !== productId);
+        const filterBagItemsArray = userBagItems.filter(
+          (obj) => obj.id !== productId
+        );
 
         const res = await user?.update({
           unsafeMetadata: {
@@ -45,7 +64,7 @@ const BagPage = () => {
           dispatch(
             backendApi.util.updateQueryData(
               "getBagProducts",
-              prevKey,
+              token,
               (draft) => {
                 draft.bagProducts = draft.bagProducts?.filter(
                   (p) => p._id !== productId
@@ -68,11 +87,63 @@ const BagPage = () => {
         }
       }
     },
-    [isLoaded, isLoading, user, bagArray, dispatch]
+    [isLoaded, token, user, dispatch]
+  );
+
+  const handleQtyChange = useCallback(
+    async (productId: string, newQty: number) => {
+      if (!isLoaded || !token) return;
+      const prevQty = Number(
+        (user?.unsafeMetadata?.bagitems as IUserBagObj[])?.find(
+          (item) => item.id === productId
+        )?.qty
+      );
+
+      dispatch(
+        backendApi.util.updateQueryData("getBagProducts", token, (draft) => {
+          draft.bagProducts = draft.bagProducts?.map((obj) =>
+            obj._id === productId ? { ...obj, orderQty: newQty } : obj
+          );
+        })
+      );
+      dispatch(updateSelectedBagProductQty({ productId, newQty }));
+
+      try {
+        const updatedBagItems = (
+          user?.unsafeMetadata?.bagitems as IUserBagObj[]
+        ).map((obj) =>
+          obj.id === productId ? { id: obj.id, qty: newQty } : obj
+        );
+
+        const res = await user?.update({
+          unsafeMetadata: {
+            ...user.unsafeMetadata,
+            bagitems: updatedBagItems,
+          },
+        });
+
+        if (!res) throw new Error("Update failed");
+      } catch (error) {
+        toast.error("Failed to change the quantity. Reverting changes.");
+
+        dispatch(
+          backendApi.util.updateQueryData("getBagProducts", token, (draft) => {
+            draft.bagProducts = draft.bagProducts?.map((obj) =>
+              obj._id === productId ? { ...obj, orderQty: prevQty } : obj
+            );
+          })
+        );
+        dispatch(updateSelectedBagProductQty({ productId, newQty: prevQty }));
+      }
+    },
+    [isLoaded, token, user, dispatch]
   );
 
   if (isLoading) return <AnimeLoader />;
   if (!data) return <p>no product </p>;
+
+  console.log("im bagProducts", data?.bagProducts);
+  console.log("im selectedBagItems", selectedBagItems.items);
 
   return (
     <main className=" md:py-6 px-1 md:px-4 xl:px-10 space-y-8">
@@ -101,12 +172,10 @@ const BagPage = () => {
             <input
               type="checkbox"
               className="accent-secondaryColor h-4 w-4"
-              checked={selectedBagItems.items.length > 0}
+              checked={selectedBagItems?.items?.length > 0}
               onChange={(e) => {
                 if (e.target.checked) {
-                  dispatch(
-                    addManyToSelectedBagItems([...(data?.bagProducts ?? [])])
-                  );
+                  dispatch(addManyToSelectedBagItems(data?.bagProducts || []));
                 } else {
                   dispatch(clearSelectedBagItems());
                 }
@@ -130,6 +199,7 @@ const BagPage = () => {
                 <BagCards
                   key={i}
                   product={obj}
+                  handleQtyChange={handleQtyChange}
                   handleRemoveFromBag={handleRemoveFromBag}
                 />
               ))}

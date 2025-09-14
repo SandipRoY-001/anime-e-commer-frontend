@@ -29,6 +29,15 @@ interface IProduct {
   updatedAt: Date;
 }
 
+interface IBagProducts extends IProduct {
+  orderQty: number;
+}
+
+interface IUserBagObj {
+  id: string;
+  qty: number;
+}
+
 interface IpriceDetails {
   totalMrp: number;
   discountMrp: number;
@@ -52,13 +61,14 @@ interface PincodeResponse {
 
 interface IuserAddress {
   id: string;
-  city: string;
   name: string;
-  state: string;
   mobile: string;
   address: string;
-  pincode: string;
   locality: string;
+  city: string;
+  state: string;
+  pincode: string;
   addressType: string;
   defaultAddress: boolean;
 }
+interface;

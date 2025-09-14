@@ -5,7 +5,7 @@ import { setUserOrderAddress } from "../Features/orderAddressSlice";
 
 interface IAddressCardProps {
   address: IuserAddress;
-  defaultUserAddressId: string;
+  defaultUserAddressId?: string;
   removeUser: (address: IuserAddress) => void;
   isUpdating: boolean;
 }
@@ -36,8 +36,7 @@ const AddressCard: React.FC<IAddressCardProps> = ({
           checked={address.id === defaultUserAddressId}
           onChange={(e) => {
             if (e.target.checked) {
-              if (address.id !== defaultUserAddressId)
-                dispatch(setUserOrderAddress(address));
+              dispatch(setUserOrderAddress(address));
             }
           }}
           className="accent-secondaryColor"

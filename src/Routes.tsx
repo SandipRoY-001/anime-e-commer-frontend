@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router";
 import AnimeLoader from "./pages/LoadingPage.tsx";
 import NotFoundPage from "./pages/NotFoundPage.tsx";
 import ProductLayout from "./layout/ProductLayout.tsx";
+import Payment from "./pages/PaymentPage.tsx";
 const UserLogInPage = lazy(() => import("./pages/ClerkLogin.tsx"));
 const UserSignUpPage = lazy(() => import("./pages/ClerkSignUp.tsx"));
 const HomePage = lazy(() => import("./pages/HomePage.tsx"));
@@ -42,7 +43,7 @@ const MyRoutes = () => {
           <Route path="checkout" element={<CheckoutLayout />}>
             <Route path="bag" element={<BagPage />} />
             <Route path="address" element={<AddressPage />} />
-            <Route path="payment" />
+            <Route path="payment" element={<Payment />} />
             <Route path="success" element={<PaymentSuccessPage />} />
           </Route>
           <Route path="user" element={<UserDashboardLayout />}>
