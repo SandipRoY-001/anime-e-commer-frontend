@@ -6,13 +6,13 @@ const CheckoutHeader = () => {
   const pathName = useLocation().pathname;
 
   return (
-    <header className="h-[4rem] w-full flex items-center justify-between xl:justify-evenly px-4 shadow-md sticky top-0 z-40  bg-violet-300 dark:bg-[#1b1b1b] ">
+    <header className="h-[4rem] w-full flex items-center justify-between xl:justify-evenly px-4 shadow-md sticky top-0 z-40 bg-white dark:bg-[#1b1b1b] ">
       {/* logo */}
       <Link
         to={"/"}
         className="flex md:hidden items-center text-sm text-gray-500 font-semibold cursor-default"
       >
-        <ArrowLeft className="text-violet-600 mx-2 cursor-pointer" />
+        <ArrowLeft className="text-primaryColor mx-2 cursor-pointer" />
         SHOPPING BAGS
       </Link>
 
@@ -26,9 +26,7 @@ const CheckoutHeader = () => {
       <section className="hidden  md:flex  items-center text-sm font-semibold md:space-x-1">
         <span
           className={`${
-            pathName === "/checkout/bag"
-              ? "text-violet-800 dark:text-violet-600"
-              : "text-violet-500 dark:text-gray-500"
+            pathName === "/checkout/bag" ? "text-primaryColor" : "text-texts"
           } mx-1`}
         >
           Bag
@@ -42,8 +40,8 @@ const CheckoutHeader = () => {
         <span
           className={`${
             pathName === "/checkout/address"
-              ? "text-violet-800 dark:text-violet-600"
-              : "text-violet-500 dark:text-gray-500"
+              ? "text-primaryColor"
+              : "text-texts dark:text-gray-500"
           } mx-1`}
         >
           Address
@@ -56,8 +54,8 @@ const CheckoutHeader = () => {
         <span
           className={`${
             pathName === "/checkout/payment"
-              ? "text-violet-800 dark:text-violet-600"
-              : "text-violet-500 dark:text-gray-500"
+              ? "text-primaryColor"
+              : "text-texts dark:text-gray-500"
           } mx-1`}
         >
           Payment

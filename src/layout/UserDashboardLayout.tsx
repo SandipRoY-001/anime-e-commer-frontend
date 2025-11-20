@@ -7,10 +7,10 @@ const UserDashboardLayout = () => {
   const { isSignedIn, isLoaded } = useUser();
 
   const navItems = [
-    { path: "/user/overview", id: "overview", label: "Overview" },
+    { path: "/user", id: "overview", label: "Overview" },
     { path: "/user/profile", id: "edit", label: "Edit Profile" },
-    { path: "/user", id: "orders", label: "My Orders" },
-    { path: "/user", id: "addresses", label: "Addresses" },
+    { path: "/user/orders", id: "orders", label: "My Orders" },
+    { path: "/user/address", id: "addresses", label: "Addresses" },
   ];
 
   const navigate = useNavigate();
@@ -26,7 +26,7 @@ const UserDashboardLayout = () => {
   return (
     <div className="flex h-screen w-screen transition-colors duration-300">
       {/* Left Navigation */}
-      <aside className="w-1/3 min-w-[250px] bg-violet-600 dark:bg-violet-800 text-white p-5 pr-0 flex flex-col justify-between">
+      <aside className="w-1/3 min-w-[250px] bg-primaryColor text-white p-5 pr-0 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between px-4 mb-8">
             {/* logo */}
@@ -47,11 +47,11 @@ const UserDashboardLayout = () => {
                 key={item.id}
                 className={({
                   isActive,
-                }) => `relative text-left p-4 transition-all duration-200
+                }) => `relative text-left p-4 transition-all duration-200 
                   ${
                     isActive
-                      ? "bg-gradient-to-l from-violet-600 dark:from-violet-800 dark:to-white/50 to-white/50  text-violet-800 font-semibold"
-                      : "hover:bg-white/10 dark:hover:bg-white/10"
+                      ? "bg-gradient-to-l from-primaryColor to-white/50 text-secondaryColor font-extrabold"
+                      : "hover:bg-white/10 dark:hover:bg-white/10 font-normal"
                   }`}
               >
                 {item.label}

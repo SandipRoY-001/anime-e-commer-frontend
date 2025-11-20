@@ -1,5 +1,5 @@
 import { Outlet, Link } from "react-router";
-import UserHeader from "../Compunents/headers/UserHeader";
+import UserHeader from "../Compunents/headers/ProductHeader";
 import Footer from "../Compunents/footers/Footer";
 import SearchBar from "../Compunents/SearchBar";
 import { useUser } from "@clerk/clerk-react";

@@ -15,7 +15,7 @@ const NavHiddenMenu: React.FC<Props> = ({
   bannerImg,
 }) => {
   return (
-    <section className="absolute top-full cursor-default -left-20 h-[50vh] w-[80vw] p-4 items-center hidden group-hover:flex  bg-white/70 dark:bg-black/70 backdrop-blur-md rounded-lg text-sm font-normal transition-all ">
+    <section className="absolute top-full z-50 cursor-default -left-20 h-[50vh] w-[80vw] p-4 items-center hidden group-hover:flex  bg-white/70 dark:bg-black/70 backdrop-blur-md rounded-lg text-sm font-normal transition-all ">
       {/* genres */}
       <ul className="h-full w-[20%] flex flex-col items-center">
         <li className="text-sm text-[#f43f5e] font-bold mb-2">Genres</li>

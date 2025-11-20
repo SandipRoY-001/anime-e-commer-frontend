@@ -1,5 +1,5 @@
 import { lazy, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 const NavHiddenMenu = lazy(() => import("./NavHiddenMenu"));
 import UserDropdown from "../UserDropdown";
 import {
@@ -30,7 +30,6 @@ const UserHeader = () => {
   const { signOut } = useClerk();
   const { user } = useUser();
   const { data } = useGetHomeProductsQuery();
-  const location = useLocation();
   const handleBurgerMenu = () => {
     setBurgerMenu(!showBurgerMenu);
     document.body.style.overflowY =
@@ -42,13 +41,7 @@ const UserHeader = () => {
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ ease: "easeOut", duration: 0.2 }}
-      className={`h-[4.5rem] w-full flex items-center justify-between xl:justify-evenly px-4 shadow-md 
-      ${
-        location.pathname === "/"
-          ? "fixed bg-transparent"
-          : "sticky bg-[#f9fafb]  dark:bg-[#1b1b1b]"
-      } top-0 right-0 z-50 
-         text-texts dark:text-white`}
+      className={`h-[4.5rem] w-full flex items-center justify-between xl:justify-evenly px-4 shadow-md text-texts dark:text-white`}
     >
       {/* burger menu */}
       <nav className="flex-shrink-0 xl:hidden" aria-label="Mobile Navigation">
@@ -66,7 +59,7 @@ const UserHeader = () => {
           } bg-black/50 h-[100dvh] w-full transition-all duration-300`}
           aria-hidden={!showBurgerMenu}
         >
-          <aside className="h-full w-[70%] rounded-r-xl bg-white/60 dark:bg-black/60 backdrop-blur-md overflow-hidden overflow-y-auto">
+          <aside className="h-full w-[70%] rounded-r-xl bg-white/60 dark:bg-black/70 backdrop-blur-lg overflow-hidden overflow-y-auto">
             {/* header */}
             <header className="h-[15%] w-full flex justify-between px-4 items-center bg-[#6366f1]">
               <SignedOut>
@@ -96,7 +89,7 @@ const UserHeader = () => {
               <div className="space-x-2">
                 <BookOpenText className="inline" size={20} />
                 <button
-                  className="font-bold text-violet-800 dark:text-violet-600 cursor-pointer"
+                  className="font-bold text-primaryColor cursor-pointer"
                   onClick={() =>
                     setBgrSubMenu((prev) =>
                       prev === "light Novals" ? "" : "light Novals"
@@ -113,15 +106,13 @@ const UserHeader = () => {
                   className="text-sm my-2 px-2 space-y-1.5"
                   aria-label="Light Novels genres"
                 >
-                  <li className="font-semibold text-violet-800 dark:text-violet-600">
-                    Genres
-                  </li>
+                  <li className="font-semibold text-secondaryColor">Genres</li>
                   {data?.topLightNovels &&
                     [...new Set(data.topLightNovels.map((e) => e.genres))].map(
                       (e, i) => (
                         <li
                           key={i}
-                          className="hover:font-semibold cursor-pointer"
+                          className=" font-semibold hover:font-bold cursor-pointer"
                         >
                           <Link
                             to={`/products/light-novel?genre=${e}`}
@@ -133,7 +124,7 @@ const UserHeader = () => {
                       )
                     )}
                   <button
-                    className="my-2 text-violet-800 dark:text-violet-600 font-semibold underline outline-none"
+                    className="my-2 text-accent font-bold text-xs underline outline-none"
                     type="button"
                   >
                     View All
@@ -147,7 +138,7 @@ const UserHeader = () => {
               <div className="space-x-2">
                 <BookOpenText className="inline" size={20} />
                 <button
-                  className="font-bold text-violet-800 dark:text-violet-600 cursor-pointer"
+                  className="font-bold text-primaryColor cursor-pointer"
                   onClick={() =>
                     setBgrSubMenu((prev) => (prev === "Manga" ? "" : "Manga"))
                   }
@@ -162,15 +153,13 @@ const UserHeader = () => {
                   className="text-sm my-2 px-2 space-y-1.5"
                   aria-label="Manga genres"
                 >
-                  <li className="font-semibold text-violet-800 dark:text-violet-600">
-                    Genres
-                  </li>
+                  <li className="font-semibold text-secondaryColor">Genres</li>
                   {data?.topManga &&
                     [...new Set(data.topManga.map((e) => e.genres))].map(
                       (e, i) => (
                         <li
                           key={i}
-                          className="hover:font-semibold cursor-pointer"
+                          className="font-semibold hover:font-bold cursor-pointer"
                         >
                           <Link
                             to={`/products/light-novel?genre=${e}`}
@@ -182,7 +171,7 @@ const UserHeader = () => {
                       )
                     )}
                   <button
-                    className="my-2 text-violet-800 dark:text-violet-600 font-semibold underline outline-none"
+                    className="my-2 text-accent font-bold text-xs underline outline-none"
                     type="button"
                   >
                     View All
@@ -196,7 +185,7 @@ const UserHeader = () => {
               <div className="space-x-2">
                 <BookOpenText className="inline" size={20} />
                 <button
-                  className="font-bold text-violet-800 dark:text-violet-600 cursor-pointer"
+                  className="font-bold text-primaryColor cursor-pointer"
                   onClick={() =>
                     setBgrSubMenu((prev) => (prev === "Comics" ? "" : "Comics"))
                   }
@@ -211,15 +200,13 @@ const UserHeader = () => {
                   className="text-sm my-2 px-2 space-y-1.5"
                   aria-label="Comics genres"
                 >
-                  <li className="font-semibold text-violet-800 dark:text-violet-600">
-                    Genres
-                  </li>
+                  <li className="font-semibold text-secondaryColor">Genres</li>
                   {data?.topComics &&
                     [...new Set(data.topComics.map((e) => e.genres))].map(
                       (e, i) => (
                         <li
                           key={i}
-                          className="hover:font-semibold cursor-pointer"
+                          className="font-semibold hover:font-bold cursor-pointer"
                         >
                           <Link
                             to={`/products/light-novel?genre=${e}`}
@@ -231,7 +218,7 @@ const UserHeader = () => {
                       )
                     )}
                   <button
-                    className="my-2 text-violet-800 dark:text-violet-600 font-semibold underline outline-none"
+                    className="my-2 text-accent font-bold text-xs underline outline-none"
                     type="button"
                   >
                     View All
@@ -242,18 +229,18 @@ const UserHeader = () => {
 
             <SignedIn>
               <nav className="m-4 space-y-2" aria-label="User menu">
-                <button className="w-full flex items-center justify-between hover:font-medium hover:text-violet-600 cursor-pointer">
+                <button className="w-full flex items-center justify-between hover:font-medium hover:text-secondaryColor cursor-pointer">
                   <span className="text-sm font-semibold">My Orders</span>
                   <ArrowUpDown size={16} />
                 </button>
 
-                <button className="w-full flex items-center justify-between hover:font-medium hover:text-violet-600 cursor-pointer">
+                <button className="w-full flex items-center justify-between hover:font-medium hover:text-secondaryColor cursor-pointer">
                   <span className="text-sm font-semibold">My Profile</span>
                   <UserPen size={16} />
                 </button>
 
                 <button
-                  className="w-full flex items-center justify-between font-medium text-violet-600 cursor-pointer"
+                  className="w-full flex items-center justify-between font-medium text-accent cursor-pointer"
                   onClick={() => signOut()}
                 >
                   <span className="font-semibold">Logout</span>

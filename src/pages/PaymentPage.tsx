@@ -13,7 +13,7 @@ const Payment: React.FC = () => {
     e.preventDefault();
     if (paymentMethod === "cod") {
       alert("Cash on Delivery selected!");
-      // Call your backend API for COD
+
     } else if (paymentMethod === "card") {
       alert("Redirecting to Stripe checkout...");
       // Call your backend API for Stripe checkout

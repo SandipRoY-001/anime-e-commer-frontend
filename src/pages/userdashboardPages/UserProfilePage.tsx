@@ -15,13 +15,13 @@ const validationSchema = Yup.object({
 const UserProfilePage = () => {
   const { isLoaded, user } = useUser();
   return (
-    <section
+    <article
       aria-labelledby="user-details-form-title"
       className="h-full flex flex-col justify-center"
     >
       <h2
         id="user-details-form-title"
-        className="p-2 text-white text-2xl font-semibold bg-violet-600 dark:bg-violet-800 text-center rounded-t-lg"
+        className="p-2 text-white text-2xl font-semibold bg-primaryColor text-center rounded-t-lg"
       >
         Profile
       </h2>
@@ -41,7 +41,7 @@ const UserProfilePage = () => {
           <Form
             noValidate
             aria-label="User details form"
-            className="p-6 space-y-14 bg-violet-600  dark:bg-violet-800 rounded-b-lg"
+            className="p-6 space-y-14 bg-primaryColor rounded-b-lg"
           >
             {/* Email */}
             <div className="relative my-8">
@@ -161,7 +161,7 @@ const UserProfilePage = () => {
           </Form>
         )}
       </Formik>
-    </section>
+    </article>
   );
 };
 

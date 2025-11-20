@@ -72,7 +72,6 @@ const BagSummary: React.FC<IbagProps> = ({ paymentMethod }) => {
 
         if (response?.success && response?.url) {
           toast.success(response.message);
-          console.log("Order successful:", response);
           window.location.href = response.url;
         } else if (response.success) {
           toast.success(response.message);

@@ -47,6 +47,15 @@ export const selectedBagItemsSlice = createSlice({
     removeFromSelectedBagItems: (state, action: PayloadAction<string>) => {
       state.items = state.items.filter((item) => item._id !== action.payload);
     },
+
+    removeManyFromSelectedBagItems: (
+      state,
+      action: PayloadAction<string[]>
+    ) => {
+      const idsToRemove = new Set(action.payload);
+      state.items = state.items.filter((item) => !idsToRemove.has(item._id));
+    },
+
     clearSelectedBagItems: (state) => {
       state.items = [];
     },
@@ -58,6 +67,7 @@ export const {
   addManyToSelectedBagItems,
   updateSelectedBagProductQty,
   removeFromSelectedBagItems,
+  removeManyFromSelectedBagItems,
   clearSelectedBagItems,
 } = selectedBagItemsSlice.actions;
 

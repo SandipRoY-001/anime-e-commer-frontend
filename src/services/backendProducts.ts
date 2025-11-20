@@ -90,6 +90,37 @@ export const backendApi = createApi({
         body: ordObj,
       }),
     }),
+
+    orderConfirmed: build.mutation<
+      { success: boolean; message: string; orderProductsIds?: string[] },
+      {
+        id: string;
+        status:
+          | "pending"
+          | "confirmed"
+          | "processing"
+          | "dispatched"
+          | "out-for-delivery"
+          | "delivered"
+          | "cancelled"
+          | "refunded"
+          | "failed";
+      }
+    >({
+      query: ({ id, status }) => ({
+        url: `/order/status/${id}`,
+        method: "PATCH",
+        body: { status },
+      }),
+    }),
+
+    getOrders: build.query<IGetOrderResponse, { token: string; page: number }>({
+      query: ({ token, page }) => ({
+        url: `/order?page=${page.toString()}`,
+        method: "GET",
+        headers: { Authorization: `Bearer ${token}` },
+      }),
+    }),
   }),
 });
 
@@ -100,4 +131,6 @@ export const {
   useGetWishListProductQuery,
   useGetBagProductsQuery,
   useCreateOrderMutation,
+  useOrderConfirmedMutation,
+  useGetOrdersQuery,
 } = backendApi;

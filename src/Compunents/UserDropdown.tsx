@@ -11,7 +11,7 @@ const UserDropdown = ({ setShowProfile }: UserDropdownProps) => {
 
   return (
     <div
-      className="absolute top-auto right-0 h-max w-max my-3 text-sm font-medium bg-white/60 backdrop-blur-lg dark:bg-[#1b1b1b] rounded-md"
+      className="absolute z-50 top-auto right-0 h-max w-max my-3 text-sm font-medium bg-white/60 backdrop-blur-lg dark:bg-[#1b1b1b] rounded-md"
       onMouseLeave={() => setShowProfile(false)}
     >
       <div className="bg-primaryColor p-4 rounded-t-md text-center">

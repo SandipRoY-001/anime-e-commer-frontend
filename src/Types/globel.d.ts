@@ -71,4 +71,25 @@ interface IuserAddress {
   addressType: string;
   defaultAddress: boolean;
 }
-interface;
+
+interface IorderItems {
+  productId: IProduct;
+  sellerId: string;
+  qty: number;
+  discount: number;
+  discountMRP: number;
+  mrp: number;
+  total?: number;
+  status: string;
+}
+interface IOrder {
+  userId: string;
+  orderItems: IorderItems[];
+  paymentMode: string;
+  grandTotal: number;
+}
+interface IGetOrderResponse {
+  success: boolean;
+  message: string;
+  orders: IOrder[];
+}
