@@ -21,7 +21,7 @@ const Footer = () => {
         },
       }}
       viewport={{ once: true, amount: 0.2 }}
-      className="static bottom-0 z-50 py-8 sm:px-12 border-t border-gray-300 dark:border-gray-800 bg-violet-400 dark:bg-[#1b1b1b] flex max-md:flex-col max-md:space-y-4 md:justify-between items-center"
+      className="static bottom-0 z-50 py-8 sm:px-12 border-t border-gray-300 dark:border-gray-900 bg-primaryColor dark:bg-[#1b1b1b] flex max-md:flex-col max-md:space-y-4 md:justify-between items-center"
     >
       {/* Left Section */}
       <motion.section
@@ -33,7 +33,7 @@ const Footer = () => {
           transition: { duration: 0.6, ease: "easeOut" },
         }}
         viewport={{ once: true }}
-        className="text-violet-800 flex max-md:justify-center h-full mx-auto md:ml-0 md:flex-col max-md:space-x-6 md:space-y-3 text-nowrap text-sm font-bold"
+        className="text-white flex max-md:justify-center h-full mx-auto md:ml-0 md:flex-col max-md:space-x-6 md:space-y-3 text-nowrap text-sm font-bold"
       >
         <motion.div
           whileInView={{ opacity: 1, scale: 1 }}
@@ -91,9 +91,9 @@ const Footer = () => {
           transition={{ duration: 0.5 }}
           className="h-[50%] flex space-x-3 justify-center md:justify-end"
         >
-          <Twitter className="text-violet-800 hover:drop-shadow-[0_0_5px_#5B21B6] hover:scale-110 backdrop-blur-md" />
-          <Facebook className="text-violet-800 hover:drop-shadow-[0_0_5px_#5B21B6] hover:scale-110 backdrop-blur-md" />
-          <Instagram className="text-violet-800 hover:drop-shadow-[0_0_5px_#5B21B6] hover:scale-110 backdrop-blur-md" />
+          <Twitter className="text-white hover:drop-shadow-[0_0_5px_#5B21B6] hover:scale-110 backdrop-blur-md" />
+          <Facebook className="text-white hover:drop-shadow-[0_0_5px_#5B21B6] hover:scale-110 backdrop-blur-md" />
+          <Instagram className="text-white hover:drop-shadow-[0_0_5px_#5B21B6] hover:scale-110 backdrop-blur-md" />
         </motion.div>
 
         {/* Payment Info */}
@@ -103,7 +103,7 @@ const Footer = () => {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="h-[50%] flex space-x-4 justify-center md:justify-end"
         >
-          <div className="flex md:justify-end space-x-2 text-violet-800">
+          <div className="flex md:justify-end space-x-2 text-white">
             <ShieldCheck size={30} />
             <div className="flex flex-col text-sm">
               <span className="font-semibold">Secure</span>
@@ -111,7 +111,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="flex md:justify-end space-x-2 text-violet-800">
+          <div className="flex md:justify-end space-x-2 text-white">
             <RotateCcw size={26} />
             <div className="flex flex-col text-sm">
               <span className="font-semibold">Easy Returns</span>
@@ -122,12 +122,13 @@ const Footer = () => {
 
         {/* CopyRight */}
         <motion.span
-          className="text-violet-800 font-semibold mx-auto px-2"
+          className="text-white font-semibold mx-auto px-2"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
-          © {new Date().getFullYear()} www.StoryPixel.com. All rights reserved.
+          © {new Date().getFullYear()} www.StoryPixel.com &nbsp; All rights
+          reserved.
         </motion.span>
       </motion.section>
     </motion.footer>
@@ -135,3 +136,9 @@ const Footer = () => {
 };
 
 export default Footer;
+{
+  (" ");
+}
+{
+  ("");
+}

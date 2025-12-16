@@ -60,7 +60,7 @@ interface PincodeResponse {
 }
 
 interface IuserAddress {
-  id: string;
+  _id: string;
   name: string;
   mobile: string;
   address: string;
@@ -83,6 +83,7 @@ interface IorderItems {
   status: string;
 }
 interface IOrder {
+  _id: string;
   userId: string;
   orderItems: IorderItems[];
   paymentMode: string;

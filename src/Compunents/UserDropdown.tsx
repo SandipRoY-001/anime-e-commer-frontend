@@ -20,10 +20,13 @@ const UserDropdown = ({ setShowProfile }: UserDropdownProps) => {
         </p>
       </div>
       <div className="m-4 space-y-2">
-        <div className="w-full flex items-center justify-between hover:text-secondaryColor hover:font-bold cursor-pointer">
+        <Link
+          to={"/user/orders"}
+          className="w-full flex items-center justify-between hover:text-secondaryColor hover:font-bold cursor-pointer"
+        >
           <p>My Orders</p>
           <ArrowUpDown size={16} />
-        </div>
+        </Link>
 
         <Link
           to={"/user"}

@@ -13,7 +13,7 @@ const ScrollableAutoCards: React.FC<{
 
   return (
     <Swiper
-      className="h-[25rem] w-full imgCon"
+      className="h-[25rem] w-full"
       grabCursor={true}
       centeredSlides={false}
       slidesPerView={1}
@@ -42,11 +42,11 @@ const ScrollableAutoCards: React.FC<{
       {items.length > 0 &&
         items.map((e, i) => (
           <SwiperSlide
-            key={i}
+            key={e._id}
             virtualIndex={i}
             className="h-full bg-gradient-to-b from-texts/20 to-white/50 dark:from-white/10 dark:to-primaryColor backdrop:blur-sm rounded-xl text-sm text-center whitespace-nowrap overflow-hidden text-ellipsis p-3"
           >
-            <Link className="h-full" to={`/products/${e.title}`}>
+            <Link className="h-full" to={`/product/${e._id}`}>
               <img
                 loading="lazy"
                 className="mx-auto h-[70%] object-cover rounded-md"

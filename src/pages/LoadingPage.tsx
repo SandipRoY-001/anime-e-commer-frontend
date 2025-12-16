@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 export default function AnimeLoader() {
   return (
-    <div className="flex items-center justify-center h-screen w-screen bg-[#9974f8] dark:bg-[#121212] transition-colors duration-300">
+    <div className="flex items-center justify-center h-screen max-w-screen bg-primaryColor dark:bg-[#121212] transition-colors duration-300">
       <motion.div
         className="flex flex-col items-center space-y-6"
         initial={{ opacity: 0 }}

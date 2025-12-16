@@ -30,14 +30,13 @@ const GridScrollableCards: React.FC<{ list: IProduct[] }> = ({ list }) => {
     >
       {list.map((e, i) => (
         <SwiperSlide
-          key={i}
+          key={e._id}
           virtualIndex={i}
           className="h-[40%] text-sm rounded-2xl backdrop-blur-md bg-texts/10 overflow-hidden"
         >
           <Link
             className="h-full w-full p-2 flex flex-col items-center justify-evenly"
-            key={i}
-            to={`/products/${e.title}`}
+            to={`/product/${e._id}`}
           >
             <img
               loading="lazy"

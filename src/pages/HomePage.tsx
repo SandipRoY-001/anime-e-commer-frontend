@@ -41,6 +41,7 @@ const Home = () => {
       />
       {/* banner slider */}
       <motion.div
+        className="z-30"
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.5, ease: "easeIn" }}
@@ -127,7 +128,7 @@ const Home = () => {
         transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
         viewport={{ once: true, amount: 0.2 }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-pink-500 via-yellow-400 to-blue-500 rounded-full blur-3xl opacity-30" />
+        <div className="absolute top-0 inset-0 bg-gradient-to-r from-pink-500 via-yellow-400 to-blue-500 rounded-full blur-3xl opacity-30" />
 
         <h2 className="my-14 text-3xl text-primaryColor relative z-10">
           Top Light Novels
@@ -142,12 +143,14 @@ const Home = () => {
 
       {/* Top Mangas */}
       <motion.section
-        className="px-6"
+        className="px-6 relative"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
         viewport={{ once: true, amount: 0.2 }}
       >
+        <div className="absolute top-0 inset-0 bg-gradient-to-r from-pink-500 via-yellow-400 to-blue-500 rounded-full blur-3xl opacity-30" />
+
         <h2 className="my-14 text-3xl text-primaryColor">Top Mangas</h2>
 
         {data?.topManga && <ScrollableAutoCards items={data?.topManga || []} />}
@@ -155,12 +158,14 @@ const Home = () => {
 
       {/* Top Comics */}
       <motion.section
-        className=" px-6"
+        className=" px-6 relative"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
         viewport={{ once: true, amount: 0.2 }}
       >
+        <div className="absolute inset-0 bg-gradient-to-r from-pink-500 via-yellow-400 to-blue-500 rounded-full blur-3xl opacity-30" />
+
         <h2 className="my-14 text-3xl text-primaryColor">Top Comics</h2>
         {data?.topComics && (
           <ScrollableAutoCards items={data.topComics || []} />
@@ -173,6 +178,7 @@ const Home = () => {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
         viewport={{ once: true, amount: 0.2 }}
+        className="my-20"
       >
         <motion.h2
           className="my-14 text-3xl text-center text-primaryColor"

@@ -7,9 +7,21 @@ import {
 
 interface IorderCardsProps {
   productObj: IorderItems;
+  ordObj?: IOrder;
+  setOrderDetail: React.Dispatch<
+    React.SetStateAction<{
+      view: boolean;
+      ordObj: IOrder | null;
+      viewPrdt: IorderItems | null;
+    }>
+  >;
 }
 
-const OrderCards: React.FC<IorderCardsProps> = ({ productObj }) => {
+const OrderCards: React.FC<IorderCardsProps> = ({
+  productObj,
+  ordObj,
+  setOrderDetail,
+}) => {
   return (
     <article className="bg-white/20 rounded-sm p-4">
       {/* order status section */}
@@ -30,7 +42,17 @@ const OrderCards: React.FC<IorderCardsProps> = ({ productObj }) => {
         </div>
       </section>
       {/* order product con */}
-      <div className="flex items-center justify-between bg-white/50 px-6 rounded-sm">
+      <div
+        className="flex items-center justify-between bg-white/30 hover:bg-white/50 transition-colors duration-300 ease-in-out px-6 rounded-sm cursor-pointer"
+        onClick={() =>
+          setOrderDetail((prev) => ({
+            ...prev,
+            view: true,
+            ordObj: ordObj ?? prev.ordObj,
+            viewPrdt: productObj ?? prev.viewPrdt,
+          }))
+        }
+      >
         <div className="flex gap-4 items-center p-2">
           <img
             className="bg-red-500 h-[12vh] w-[4vw] rounded-md"

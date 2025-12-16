@@ -228,7 +228,7 @@ const UserHeader = () => {
             </section>
 
             <SignedIn>
-              <nav className="m-4 space-y-2" aria-label="User menu">
+              <nav className="m-4 space-y-2 z-50" aria-label="User menu">
                 <button className="w-full flex items-center justify-between hover:font-medium hover:text-secondaryColor cursor-pointer">
                   <span className="text-sm font-semibold">My Orders</span>
                   <ArrowUpDown size={16} />
